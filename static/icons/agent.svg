@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="6" rx="1" stroke-width="5" /><circle cx="10" cy="6" r="2" fill="#2563eb" /><circle cx="14" cy="6" r="2" fill="#2563eb" /><rect x="7" y="10" width="10" height="10" rx="3" stroke-width="5" /><line x1="10" y1="14" x2="10" y2="14" stroke-width="4" fill="#2563eb" /><line x1="14" y1="14" x2="14" y2="14" stroke-width="4" fill="#2563eb" /></svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-robot" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M6 4m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z" />
+  <path d="M12 2v2" />
+  <path d="M9 12v9" />
+  <path d="M15 12v9" />
+  <path d="M5 16l4 -2" />
+  <path d="M15 14l4 2" />
+  <path d="M9 18h6" />
+  <path d="M10 8v.01" />
+  <path d="M14 8v.01" />
+</svg>
+
+

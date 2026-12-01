@@ -12,3 +12,8 @@ Thumbs.db
 
 # Node
 node_modules/
+
+# Environment
+.env
+.env.local
+.env.production
