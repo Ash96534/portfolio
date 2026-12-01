@@ -1,5 +1,20 @@
 name = "ashish-portfolio"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
-
 workers_dev = true
+
+[[kv_namespaces]]
+binding = "VISITOR_KV"
+id = "visitor-kv-placeholder"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "portfolio-db"
+database_id = "portfolio-db-placeholder"
+
+[[r2_buckets]]
+binding = "ASSETS"
+bucket_name = "portfolio-assets"
+
+[observability]
+enabled = true

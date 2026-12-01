@@ -1,0 +1,14 @@
+{
+  "name": "ashish-portfolio",
+  "version": "2.0.0",
+  "description": "Over-engineered personal portfolio on Cloudflare Workers",
+  "private": true,
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "cf-typegen": "wrangler types"
+  },
+  "devDependencies": {
+    "wrangler": "^4.170.0"
+  }
+}
