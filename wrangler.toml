@@ -5,12 +5,12 @@ workers_dev = true
 
 [[kv_namespaces]]
 binding = "VISITOR_KV"
-id = "visitor-kv-placeholder"
+id = "7accbaaca4d14106b6a5db2f146f61f8"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "portfolio-db"
-database_id = "portfolio-db-placeholder"
+database_id = "0408de0c-740c-4680-a02b-cdfa23c6eae6"
 
 [[r2_buckets]]
 binding = "ASSETS"
