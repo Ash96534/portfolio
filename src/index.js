@@ -395,7 +395,167 @@ const INLINE_HTML = `<!DOCTYPE html>
 <link rel="stylesheet" href="/static/css/main.css">
 </head>
 <body>
-<div id="app"></div>
+<nav>
+  <div class="nav-container">
+    <div class="logo">Ash<span class="accent">ish</span>J.</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <h1>Building <span class="accent">things that matter.</span></h1>
+  <p class="subtitle">Hardware engineer · Distributed systems · MLOps · Builder of DevSearch and AI tools</p>
+  <div class="hero-buttons">
+    <a href="#projects" class="btn btn-primary">View Work</a>
+    <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+  </div>
+</header>
+
+<section id="about">
+  <div class="section-header">
+    <h2>About Me</h2>
+    <p>Engineer and builder focused on autonomous systems, developer tools, and AI infrastructure.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>Background</h3>
+      <p>Technical background in hardware, distributed systems, and MLOps. Currently building open-source alternatives to paid AI platforms and autonomous idea-to-production pipelines.</p>
+      <h3 style="margin-top: 1.5rem;">Focus Areas</h3>
+      <ul>
+        <li>AI agent orchestration & automation</li>
+        <li>Developer tools & search infrastructure</li>
+        <li>Crypto-native payments & subscriptions</li>
+        <li>Local-first, privacy-preserving software</li>
+      </ul>
+    </div>
+    <div class="about-card">
+      <h3>Projects</h3>
+      <ul>
+        <li><strong>DevSearch</strong> — Vertical developer search engine with strict query operators, SaaS licensing model</li>
+        <li><strong>Crypto Pay Monitor</strong> — Wallet-based subscription payment system (no Stripe, no KYC)</li>
+        <li><strong>AgentOps / AgentIDE / ModelMesh</strong> — Open-source alternatives to paid AI platforms</li>
+        <li><strong>Video clipping pipeline</strong> — yt-dlp + Whisper + ffmpeg for content creation</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-header">
+    <h2>Featured Projects</h2>
+    <p>Selected work spanning AI, dev tools, and infrastructure.</p>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-image">🔍</div>
+      <div class="project-content">
+        <div class="project-tags">
+          <span class="tag">Search</span>
+          <span class="tag">SaaS</span>
+          <span class="tag">Python</span>
+        </div>
+        <h3>DevSearch</h3>
+        <p>Vertical code search engine with 15 strict query operators (license:, stars:, language:, site:). SQLite FTS5 + Meilisearch backends. $5-10/mo SaaS model.</p>
+        <a href="#" class="project-link">Live →</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-image">💳</div>
+      <div class="project-content">
+        <div class="project-tags">
+          <span class="tag">Crypto</span>
+          <span class="tag">Payments</span>
+          <span class="tag">Solana</span>
+        </div>
+        <h3>Crypto Pay Monitor</h3>
+        <p>Wallet-based subscription payment system. No Stripe, no KYC, no identity verification. Fully programmatic USDC/SOL payments.</p>
+        <a href="#" class="project-link">Live →</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-image">🤖</div>
+      <div class="project-content">
+        <div class="project-tags">
+          <span class="tag">AI</span>
+          <span class="tag">Open Source</span>
+          <span class="tag">Agent</span>
+        </div>
+        <h3>AgentOps / AgentIDE / ModelMesh</h3>
+        <p>Three open-source alternatives to paid AI platforms — AgentOps (observability), AgentIDE (development), ModelMesh (model serving). Local-first, Apache 2.0/MIT.</p>
+        <a href="#" class="project-link">Live →</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-image">🎬</div>
+      <div class="project-content">
+        <div class="project-tags">
+          <span class="tag">Video</span>
+          <span class="tag">FFmpeg</span>
+          <span class="tag">Whisper</span>
+        </div>
+        <h3>Video Clipping Pipeline</h3>
+        <p>yt-dlp + Whisper + ffmpeg pipeline for automated video clip creation. Vertical reels, transcription, and AI-assisted editing.</p>
+        <a href="#" class="project-link">Live →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-header">
+    <h2>Skills</h2>
+    <p>Technical tools and technologies I work with.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-item">
+      <span class="skill-icon">🖥️</span>
+      <div class="skill-info"><h4>Hardware</h4><p>Enterprise hardware, distributed systems, GPU clusters</p></div>
+    </div>
+    <div class="skill-item">
+      <span class="skill-icon">☁️</span>
+      <div class="skill-info"><h4>MLOps</h4><p>Distributed training, inference, model serving, GPU cloud</p></div>
+    </div>
+    <div class="skill-item">
+      <span class="skill-icon">🐍</span>
+      <div class="skill-info"><h4>Python</h4><p>Backend APIs, automation scripts, data pipelines</p></div>
+    </div>
+    <div class="skill-item">
+      <span class="skill-icon">🌐</span>
+      <div class="skill-info"><h4>Web</h4><p>HTML/CSS/JS, Cloudflare Workers, Docker, deployment</p></div>
+    </div>
+    <div class="skill-item">
+      <span class="skill-icon">₿</span>
+      <div class="skill-info"><h4>Crypto</h4><p>EVM, Solana, Hyperliquid, wallet payments, DeFi</p></div>
+    </div>
+    <div class="skill-item">
+      <span class="skill-icon">🎥</span>
+      <div class="skill-info"><h4>Video</h4><p>yt-dlp, Whisper, ffmpeg, automated clipping pipelines</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-card">
+    <h2>Let's Build Together</h2>
+    <p>Open to collaborations on AI agents, dev tools, and crypto-native applications.</p>
+    <div class="contact-links">
+      <a href="https://github.com" target="_blank" class="contact-link" aria-label="GitHub">🐙</a>
+      <a href="https://twitter.com" target="_blank" class="contact-link" aria-label="Twitter">🐦</a>
+      <a href="mailto:hello@example.com" class="contact-link" aria-label="Email">✉️</a>
+      <a href="https://t.me/ashishjadhav" target="_blank" class="contact-link" aria-label="Telegram">📱</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Ashish Jadhav. Built with vanilla HTML/CSS/JS. Deployed on Cloudflare Workers.</p>
+</footer>
+
 <script src="/static/js/app.js"></script>
 </body>
 </html>`;
