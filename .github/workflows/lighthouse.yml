@@ -28,6 +28,6 @@ jobs:
             https://ashish-portfolio.${{ secrets.CLOUDFLARE_WORKERS_SUBDOMAIN }}.workers.dev
           configPath: './lighthouserc.json'
           temporaryPublicStorage: true
-          uploadArtifacts: true
+          uploadArtifacts: false
           assertPreset: 'lighthouse:recommended'
           assertStaticBudget: true
