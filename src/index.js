@@ -125,7 +125,7 @@ export default {
         return new Response(obj.body, {
           headers: {
             'Content-Type': obj.httpMetadata?.contentType || 'application/octet-stream',
-            'Cache-Control': 'public, max-age=31536000',
+            'Cache-Control': 'no-cache, no-store, must-revalidate',
           },
         });
       }
@@ -134,12 +134,12 @@ export default {
 
     if (key === 'css/main.css') {
       return new Response(INLINE_CSS, {
-        headers: { 'Content-Type': 'text/css', 'Cache-Control': 'public, max-age=31536000' },
+        headers: { 'Content-Type': 'text/css', 'Cache-Control': 'no-cache, no-store, must-revalidate' },
       });
     }
     if (key === 'js/app.js') {
       return new Response(INLINE_JS, {
-        headers: { 'Content-Type': 'application/javascript', 'Cache-Control': 'public, max-age=31536000' },
+        headers: { 'Content-Type': 'application/javascript', 'Cache-Control': 'no-cache, no-store, must-revalidate' },
       });
     }
 
