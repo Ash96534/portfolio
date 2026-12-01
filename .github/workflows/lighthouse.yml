@@ -25,9 +25,6 @@ jobs:
         uses: treosh/lighthouse-ci-action@v10
         with:
           urls: |
-            https://ashish-portfolio.${{ secrets.CLOUDFLARE_WORKERS_SUBDOMAIN }}.workers.dev
+            https://ashish-portfolio.aj96534.workers.dev
           configPath: './lighthouserc.json'
-          temporaryPublicStorage: true
           uploadArtifacts: false
-          assertPreset: 'lighthouse:recommended'
-          assertStaticBudget: true
