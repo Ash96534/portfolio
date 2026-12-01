@@ -177,104 +177,366 @@ export default {
   },
 };
 
-const INLINE_CSS = `/* Portfolio CSS — extracted and optimized */
+const INLINE_CSS = `/* Ashish Jadhav Portfolio — Neobrutalist / Cyber-Minimalist
+   No generic rounded corners, no soft gradients, no AI-template look.
+   Pure black canvas, monospace type, thick borders, offset shadows. */
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
+
 :root {
-  --bg: #0a0a0a;
-  --surface: #141414;
-  --surface-hover: #1e1e1e;
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --surface-hover: #141414;
   --text: #e5e7eb;
   --text-muted: #9ca3af;
   --accent: #2563eb;
-  --accent-glow: rgba(37, 99, 235, 0.3);
-  --border: #27272a;
-  --radius: 0.75rem;
+  --accent-hover: #3b82f6;
+  --border: #e5e7eb;
+  --shadow: 4px 4px 0px #000000;
+  --radius: 0px;
+  --border-width: 3px;
+  --font-mono: "JetBrains Mono", "Fira Code", "Courier New", monospace;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
+
 html { scroll-behavior: smooth; }
+
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-family: var(--font-mono);
   background: var(--bg);
   color: var(--text);
-  line-height: 1.6;
+  line-height: 1.5;
   min-height: 100vh;
+  font-size: 16px;
 }
+
 a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
+a:hover { color: var(--accent-hover); }
 
 nav {
-  position: fixed; top: 0; left: 0; right: 0;
-  z-index: 100; background: rgba(10, 10, 10, 0.8);
-  backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
-  padding: 1rem 2rem;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: var(--border-width) solid var(--border);
+  padding: 1.5rem 2rem;
 }
+
 .nav-container {
-  max-width: 1000px; margin: 0 auto;
-  display: flex; justify-content: space-between; align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
-.logo { font-weight: 700; font-size: 1.25rem; letter-spacing: -0.025em; }
+
+.logo {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: 1.5rem;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
 .logo .accent { color: var(--accent); }
-.nav-links { display: flex; gap: 2rem; list-style: none; }
-.nav-links a { color: var(--text-muted); font-size: 0.9rem; font-weight: 500; }
-.nav-links a:hover { color: var(--text); }
+
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.5rem 1rem;
+  border: var(--border-width) solid transparent;
+  box-shadow: var(--shadow);
+  transition: all 0.1s;
+}
+.nav-links a:hover {
+  color: var(--text);
+  border-color: var(--border);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #000000;
+}
 
 .hero {
-  min-height: 100vh; display: flex; flex-direction: column;
-  justify-content: center; align-items: center; text-align: center;
-  padding: 6rem 1rem 3rem;
-  background: radial-gradient(circle at 50% 30%, var(--accent-glow) 0%, transparent 50%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 8rem 2rem 4rem;
+  background: radial-gradient(circle at 50% 20%, #111111 0%, #000000 60%);
+  border-bottom: var(--border-width) solid var(--border);
 }
-.hero h1 { font-size: 3rem; font-weight: 800; line-height: 1.1; margin-bottom: 1rem; letter-spacing: -0.03em; }
-.hero h1 .accent { color: var(--accent); }
-.hero p.subtitle { font-size: 1.25rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 2rem; }
-.hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-.btn { padding: 0.875rem 1.75rem; border-radius: 0.5rem; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: all 0.2s; border: none; }
-.btn-primary { background: var(--accent); color: white; }
-.btn-primary:hover { background: #1d4ed8; transform: translateY(-2px); }
-.btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-.btn-secondary:hover { background: var(--surface-hover); }
 
-section { padding: 5rem 1rem; max-width: 1000px; margin: 0 auto; }
+.hero h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.hero h1 .accent { color: var(--accent); }
+
+.hero p.subtitle {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto 3rem;
+  font-weight: 500;
+}
+
+.hero-buttons { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+
+.btn {
+  padding: 1rem 2rem;
+  border-radius: var(--radius);
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.1s;
+  border: none;
+  display: inline-block;
+  text-align: center;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #000;
+  box-shadow: var(--shadow);
+  border: var(--border-width) solid #000;
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #000;
+}
+.btn-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 #000;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  border: var(--border-width) solid var(--border);
+}
+.btn-secondary:hover {
+  background: var(--surface-hover);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #000;
+}
+
+section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+.section + section { border-top: var(--border-width) solid var(--border); }
+
 .section-header { margin-bottom: 3rem; text-align: center; }
-.section-header h2 { font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; }
-.section-header p { color: var(--text-muted); }
+.section-header h2 {
+  font-family: var(--font-sans);
+  font-size: 2rem;
+  font-weight: 900;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.section-header p { color: var(--text-muted); font-size: 0.95rem; }
 
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
-.about-card { background: var(--surface); padding: 2rem; border-radius: var(--radius); border: 1px solid var(--border); }
-.about-card h3 { font-size: 1.25rem; margin-bottom: 1rem; }
-.about-card p { color: var(--text-muted); margin-bottom: 1rem; }
-.about-card ul { list-style: none; color: var(--text-muted); }
-.about-card li { margin-bottom: 0.5rem; }
 
-.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
-.project-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: all 0.2s; }
-.project-card:hover { border-color: var(--accent-glow); transform: translateY(-4px); }
-.project-image { height: 180px; background: linear-gradient(135deg, var(--surface-hover) 0%, var(--surface) 100%); display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 3rem; }
-.project-content { padding: 1.5rem; }
-.project-content h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
-.project-content p { color: var(--text-muted); margin-bottom: 1rem; font-size: 0.9rem; }
-.project-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
-.tag { font-size: 0.75rem; padding: 0.25rem 0.6rem; background: var(--surface-hover); border: 1px solid var(--border); border-radius: 0.375rem; color: var(--text-muted); }
-.project-link { font-size: 0.85rem; font-weight: 600; color: var(--accent); }
+.about-card {
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem;
+}
+
+.about-card h3 {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.about-card p { color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
+
+.about-card ul { list-style: none; color: var(--text-muted); }
+.about-card li {
+  margin-bottom: 0.75rem;
+  padding-left: 1.5rem;
+  position: relative;
+  font-size: 0.9rem;
+}
+.about-card li::before {
+  content: "▹";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+
+.project-card {
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: all 0.1s;
+}
+
+.project-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 8px 8px 0px #000;
+  border-color: var(--accent);
+}
+
+.project-image {
+  height: 160px;
+  background: var(--surface-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: var(--border-width) solid var(--border);
+  padding: 1rem;
+}
+
+.project-icon { width: 64px; height: 64px; }
+
+.project-content { padding: 2rem; }
+
+.project-content h3 {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+.project-content p { color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem; }
+
+.project-tags { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+
+.tag {
+  font-size: 0.7rem;
+  padding: 0.4rem 0.9rem;
+  background: var(--surface-hover);
+  border: var(--border-width) solid var(--border);
+  box-shadow: 2px 2px 0px #000;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+
+.project-link {
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: var(--border-width) solid var(--accent);
+  box-shadow: var(--shadow);
+}
+.project-link:hover {
+  background: var(--accent);
+  color: #000;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #000;
+}
 
 .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
-.skill-item { background: var(--surface); border: 1px solid var(--border); padding: 1.5rem; border-radius: var(--radius); display: flex; align-items: center; gap: 1rem; }
-.skill-icon { font-size: 2rem; }
-.skill-info h4 { font-size: 1rem; margin-bottom: 0.25rem; }
+
+.skill-item {
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.skill-icon { width: 48px; height: 48px; flex-shrink: 0; }
+
+.skill-info h4 {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
 .skill-info p { font-size: 0.8rem; color: var(--text-muted); }
 
-.contact-card { background: var(--surface); border: 1px solid var(--border); padding: 3rem; border-radius: var(--radius); text-align: center; max-width: 500px; margin: 0 auto; }
-.contact-card h2 { font-size: 1.75rem; margin-bottom: 1rem; }
-.contact-card p { color: var(--text-muted); margin-bottom: 2rem; }
-.contact-links { display: flex; justify-content: center; gap: 1.5rem; }
-.contact-link { width: 48px; height: 48px; background: var(--surface-hover); border: 1px solid var(--border); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; transition: all 0.2s; }
-.contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.contact-card {
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 3rem;
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
 
-footer { border-top: 1px solid var(--border); padding: 2rem 1rem; text-align: center; color: var(--text-muted); font-size: 0.85rem; }
+.contact-card h2 {
+  font-family: var(--font-sans);
+  font-size: 1.75rem;
+  font-weight: 900;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.contact-card p { color: var(--text-muted); margin-bottom: 2rem; font-size: 0.95rem; }
+
+.contact-links { display: flex; justify-content: center; gap: 2rem; }
+
+.contact-link {
+  width: 64px; height: 64px;
+  background: var(--surface-hover);
+  border: var(--border-width) solid var(--border);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  transition: all 0.1s;
+}
+.contact-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0px #000;
+}
+
+footer {
+  border-top: var(--border-width) solid var(--border);
+  padding: 3rem 2rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+}
 
 @media (max-width: 640px) {
-  .hero h1 { font-size: 2rem; }
+  .hero h1 { font-size: 2.5rem; }
   .about-grid { grid-template-columns: 1fr; }
   .nav-links { display: none; }
+  .project-card { transform: none; box-shadow: var(--shadow); }
+  .project-card:hover { transform: none; box-shadow: var(--shadow); }
 }`;
 const INLINE_JS = `// Portfolio JS — vanilla, no frameworks
 class Portfolio {
@@ -409,7 +671,7 @@ const INLINE_HTML = `<!DOCTYPE html>
 
 <header class="hero">
   <h1>Building <span class="accent">things that matter.</span></h1>
-  <p class="subtitle">Hardware engineer · Distributed systems · MLOps · Builder of DevSearch and AI tools</p>
+  <p class="subtitle">Hardware · Distributed Systems · MLOps · Builder of DevSearch, Crypto Pay Monitor, AgentOps/AgentIDE/ModelMesh</p>
   <div class="hero-buttons">
     <a href="#projects" class="btn btn-primary">View Work</a>
     <a href="#contact" class="btn btn-secondary">Get in Touch</a>
@@ -419,7 +681,7 @@ const INLINE_HTML = `<!DOCTYPE html>
 <section id="about">
   <div class="section-header">
     <h2>About Me</h2>
-    <p>Engineer and builder focused on autonomous systems, developer tools, and AI infrastructure.</p>
+    <p>Engineer focused on autonomous systems, developer tools, and AI infrastructure. Local-first, Apache 2.0/MIT, no vendor lock-in.</p>
   </div>
   <div class="about-grid">
     <div class="about-card">
@@ -427,19 +689,20 @@ const INLINE_HTML = `<!DOCTYPE html>
       <p>Technical background in hardware, distributed systems, and MLOps. Currently building open-source alternatives to paid AI platforms and autonomous idea-to-production pipelines.</p>
       <h3 style="margin-top: 1.5rem;">Focus Areas</h3>
       <ul>
-        <li>AI agent orchestration & automation</li>
-        <li>Developer tools & search infrastructure</li>
-        <li>Crypto-native payments & subscriptions</li>
+        <li>AI agent orchestration &amp; automation</li>
+        <li>Developer tools &amp; search infrastructure</li>
+        <li>Crypto-native payments &amp; subscriptions</li>
         <li>Local-first, privacy-preserving software</li>
       </ul>
     </div>
     <div class="about-card">
-      <h3>Projects</h3>
+      <h3>Core Stack</h3>
       <ul>
-        <li><strong>DevSearch</strong> — Vertical developer search engine with strict query operators, SaaS licensing model</li>
-        <li><strong>Crypto Pay Monitor</strong> — Wallet-based subscription payment system (no Stripe, no KYC)</li>
-        <li><strong>AgentOps / AgentIDE / ModelMesh</strong> — Open-source alternatives to paid AI platforms</li>
-        <li><strong>Video clipping pipeline</strong> — yt-dlp + Whisper + ffmpeg for content creation</li>
+        <li>Hardware · GPU clusters · Enterprise gear</li>
+        <li>Python · Distributed systems · MLOps</li>
+        <li>Cloudflare Workers · D1 · KV · R2</li>
+        <li>EVM · Solana · Hyperliquid · USDC</li>
+        <li>yt-dlp · Whisper · ffmpeg · Video pipelines</li>
       </ul>
     </div>
   </div>
@@ -448,58 +711,51 @@ const INLINE_HTML = `<!DOCTYPE html>
 <section id="projects">
   <div class="section-header">
     <h2>Featured Projects</h2>
-    <p>Selected work spanning AI, dev tools, and infrastructure.</p>
+    <p>Selected work spanning AI, dev tools, crypto, and infrastructure.</p>
   </div>
   <div class="projects-grid">
     <div class="project-card">
-      <div class="project-image">🔍</div>
+      <div class="project-image"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#e5e7eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="4" /><line x1="14.5" y1="14.5" x2="19" y2="19" /><rect x="2" y="2" width="20" height="20" rx="2" fill="none" stroke-width="1" /></svg></div>
       <div class="project-content">
-        <div class="project-tags">
-          <span class="tag">Search</span>
-          <span class="tag">SaaS</span>
-          <span class="tag">Python</span>
-        </div>
+        <div class="project-tags"><span class="tag">Search</span><span class="tag">SaaS</span><span class="tag">Python</span></div>
         <h3>DevSearch</h3>
-        <p>Vertical code search engine with 15 strict query operators (license:, stars:, language:, site:). SQLite FTS5 + Meilisearch backends. $5-10/mo SaaS model.</p>
+        <p>Vertical developer search engine with 15 strict query operators, SQLite FTS5 + Meilisearch backends, $5-10/mo SaaS model.</p>
         <a href="#" class="project-link">Live →</a>
       </div>
     </div>
     <div class="project-card">
-      <div class="project-image">💳</div>
+      <div class="project-image"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#e5e7eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2" /><line x1="1" y1="10" x2="23" y2="10" stroke-width="1" /><circle cx="8" cy="8" r="1" fill="#2563eb" /><circle cx="12" cy="8" r="1" fill="#2563eb" /><circle cx="16" cy="8" r="1" fill="#2563eb" /></svg></div>
       <div class="project-content">
-        <div class="project-tags">
-          <span class="tag">Crypto</span>
-          <span class="tag">Payments</span>
-          <span class="tag">Solana</span>
-        </div>
+        <div class="project-tags"><span class="tag">Crypto</span><span class="tag">Payments</span><span class="tag">Solana</span></div>
         <h3>Crypto Pay Monitor</h3>
         <p>Wallet-based subscription payment system. No Stripe, no KYC, no identity verification. Fully programmatic USDC/SOL payments.</p>
         <a href="#" class="project-link">Live →</a>
       </div>
     </div>
     <div class="project-card">
-      <div class="project-image">🤖</div>
+      <div class="project-image"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#e5e7eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="6" rx="1" /><circle cx="10" cy="6" r="1" fill="#2563eb" /><circle cx="14" cy="6" r="1" fill="#2563eb" /><rect x="7" y="10" width="10" height="10" rx="2" /><line x1="9" y1="14" x2="11" y2="14" stroke-width="1" /><line x1="13" y1="14" x2="15" y2="14" stroke-width="1" /></svg></div>
       <div class="project-content">
-        <div class="project-tags">
-          <span class="tag">AI</span>
-          <span class="tag">Open Source</span>
-          <span class="tag">Agent</span>
-        </div>
+        <div class="project-tags"><span class="tag">AI</span><span class="tag">Open Source</span><span class="tag">Agent</span></div>
         <h3>AgentOps / AgentIDE / ModelMesh</h3>
-        <p>Three open-source alternatives to paid AI platforms — AgentOps (observability), AgentIDE (development), ModelMesh (model serving). Local-first, Apache 2.0/MIT.</p>
+        <p>Three open-source alternatives to paid AI platforms — observability, development, and model serving. Local-first, Apache 2.0/MIT.</p>
         <a href="#" class="project-link">Live →</a>
       </div>
     </div>
     <div class="project-card">
-      <div class="project-image">🎬</div>
+      <div class="project-image"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#e5e7eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3" /><circle cx="18" cy="6" r="3" /><line x1="6" y1="9" x2="6" y2="17" /><line x1="18" y1="9" x2="18" y2="17" /><path d="M6 17L8 21M18 17L16 21" stroke-linecap="round" /></svg></div>
       <div class="project-content">
-        <div class="project-tags">
-          <span class="tag">Video</span>
-          <span class="tag">FFmpeg</span>
-          <span class="tag">Whisper</span>
-        </div>
+        <div class="project-tags"><span class="tag">Video</span><span class="tag">FFmpeg</span><span class="tag">Whisper</span></div>
         <h3>Video Clipping Pipeline</h3>
-        <p>yt-dlp + Whisper + ffmpeg pipeline for automated video clip creation. Vertical reels, transcription, and AI-assisted editing.</p>
+        <p>yt-dlp + Whisper + ffmpeg pipeline for automated video clip creation. Vertical reels, transcription, AI-assisted editing.</p>
+        <a href="#" class="project-link">Live →</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-image"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#e5e7eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="20" y2="20" stroke-width="1" /><line x1="20" y1="20" x2="20" y2="4" stroke-width="1" /><polyline points="6,14 10,10 15,18 19,6" fill="none" stroke="#2563eb" stroke-width="2" /></svg></div>
+      <div class="project-content">
+        <div class="project-tags"><span class="tag">Crypto</span><span class="tag">DeFi</span><span class="tag">Trading</span></div>
+        <h3>Hyperliquid Funding Arb Scanner</h3>
+        <p>Read-only funding rate arbitrage scanner for 235 perp markets. Delta-neutral opportunities with annualized yield estimates.</p>
         <a href="#" class="project-link">Live →</a>
       </div>
     </div>
@@ -512,28 +768,22 @@ const INLINE_HTML = `<!DOCTYPE html>
     <p>Technical tools and technologies I work with.</p>
   </div>
   <div class="skills-grid">
-    <div class="skill-item">
-      <span class="skill-icon">🖥️</span>
+    <div class="skill-item"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#e5e7eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="6" cy="6" r="1" /><circle cx="18" cy="6" r="1" /><circle cx="6" cy="18" r="1" /><circle cx="18" cy="18" r="1" /><path d="M12 3v2M12 19v2M3 12h2M19 12h2" /></svg>
       <div class="skill-info"><h4>Hardware</h4><p>Enterprise hardware, distributed systems, GPU clusters</p></div>
     </div>
-    <div class="skill-item">
-      <span class="skill-icon">☁️</span>
+    <div class="skill-item"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#e5e7eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5" /><path d="M12 2a10 10 0 0 0-7.07 2.93L11 5.41M12 22a10 10 0 0 0 7.07-2.93L13 18.59M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /><circle cx="8" cy="8" r="0.8" fill="#2563eb" /><circle cx="16" cy="8" r="0.8" fill="#2563eb" /><circle cx="12" cy="16" r="0.8" fill="#2563eb" /><line x1="8" y1="8" x2="12" y2="12" stroke="#2563eb" stroke-width="1.5" /><line x1="16" y1="8" x2="12" y2="12" stroke="#2563eb" stroke-width="1.5" /><line x1="12" y1="16" x2="12" y2="12" stroke="#2563eb" stroke-width="1.5" /></svg>
       <div class="skill-info"><h4>MLOps</h4><p>Distributed training, inference, model serving, GPU cloud</p></div>
     </div>
-    <div class="skill-item">
-      <span class="skill-icon">🐍</span>
+    <div class="skill-item"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#e5e7eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2Z" fill="#2563eb" /><path d="M6 12c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="none" fill="#0a0a0a" /><circle cx="12" cy="12" r="1" fill="#e5e7eb" /></svg>
       <div class="skill-info"><h4>Python</h4><p>Backend APIs, automation scripts, data pipelines</p></div>
     </div>
-    <div class="skill-item">
-      <span class="skill-icon">🌐</span>
+    <div class="skill-item"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#e5e7eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="14" rx="2" /><line x1="8" y1="6" x2="8" y2="6.01" /><line x1="12" y1="6" x2="12" y2="6.01" /><line x1="16" y1="6" x2="16" y2="6.01" /><path d="M4 10h16v6H4z" /></svg>
       <div class="skill-info"><h4>Web</h4><p>HTML/CSS/JS, Cloudflare Workers, Docker, deployment</p></div>
     </div>
-    <div class="skill-item">
-      <span class="skill-icon">₿</span>
+    <div class="skill-item"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#e5e7eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2Z" fill="#2563eb" /><path d="M8 12h8" stroke="#0a0a0a" stroke-width="2.5" stroke-linecap="butt" /><path d="M8 15h8" stroke="#0a0a0a" stroke-width="2.5" stroke-linecap="butt" /><path d="M8 9h8" stroke="#0a0a0a" stroke-width="2.5" stroke-linecap="butt" /></svg>
       <div class="skill-info"><h4>Crypto</h4><p>EVM, Solana, Hyperliquid, wallet payments, DeFi</p></div>
     </div>
-    <div class="skill-item">
-      <span class="skill-icon">🎥</span>
+    <div class="skill-item"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#e5e7eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polygon points="7,5 19,12 7,19" /><rect x="2" y="2" width="20" height="20" rx="2" fill="none" /></svg>
       <div class="skill-info"><h4>Video</h4><p>yt-dlp, Whisper, ffmpeg, automated clipping pipelines</p></div>
     </div>
   </div>
@@ -544,10 +794,9 @@ const INLINE_HTML = `<!DOCTYPE html>
     <h2>Let's Build Together</h2>
     <p>Open to collaborations on AI agents, dev tools, and crypto-native applications.</p>
     <div class="contact-links">
-      <a href="https://github.com" target="_blank" class="contact-link" aria-label="GitHub">🐙</a>
-      <a href="https://twitter.com" target="_blank" class="contact-link" aria-label="Twitter">🐦</a>
-      <a href="mailto:hello@example.com" class="contact-link" aria-label="Email">✉️</a>
+      <a href="https://github.com/Ash96534" target="_blank" class="contact-link" aria-label="GitHub">🐙</a>
       <a href="https://t.me/ashishjadhav" target="_blank" class="contact-link" aria-label="Telegram">📱</a>
+      <a href="mailto:hello@example.com" class="contact-link" aria-label="Email">✉️</a>
     </div>
   </div>
 </section>
