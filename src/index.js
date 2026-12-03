@@ -474,23 +474,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <aside class="lg:sticky lg:top-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-lg">
       <!-- Profile Identity Slot -->
       <div class="flex flex-col gap-gutter-md">
-        <div class="flex items-center justify-between gap-gutter-sm">
-          <div id="profile-avatar-box" class="w-14 h-14 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center border border-light-outline-variant overflow-hidden">
-            <span class="font-display text-headline-md" data-design-text-token="headline-md">A</span>
-          </div>
-          <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-variant text-light-primary">
-            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span>
-            <span class="font-label text-label-sm" data-design-text-token="label-sm">[Availability]</span>
-          </span>
-        </div>
-
         <div class="flex flex-col gap-1">
           <h1 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">Ashish Jadhav</h1>
           <p class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">@Ash96534 · B.S. Computer Science</p>
         </div>
 
         <p id="profile-bio" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-          [2-line bio slot: focus areas such as systems programming, full-stack web, or machine learning.]
+          Aspiring Computer Science student with hands-on experience across AI/ML, computer vision, developer tools, data-driven applications, and real-time systems. Strong problem solving and analytical skills with experience taking projects from concept to implementation.
         </p>
       </div>
 
@@ -507,18 +497,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
           <span class="font-label text-label-lg" data-design-text-token="label-lg">GitHub · Ash96534</span>
         </a>
-
-        <!-- Dark Mode & Customizer Controls -->
-        <div class="grid grid-cols-2 gap-2 pt-1">
-          <button id="theme-toggle-btn" type="button" aria-pressed="false" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:border-light-primary transition-colors duration-state-change ease-state-change">
-            <span id="theme-toggle-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">dark_mode</span>
-            <span id="theme-toggle-label" class="font-label text-label-sm" data-design-text-token="label-sm">Dark Mode</span>
-          </button>
-          <button id="customizer-open-btn" type="button" aria-expanded="false" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:border-light-primary transition-colors duration-state-change ease-state-change">
-            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">tune</span>
-            <span class="font-label text-label-sm" data-design-text-token="label-sm">Customize</span>
-          </button>
-        </div>
       </div>
 
       <!-- Section Index Navigation -->
@@ -769,14 +747,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Arcade Header Bar -->
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-dark-outline-variant">
             <div class="flex items-center gap-2.5">
-              <span class="px-2.5 py-0.5 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1 SELECT</span>
               <span id="repo-roster-label" class="font-mono text-mono-md text-dark-on-surface" data-design-text-token="mono-md">ASH96534 // REPO ROSTER</span>
             </div>
             <div class="flex items-center gap-2.5">
               <button id="repo-sync-btn" type="button" class="px-2 py-0.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant hover:border-dark-primary font-mono text-mono-sm text-dark-primary transition-colors duration-state-change ease-state-change">
                 <span data-design-text-token="mono-sm">Sync GitHub</span>
               </button>
-              <span id="repo-slot-counter" class="font-mono text-mono-sm text-dark-primary tabular-nums" data-design-text-token="mono-sm">SLOT 01 / —</span>
             </div>
           </div>
 
@@ -787,7 +763,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex flex-col gap-2">
               <div class="flex items-center justify-between">
                 <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">ROSTER GRID (SCROLL ↕)</span>
-                <span id="repo-slots-badge" class="font-mono text-mono-sm text-dark-secondary tabular-nums" data-design-text-token="mono-sm">— SLOTS</span>
               </div>
 
               <div id="repo-grid-scroll" class="grid grid-cols-4 gap-2 max-h-[380px] overflow-y-auto pr-1" role="listbox" aria-label="Select from 20 GitHub repositories">
@@ -795,160 +770,140 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <button type="button" role="option" aria-selected="true" data-repo-idx="0" class="repo-char-btn text-left bg-dark-surface-container-high border-2 border-accent rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95">
                   <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
                     <span class="material-symbols-outlined text-[26px] text-dark-on-surface" aria-hidden="true">memory</span>
-                    <span class="repo-p1-badge absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
-                  </div>
+                                      </div>
                   <span class="font-mono text-mono-sm text-dark-primary truncate" data-design-text-token="mono-sm">repo-01</span>
                 </button>
                 <!-- Slot 02 -->
                 <button type="button" role="option" aria-selected="false" data-repo-idx="1" class="repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant hover:border-dark-primary rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95">
                   <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
                     <span class="material-symbols-outlined text-[26px] text-dark-on-surface" aria-hidden="true">language</span>
-                    <span class="repo-p1-badge hidden absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
-                  </div>
+                                      </div>
                   <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">repo-02</span>
                 </button>
                 <!-- Slot 03 -->
                 <button type="button" role="option" aria-selected="false" data-repo-idx="2" class="repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant hover:border-dark-primary rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95">
                   <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
                     <span class="material-symbols-outlined text-[26px] text-dark-on-surface" aria-hidden="true">hub</span>
-                    <span class="repo-p1-badge hidden absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
-                  </div>
+                                      </div>
                   <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">repo-03</span>
                 </button>
                 <!-- Slot 04 -->
                 <button type="button" role="option" aria-selected="false" data-repo-idx="3" class="repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant hover:border-dark-primary rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95">
                   <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
                     <span class="material-symbols-outlined text-[26px] text-dark-on-surface" aria-hidden="true">terminal</span>
-                    <span class="repo-p1-badge hidden absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
-                  </div>
+                                      </div>
                   <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">repo-04</span>
                 </button>
                 <!-- Slot 05 -->
                 <button type="button" role="option" aria-selected="false" data-repo-idx="4" class="repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant hover:border-dark-primary rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95">
                   <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
                     <span class="material-symbols-outlined text-[26px] text-dark-on-surface" aria-hidden="true">database</span>
-                    <span class="repo-p1-badge hidden absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
-                  </div>
+                                      </div>
                   <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">repo-05</span>
                 </button>
                 <!-- Slot 06 -->
                 <button type="button" role="option" aria-selected="false" data-repo-idx="5" class="repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant hover:border-dark-primary rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95">
                   <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
                     <span class="material-symbols-outlined text-[26px] text-dark-on-surface" aria-hidden="true">code</span>
-                    <span class="repo-p1-badge hidden absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
-                  </div>
+                                      </div>
                   <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">repo-06</span>
                 </button>
                 <!-- Slot 07 -->
                 <button type="button" role="option" aria-selected="false" data-repo-idx="6" class="repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant hover:border-dark-primary rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95">
                   <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
                     <span class="material-symbols-outlined text-[26px] text-dark-on-surface" aria-hidden="true">sports_esports</span>
-                    <span class="repo-p1-badge hidden absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
-                  </div>
+                                      </div>
                   <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">repo-07</span>
                 </button>
                 <!-- Slot 08 -->
                 <button type="button" role="option" aria-selected="false" data-repo-idx="7" class="repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant hover:border-dark-primary rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95">
                   <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
                     <span class="material-symbols-outlined text-[26px] text-dark-on-surface" aria-hidden="true">security</span>
-                    <span class="repo-p1-badge hidden absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
-                  </div>
+                                      </div>
                   <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">repo-08</span>
                 </button>
                 <!-- Slot 09 -->
                 <button type="button" role="option" aria-selected="false" data-repo-idx="8" class="repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant hover:border-dark-primary rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95">
                   <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
                     <span class="material-symbols-outlined text-[26px] text-dark-on-surface" aria-hidden="true">cloud</span>
-                    <span class="repo-p1-badge hidden absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
-                  </div>
+                                      </div>
                   <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">repo-09</span>
                 </button>
                 <!-- Slot 10 -->
                 <button type="button" role="option" aria-selected="false" data-repo-idx="9" class="repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant hover:border-dark-primary rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95">
                   <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
                     <span class="material-symbols-outlined text-[26px] text-dark-on-surface" aria-hidden="true">api</span>
-                    <span class="repo-p1-badge hidden absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
-                  </div>
+                                      </div>
                   <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">repo-10</span>
                 </button>
                 <!-- Slot 11 -->
                 <button type="button" role="option" aria-selected="false" data-repo-idx="10" class="repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant hover:border-dark-primary rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95">
                   <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
                     <span class="material-symbols-outlined text-[26px] text-dark-on-surface" aria-hidden="true">deployed_code</span>
-                    <span class="repo-p1-badge hidden absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
-                  </div>
+                                      </div>
                   <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">repo-11</span>
                 </button>
                 <!-- Slot 12 -->
                 <button type="button" role="option" aria-selected="false" data-repo-idx="11" class="repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant hover:border-dark-primary rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95">
                   <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
                     <span class="material-symbols-outlined text-[26px] text-dark-on-surface" aria-hidden="true">analytics</span>
-                    <span class="repo-p1-badge hidden absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
-                  </div>
+                                      </div>
                   <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">repo-12</span>
                 </button>
                 <!-- Slot 13 -->
                 <button type="button" role="option" aria-selected="false" data-repo-idx="12" class="repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant hover:border-dark-primary rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95">
                   <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
                     <span class="material-symbols-outlined text-[26px] text-dark-on-surface" aria-hidden="true">dns</span>
-                    <span class="repo-p1-badge hidden absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
-                  </div>
+                                      </div>
                   <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">repo-13</span>
                 </button>
                 <!-- Slot 14 -->
                 <button type="button" role="option" aria-selected="false" data-repo-idx="13" class="repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant hover:border-dark-primary rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95">
                   <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
                     <span class="material-symbols-outlined text-[26px] text-dark-on-surface" aria-hidden="true">bug_report</span>
-                    <span class="repo-p1-badge hidden absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
-                  </div>
+                                      </div>
                   <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">repo-14</span>
                 </button>
                 <!-- Slot 15 -->
                 <button type="button" role="option" aria-selected="false" data-repo-idx="14" class="repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant hover:border-dark-primary rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95">
                   <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
                     <span class="material-symbols-outlined text-[26px] text-dark-on-surface" aria-hidden="true">extension</span>
-                    <span class="repo-p1-badge hidden absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
-                  </div>
+                                      </div>
                   <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">repo-15</span>
                 </button>
                 <!-- Slot 16 -->
                 <button type="button" role="option" aria-selected="false" data-repo-idx="15" class="repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant hover:border-dark-primary rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95">
                   <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
                     <span class="material-symbols-outlined text-[26px] text-dark-on-surface" aria-hidden="true">smart_toy</span>
-                    <span class="repo-p1-badge hidden absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
-                  </div>
+                                      </div>
                   <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">repo-16</span>
                 </button>
                 <!-- Slot 17 -->
                 <button type="button" role="option" aria-selected="false" data-repo-idx="16" class="repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant hover:border-dark-primary rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95">
                   <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
                     <span class="material-symbols-outlined text-[26px] text-dark-on-surface" aria-hidden="true">grid_view</span>
-                    <span class="repo-p1-badge hidden absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
-                  </div>
+                                      </div>
                   <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">repo-17</span>
                 </button>
                 <!-- Slot 18 -->
                 <button type="button" role="option" aria-selected="false" data-repo-idx="17" class="repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant hover:border-dark-primary rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95">
                   <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
                     <span class="material-symbols-outlined text-[26px] text-dark-on-surface" aria-hidden="true">bolt</span>
-                    <span class="repo-p1-badge hidden absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
-                  </div>
+                                      </div>
                   <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">repo-18</span>
                 </button>
                 <!-- Slot 19 -->
                 <button type="button" role="option" aria-selected="false" data-repo-idx="18" class="repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant hover:border-dark-primary rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95">
                   <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
                     <span class="material-symbols-outlined text-[26px] text-dark-on-surface" aria-hidden="true">layers</span>
-                    <span class="repo-p1-badge hidden absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
-                  </div>
+                                      </div>
                   <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">repo-19</span>
                 </button>
                 <!-- Slot 20 -->
                 <button type="button" role="option" aria-selected="false" data-repo-idx="19" class="repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant hover:border-dark-primary rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95">
                   <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
                     <span class="material-symbols-outlined text-[26px] text-dark-on-surface" aria-hidden="true">build</span>
-                    <span class="repo-p1-badge hidden absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
-                  </div>
+                                      </div>
                   <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">repo-20</span>
                 </button>
               </div>
@@ -1614,11 +1569,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var repoGrid = document.getElementById('repo-grid-scroll');
       var statGithubRepos = document.getElementById('stat-github-repos');
       var rosterLabel = document.getElementById('repo-roster-label');
-      var slotsBadge = document.getElementById('repo-slots-badge');
-      var slotRangeLabel = document.getElementById('repo-slot-range-label');
       var syncBtn = document.getElementById('repo-sync-btn');
       var launchLink = document.getElementById('repo-launch-link');
-      var slotCounter = document.getElementById('repo-slot-counter');
       var bioIcon = document.getElementById('repo-bio-icon');
       var bioCls = document.getElementById('repo-bio-class');
       var bioTitle = document.getElementById('repo-bio-title');
@@ -1684,11 +1636,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             b.classList.toggle('border-accent', active);
             b.classList.toggle('bg-dark-surface-container', !active);
             b.classList.toggle('border-dark-outline-variant', !active);
-            var badge = b.querySelector('.repo-p1-badge');
-            if (badge) badge.classList.toggle('hidden', !active);
           });
 
-          if (slotCounter) slotCounter.textContent = 'SLOT ' + num + ' / ' + pad2(total);
 
           if (liveRepos && liveRepos[idx]) {
             var repo = liveRepos[idx];
@@ -1771,8 +1720,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (statGithubRepos) statGithubRepos.textContent = totalStr;
         if (repoSubtitleCount) repoSubtitleCount.textContent = String(total);
         if (rosterLabel) rosterLabel.textContent = 'ASH96534 // ' + total + '-REPO ROSTER';
-        if (slotsBadge) slotsBadge.textContent = total + ' SLOTS';
-        if (slotRangeLabel) slotRangeLabel.textContent = 'CLICK ANY SLOT (01–' + totalStr + ')';
+
 
         repos.forEach(function (repo, idx) {
           var isFirst = idx === 0;
@@ -1792,12 +1740,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           ic.className = 'material-symbols-outlined text-[26px] text-dark-on-surface';
           ic.setAttribute('aria-hidden', 'true');
           ic.textContent = iconForLang(repo.language, idx);
-          var badge = document.createElement('span');
-          badge.className = 'repo-p1-badge ' + (isFirst ? '' : 'hidden ') + 'absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm';
-          badge.setAttribute('data-design-text-token', 'mono-sm');
-          badge.textContent = 'P1';
           box.appendChild(ic);
-          box.appendChild(badge);
 
           var lbl = document.createElement('span');
           lbl.className = 'font-mono text-mono-sm ' + (isFirst ? 'text-dark-primary' : 'text-dark-on-surface') + ' truncate';
@@ -2011,194 +1954,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       });
 
-      // Dark Mode & Theme Customizer
-      var rootEl = document.documentElement;
-      var themeToggleBtn = document.getElementById('theme-toggle-btn');
-      var themeToggleIcon = document.getElementById('theme-toggle-icon');
-      var themeToggleLabel = document.getElementById('theme-toggle-label');
-      var customizerOpenBtn = document.getElementById('customizer-open-btn');
-      var customizerPanel = document.getElementById('theme-customizer-panel');
-      var customizerCloseBtn = document.getElementById('customizer-close-btn');
-      var customizerResetBtn = document.getElementById('customizer-reset-btn');
-      var modeBtns = document.querySelectorAll('.cust-mode-btn');
-      var accentBtns = document.querySelectorAll('.cust-accent-btn');
-      var radiusBtns = document.querySelectorAll('.cust-radius-btn');
-      var crtBtns = document.querySelectorAll('.cust-crt-btn');
-
-      var themeState = { mode: 'dark', accent: 'forest', radius: 'rounded', crt: 'off' };
-      try {
-        var saved = localStorage.getItem('ash96534_theme');
-        if (saved) themeState = JSON.parse(saved);
-      } catch (e) {}
-
-      function applyThemeState() {
-        var isDark = themeState.mode === 'dark';
-        rootEl.classList.toggle('dark-theme', isDark);
-        rootEl.setAttribute('data-accent', themeState.accent || 'forest');
-        rootEl.setAttribute('data-radius', themeState.radius || 'rounded');
-        rootEl.setAttribute('data-crt', themeState.crt || 'off');
-
-        if (themeToggleBtn) themeToggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-        if (themeToggleIcon) themeToggleIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
-        if (themeToggleLabel) themeToggleLabel.textContent = isDark ? 'Light Mode' : 'Dark Mode';
-
-        modeBtns.forEach(function (b) {
-          var active = b.getAttribute('data-cust-mode') === themeState.mode;
-          b.setAttribute('aria-pressed', active ? 'true' : 'false');
-          b.classList.toggle('bg-light-primary', active);
-          b.classList.toggle('text-light-on-primary', active);
-          b.classList.toggle('bg-light-surface-container-low', !active);
-          b.classList.toggle('text-light-on-surface-variant', !active);
-        });
-        accentBtns.forEach(function (b) {
-          var active = b.getAttribute('data-cust-accent') === themeState.accent;
-          b.setAttribute('aria-pressed', active ? 'true' : 'false');
-          b.classList.toggle('border-light-primary', active);
-          b.classList.toggle('bg-light-secondary-container', active);
-          b.classList.toggle('border-light-outline-variant', !active);
-        });
-        radiusBtns.forEach(function (b) {
-          var active = b.getAttribute('data-cust-radius') === themeState.radius;
-          b.setAttribute('aria-pressed', active ? 'true' : 'false');
-          b.classList.toggle('bg-light-primary', active);
-          b.classList.toggle('text-light-on-primary', active);
-          b.classList.toggle('bg-light-surface-container-low', !active);
-          b.classList.toggle('text-light-on-surface-variant', !active);
-        });
-        crtBtns.forEach(function (b) {
-          var active = b.getAttribute('data-cust-crt') === themeState.crt;
-          b.setAttribute('aria-pressed', active ? 'true' : 'false');
-          b.classList.toggle('bg-light-primary', active);
-          b.classList.toggle('text-light-on-primary', active);
-          b.classList.toggle('bg-light-surface-container-low', !active);
-          b.classList.toggle('text-light-on-surface-variant', !active);
-        });
-
-        try {
-          localStorage.setItem('ash96534_theme', JSON.stringify(themeState));
-        } catch (e) {}
-      }
-
-      if (themeToggleBtn) {
-        themeToggleBtn.addEventListener('click', function () {
-          themeState.mode = themeState.mode === 'dark' ? 'light' : 'dark';
-          applyThemeState();
-        });
-      }
-      if (customizerOpenBtn && customizerPanel) {
-        customizerOpenBtn.addEventListener('click', function () {
-          var open = customizerPanel.classList.contains('hidden');
-          customizerPanel.classList.toggle('hidden', !open);
-          customizerOpenBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
-      }
-      if (customizerCloseBtn && customizerPanel && customizerOpenBtn) {
-        customizerCloseBtn.addEventListener('click', function () {
-          customizerPanel.classList.add('hidden');
-          customizerOpenBtn.setAttribute('aria-expanded', 'false');
-        });
-      }
-      modeBtns.forEach(function (b) {
-        b.addEventListener('click', function () {
-          themeState.mode = b.getAttribute('data-cust-mode') || 'dark';
-          applyThemeState();
-        });
-      });
-      accentBtns.forEach(function (b) {
-        b.addEventListener('click', function () {
-          themeState.accent = b.getAttribute('data-cust-accent') || 'forest';
-          applyThemeState();
-        });
-      });
-      radiusBtns.forEach(function (b) {
-        b.addEventListener('click', function () {
-          themeState.radius = b.getAttribute('data-cust-radius') || 'rounded';
-          applyThemeState();
-        });
-      });
-      crtBtns.forEach(function (b) {
-        b.addEventListener('click', function () {
-          themeState.crt = b.getAttribute('data-cust-crt') || 'off';
-          applyThemeState();
-        });
-      });
-      if (customizerResetBtn) {
-        customizerResetBtn.addEventListener('click', function () {
-          themeState = { mode: 'dark', accent: 'forest', radius: 'rounded', crt: 'off' };
-          applyThemeState();
-        });
-      }
-      applyThemeState();
-    })();
   </script>
 
-  <!-- Floating Theme Customizer Panel -->
-  <aside id="theme-customizer-panel" aria-label="Theme customizer" class="hidden fixed bottom-6 right-6 z-40 w-80 bg-light-surface-container-lowest border-2 border-light-primary rounded-lg p-4 shadow-lg flex flex-col gap-3.5">
-    <div class="flex items-center justify-between gap-2 pb-2 border-b border-light-surface-container">
-      <div class="flex items-center gap-2">
-        <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">palette</span>
-        <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">THEME CUSTOMIZER</span>
-      </div>
-      <button id="customizer-close-btn" type="button" aria-label="Close theme customizer" class="w-7 h-7 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
-        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
-      </button>
-    </div>
-
-    <div class="flex flex-col gap-1.5">
-      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Appearance</span>
-      <div class="grid grid-cols-2 gap-1.5">
-        <button type="button" data-cust-mode="light" aria-pressed="true" class="cust-mode-btn px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">
-          <span data-design-text-token="label-sm">Light</span>
-        </button>
-        <button type="button" data-cust-mode="dark" aria-pressed="false" class="cust-mode-btn px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">
-          <span data-design-text-token="label-sm">Dark</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="flex flex-col gap-1.5">
-      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Accent Palette</span>
-      <div class="grid grid-cols-3 gap-1.5">
-        <button type="button" data-cust-accent="forest" aria-pressed="true" class="cust-accent-btn px-2.5 py-1.5 rounded border border-light-primary bg-light-secondary-container font-mono text-mono-sm text-light-on-surface">
-          <span data-design-text-token="mono-sm">Forest</span>
-        </button>
-        <button type="button" data-cust-accent="amber" aria-pressed="false" class="cust-accent-btn px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">
-          <span data-design-text-token="mono-sm">Amber</span>
-        </button>
-        <button type="button" data-cust-accent="cobalt" aria-pressed="false" class="cust-accent-btn px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">
-          <span data-design-text-token="mono-sm">Cobalt</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="flex flex-col gap-1.5">
-      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Corner Style</span>
-      <div class="grid grid-cols-2 gap-1.5">
-        <button type="button" data-cust-radius="rounded" aria-pressed="true" class="cust-radius-btn px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">
-          <span data-design-text-token="label-sm">Academic</span>
-        </button>
-        <button type="button" data-cust-radius="pixel" aria-pressed="false" class="cust-radius-btn px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">
-          <span data-design-text-token="label-sm">Retro Pixel</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="flex flex-col gap-1.5">
-      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Arcade CRT Scanlines</span>
-      <div class="grid grid-cols-2 gap-1.5">
-        <button type="button" data-cust-crt="off" aria-pressed="true" class="cust-crt-btn px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">
-          <span data-design-text-token="label-sm">Off</span>
-        </button>
-        <button type="button" data-cust-crt="on" aria-pressed="false" class="cust-crt-btn px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">
-          <span data-design-text-token="label-sm">On</span>
-        </button>
-      </div>
-    </div>
-
-    <button id="customizer-reset-btn" type="button" class="w-full py-1.5 rounded border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low font-mono text-mono-sm" data-design-text-token="mono-sm">
-      Reset Defaults
-    </button>
-  </aside>
+  
 
 
 </body></html>`;
