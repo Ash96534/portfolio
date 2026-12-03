@@ -321,7 +321,7 @@ nav {
 
 .btn-primary {
   background: var(--accent);
-  color: #000;
+  color: #ffffff;
   box-shadow: var(--shadow);
   border: var(--border-width) solid #000;
 }
