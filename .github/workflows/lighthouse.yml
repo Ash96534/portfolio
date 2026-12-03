@@ -26,5 +26,5 @@ jobs:
         with:
           urls: |
             https://ashish-portfolio.aj96534.workers.dev
-          configPath: './lighthouserc.json'
           uploadArtifacts: false
+          configPath: './lighthouserc.json'

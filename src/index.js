@@ -35,6 +35,16 @@ export default {
       return this.handleStatic(request, env, ctx, path);
     }
 
+    // robots.txt
+    if (path === '/robots.txt') {
+      return new Response('User-agent: *\nAllow: /\n', {
+        headers: {
+          'Content-Type': 'text/plain',
+          'Cache-Control': 'public, max-age=86400',
+        },
+      });
+    }
+
     // Default: serve portfolio HTML
     return this.handlePortfolio(request, env, ctx);
   },
@@ -442,12 +452,12 @@ section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
 .project-link {
   font-size: 0.85rem;
   font-weight: 900;
-  color: var(--accent);
+  color: var(--text);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   display: inline-block;
   padding: 0.5rem 1rem;
-  border: var(--border-width) solid var(--accent);
+  border: var(--border-width) solid var(--text);
   box-shadow: var(--shadow);
 }
 .project-link:hover {
@@ -653,6 +663,7 @@ const INLINE_HTML = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ashish Jadhav — Portfolio. Engineer focused on autonomous systems, developer tools, and AI infrastructure. Builder of DevSearch, Crypto Pay Monitor, AgentOps/AgentIDE/ModelMesh.">
 <title>Portfolio | Ashish Jadhav</title>
 <link rel="stylesheet" href="/static/css/main.css">
 </head>
@@ -769,22 +780,22 @@ const INLINE_HTML = `<!DOCTYPE html>
   </div>
   <div class="skills-grid">
     <div class="skill-item"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2" stroke-width="6" /><rect x="4" y="4" width="16" height="16" fill="none" stroke-width="3" stroke-opacity="0.3" /><circle cx="6" cy="6" r="2" fill="#2563eb" /><circle cx="18" cy="6" r="2" fill="#2563eb" /><circle cx="6" cy="18" r="2" fill="#2563eb" /><circle cx="18" cy="18" r="2" fill="#2563eb" /><line x1="12" y1="2" x2="12" y2="4" stroke-width="3" /><line x1="12" y1="20" x2="12" y2="22" stroke-width="3" /><line x1="2" y1="12" x2="4" y2="12" stroke-width="3" /><line x1="20" y1="12" x2="22" y2="12" stroke-width="3" /></svg>
-      <div class="skill-info"><h4>Hardware</h4><p>Enterprise hardware, distributed systems, GPU clusters</p></div>
+      <div class="skill-info"><h3>Hardware</h3><p>Enterprise hardware, distributed systems, GPU clusters</p></div>
     </div>
     <div class="skill-item"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" stroke-width="6" /><path d="M8 12a4 4 0 0 1 8 0a4 4 0 0 1 -8 0" fill="none" stroke-width="3" stroke-opacity="0.3" /><circle cx="9" cy="9" r="2" fill="#2563eb" /><circle cx="15" cy="9" r="2" fill="#2563eb" /><circle cx="12" cy="15" r="2" fill="#2563eb" /><line x1="9" y1="9" x2="12" y2="12" stroke="#2563eb" stroke-width="3" /><line x1="15" y1="9" x2="12" y2="12" stroke="#2563eb" stroke-width="3" /><line x1="12" y1="15" x2="12" y2="12" stroke="#2563eb" stroke-width="3" /></svg>
-      <div class="skill-info"><h4>MLOps</h4><p>Distributed training, inference, model serving, GPU cloud</p></div>
+      <div class="skill-info"><h3>MLOps</h3><p>Distributed training, inference, model serving, GPU cloud</p></div>
     </div>
     <div class="skill-item"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2Z" fill="#2563eb" /><path d="M6 12c0-3.314 2.686-6 6-6s6 2.686 6 6" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="butt" /><circle cx="12" cy="12" r="1.5" fill="#ffffff" /></svg>
-      <div class="skill-info"><h4>Python</h4><p>Backend APIs, automation scripts, data pipelines</p></div>
+      <div class="skill-info"><h3>Python</h3><p>Backend APIs, automation scripts, data pipelines</p></div>
     </div>
     <div class="skill-item"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="14" rx="2" stroke-width="6" /><line x1="7" y1="6" x2="7" y2="6.01" stroke-width="4" /><line x1="12" y1="6" x2="12" y2="6.01" stroke-width="4" /><line x1="17" y1="6" x2="17" y2="6.01" stroke-width="4" /><path d="M4 10h16v6H4z" fill="none" stroke-width="4" /></svg>
-      <div class="skill-info"><h4>Web</h4><p>HTML/CSS/JS, Cloudflare Workers, Docker, deployment</p></div>
+      <div class="skill-info"><h3>Web</h3><p>HTML/CSS/JS, Cloudflare Workers, Docker, deployment</p></div>
     </div>
     <div class="skill-item"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2Z" fill="#2563eb" /><path d="M8 12h8" fill="none" stroke="#000000" stroke-width="5" stroke-linecap="butt" /><path d="M8 15h8" fill="none" stroke="#000000" stroke-width="5" stroke-linecap="butt" /><path d="M8 9h8" fill="none" stroke="#000000" stroke-width="5" stroke-linecap="butt" /></svg>
-      <div class="skill-info"><h4>Crypto</h4><p>EVM, Solana, Hyperliquid, wallet payments, DeFi</p></div>
+      <div class="skill-info"><h3>Crypto</h3><p>EVM, Solana, Hyperliquid, wallet payments, DeFi</p></div>
     </div>
     <div class="skill-item"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2" stroke-width="6" /><polygon points="8,6 18,12 8,18" fill="#2563eb" /></svg>
-      <div class="skill-info"><h4>Video</h4><p>yt-dlp, Whisper, ffmpeg, automated clipping pipelines</p></div>
+      <div class="skill-info"><h3>Video</h3><p>yt-dlp, Whisper, ffmpeg, automated clipping pipelines</p></div>
     </div>
   </div>
 </section>

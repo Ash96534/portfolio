@@ -268,12 +268,12 @@ section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
 .project-link {
   font-size: 0.85rem;
   font-weight: 900;
-  color: var(--accent);
+  color: var(--text);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   display: inline-block;
   padding: 0.5rem 1rem;
-  border: var(--border-width) solid var(--accent);
+  border: var(--border-width) solid var(--text);
   box-shadow: var(--shadow);
 }
 .project-link:hover {
