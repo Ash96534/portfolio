@@ -107,6 +107,11 @@ export default {
       return this.handleResume();
     }
 
+    // vCard download
+    if (path === '/vcard' || path === '/vcard/') {
+      return this.handleVCard();
+    }
+
     // Default: serve portfolio HTML
     return this.handlePortfolio(request, env, ctx);
   },
@@ -116,7 +121,7 @@ export default {
 
     // Visitor counter
     if (path === '/api/visitor' && request.method === 'GET') {
-      return this.handleVisitor(env);
+      return this.handleVisitor(request, env);
     }
 
     // Projects
@@ -132,6 +137,11 @@ export default {
     // GitHub repos (proxied server-side)
     if (path === '/api/repos' && request.method === 'GET') {
       return this.handleRepos(env);
+    }
+
+    // CSP violation reporting
+    if (path === '/api/csp-report' && request.method === 'POST') {
+      return this.handleCspReport(request);
     }
 
     // Health check
@@ -150,7 +160,21 @@ export default {
     });
   },
 
-  async handleVisitor(env) {
+  async handleVisitor(request, env) {
+    // Rate limit: 60 requests per minute per IP
+    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+    const rateKey = `rate_limit:visitor:${ip}`;
+    const rateLimit = await this.checkRateLimit(env, rateKey, 60, 60);
+    if (!rateLimit.allowed) {
+      return new Response(JSON.stringify({ error: 'Rate limit exceeded. Try again later.' }), {
+        status: 429,
+        headers: {
+          'Content-Type': 'application/json',
+          ...SECURITY_HEADERS,
+        },
+      });
+    }
+
     let count = 0;
     try {
       const existing = await env.VISITOR_KV.get('visitor_count');
@@ -187,6 +211,30 @@ export default {
         },
       });
     }
+  },
+
+  async handleVCard() {
+    const vcf = `BEGIN:VCARD
+VERSION:3.0
+FN:Ashish Jadhav
+N:Jadhav;Ashish;;;
+ORG:DYPIU Pune
+TITLE:Computer Science Engineering Student
+EMAIL;TYPE=INTERNET;TYPE=HOME:aj96534@example.com
+TEL;TYPE=CELL:+91 7028418827
+URL:https://ashish-portfolio.aj96534.workers.dev
+ADR;TYPE=HOME:;;Pune, Maharashtra;India;;
+NOTE:Engineer focused on autonomous systems, developer tools, and AI infrastructure. Builder of DevSearch, Crypto Pay Monitor, AgentOps/AgentIDE/ModelMesh.
+END:VCARD
+`;
+    return new Response(vcf, {
+      headers: {
+        'Content-Type': 'text/vcard;charset=utf-8',
+        'Content-Disposition': 'attachment; filename="ashish_jadhav.vcf"',
+        'Cache-Control': 'public, max-age=86400',
+        ...SECURITY_HEADERS,
+      },
+    });
   },
 
   async handleProjects(env) {
@@ -243,7 +291,64 @@ export default {
     }
   },
 
+  async handleCspReport(request) {
+    try {
+      const report = await request.json();
+      console.error('[CSP Report]', JSON.stringify(report, null, 2));
+    } catch (e) {
+      console.error('[CSP Report] Invalid report:', e.message);
+    }
+    return new Response(JSON.stringify({ ok: true }), {
+      headers: {
+        'Content-Type': 'application/json',
+        ...SECURITY_HEADERS,
+      },
+    });
+  },
+
+  async checkRateLimit(env, key, maxRequests, windowSeconds) {
+    try {
+      const existing = await env.VISITOR_KV.get(key);
+      const now = Date.now();
+      const windowStart = now - windowSeconds * 1000;
+
+      let entries = [];
+      if (existing) {
+        try {
+          entries = JSON.parse(existing).filter((t) => t > windowStart);
+        } catch (e) {
+          entries = [];
+        }
+      }
+
+      if (entries.length >= maxRequests) {
+        return { allowed: false, remaining: 0, reset: entries[0] + windowSeconds * 1000 };
+      }
+
+      entries.push(now);
+      await env.VISITOR_KV.put(key, JSON.stringify(entries));
+      return { allowed: true, remaining: maxRequests - entries.length };
+    } catch (e) {
+      // Fail open — allow request if KV fails
+      return { allowed: true, remaining: maxRequests };
+    }
+  },
+
   async handleContact(request, env, ctx) {
+    // Rate limit: 5 submissions per minute per IP
+    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+    const rateKey = `rate_limit:contact:${ip}`;
+    const rateLimit = await this.checkRateLimit(env, rateKey, 5, 60);
+    if (!rateLimit.allowed) {
+      return new Response(JSON.stringify({ error: 'Rate limit exceeded. Try again later.' }), {
+        status: 429,
+        headers: {
+          'Content-Type': 'application/json',
+          ...SECURITY_HEADERS,
+        },
+      });
+    }
+
     try {
       const data = await request.json();
       if (!data.name || !data.email || !data.subject || !data.message) {
@@ -330,7 +435,7 @@ export default {
         'X-Frame-Options': 'DENY',
         'Referrer-Policy': 'strict-origin-when-cross-origin',
         'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-        'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'",
+        'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; report-uri /api/csp-report",
       },
     });
   },
@@ -360,7 +465,7 @@ const SECURITY_HEADERS = {
   'X-Frame-Options': 'DENY',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'",
+  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; report-uri /api/csp-report",
 };
 
 const INLINE_CSS = `/* Tailwind CSS is loaded via CDN in INLINE_HTML. No custom CSS needed. */`;
@@ -492,6 +597,8 @@ const INLINE_HTML = `<!DOCTYPE html><html lang="en" class="scroll-smooth dark-th
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/svg+xml">
+  <meta property="article:author" content="https://github.com/Ash96534">
+  <meta property="article:publisher" content="https://github.com/Ash96534">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@Ash96534">
   <meta name="twitter:creator" content="@Ash96534">
@@ -711,10 +818,10 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"></noscript>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=optional" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=optional" rel="stylesheet"></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=optional" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=optional" rel="stylesheet"></noscript>
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     html.dark-theme body, html.dark-theme .bg-light-surface { background-color: #131412 !important; color: #E4E2DF !important; }
@@ -776,6 +883,41 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       outline: 2px solid #D97707;
       outline-offset: 2px;
     }
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #D97707;
+      outline-offset: 2px;
+      z-index: 10;
+    }
+
+    /* Section skip links — hidden by default, show on focus */
+    .skip-links {
+      position: absolute;
+      top: 40px;
+      left: 10px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      z-index: 10000;
+    }
+    .skip-links a {
+      position: absolute;
+      top: -10000px;
+      left: 0;
+      background: #D97707;
+      color: #000000;
+      padding: 8px 16px;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 4px;
+      border: 2px solid #000000;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+    }
+    .skip-links a:focus {
+      top: 40px;
+      left: 10px;
+    }
 
     /* Reduced motion — respect user preference */
     @media (prefers-reduced-motion: reduce) {
@@ -784,6 +926,30 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print stylesheet */
+    @media print {
+      .skip-to-content,
+      nav,
+      aside,
+      footer,
+      #sync-status {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      a {
+        color: #000000 !important;
+        text-decoration: underline;
+      }
+      .project-card,
+      section {
+        break-inside: avoid;
+        border: 1px solid #000000 !important;
       }
     }
   </style>
@@ -814,6 +980,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- Skip to content -->
   <a href="#main-content" class="skip-to-content">Skip to content</a>
+
+  <!-- Section skip links -->
+  <nav class="skip-links" aria-label="Section navigation">
+    <a href="#overview">Overview</a>
+    <a href="#projects">Featured Projects</a>
+    <a href="#repos">GitHub Repositories</a>
+    <a href="#stack">Tech Stack</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#education">Education &amp; Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
   <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-lg sm:py-gutter-xl grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-gutter-lg sm:gap-gutter-xl items-start" id="main-content">
 

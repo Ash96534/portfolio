@@ -55,7 +55,7 @@ assertContains(workerSrc, "'Content-Security-Policy'", "Content-Security-Policy 
 console.log("\n3. Routes");
 assertContains(workerSrc, "async handlePortfolio(request, env, ctx)", "handlePortfolio handler");
 assertContains(workerSrc, "async handleResume()", "handleResume handler");
-assertContains(workerSrc, "async handleVisitor(env)", "handleVisitor handler");
+assertContains(workerSrc, "async handleVisitor(request, env)", "handleVisitor handler");
 assertContains(workerSrc, "async handleProjects(env)", "handleProjects handler");
 assertContains(workerSrc, "async handleRepos(env)", "handleRepos handler");
 assertContains(workerSrc, "async handleContact(request, env, ctx)", "handleContact handler");

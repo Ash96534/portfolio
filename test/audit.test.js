@@ -93,7 +93,7 @@ assertMatches(apiSection, /\.\.\.SECURITY_HEADERS/, "handleApi responses use SEC
 console.log("\n3. Route Handlers & Paths");
 assertContains(workerSrc, "async handlePortfolio(request, env, ctx)", "handlePortfolio");
 assertContains(workerSrc, "async handleResume()", "handleResume");
-assertContains(workerSrc, "async handleVisitor(env)", "handleVisitor");
+assertContains(workerSrc, "async handleVisitor(request, env)", "handleVisitor");
 assertContains(workerSrc, "async handleProjects(env)", "handleProjects");
 assertContains(workerSrc, "async handleRepos(env)", "handleRepos");
 assertContains(workerSrc, "async handleContact(request, env, ctx)", "handleContact");
@@ -189,6 +189,26 @@ const healthCheckSection = workerSrc.substring(
 const nonHealthLogMatches = workerSrc.match(/console\.log/g) || [];
 const healthLogMatches = healthCheckSection.match(/console\.log/g) || [];
 assert(nonHealthLogMatches.length === healthLogMatches.length, "No console.log outside healthCheck");
+
+// ═════════════════════════════════════════════════════════════════════════════════
+// SECTION 10: P1 Upgrades
+// ═════════════════════════════════════════════════════════════════════════════════
+console.log("\n10. P1 Upgrades");
+assertContains(workerSrc, "report-uri /api/csp-report", "CSP report-uri configured");
+assertContains(workerSrc, "async handleCspReport(request)", "handleCspReport method");
+assertContains(workerSrc, "path === '/api/csp-report'", "/api/csp-report route");
+assertContains(workerSrc, "async checkRateLimit(env, key, maxRequests, windowSeconds)", "checkRateLimit helper");
+assertContains(workerSrc, "rate_limit:contact:", "Contact rate limit key");
+assertContains(workerSrc, "rate_limit:visitor:", "Visitor rate limit key");
+assertContains(workerSrc, "path === '/vcard'", "/vcard route");
+assertContains(workerSrc, "async handleVCard()", "handleVCard method");
+assertContains(workerSrc, 'BEGIN:VCARD', "VCard content template");
+assertContains(htmlSrc, 'property="article:author"', "article:author OG tag");
+assertContains(htmlSrc, 'property="article:publisher"', "article:publisher OG tag");
+assertMatches(htmlSrc, /display=optional/, "font-display=optional");
+assertMatches(htmlSrc, /@media print/, "Print stylesheet CSS");
+assertContains(htmlSrc, 'skip-links', "Skip links navigation");
+assertMatches(htmlSrc, /\.skip-links a/, "Skip links CSS styling");
 
 // ═════════════════════════════════════════════════════════════════════════════════
 // Summary

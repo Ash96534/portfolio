@@ -16,6 +16,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/svg+xml">
+  <meta property="article:author" content="https://github.com/Ash96534">
+  <meta property="article:publisher" content="https://github.com/Ash96534">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@Ash96534">
   <meta name="twitter:creator" content="@Ash96534">
@@ -235,10 +237,10 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"></noscript>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=optional" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=optional" rel="stylesheet"></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=optional" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=optional" rel="stylesheet"></noscript>
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     html.dark-theme body, html.dark-theme .bg-light-surface { background-color: #131412 !important; color: #E4E2DF !important; }
@@ -300,6 +302,41 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       outline: 2px solid #D97707;
       outline-offset: 2px;
     }
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #D97707;
+      outline-offset: 2px;
+      z-index: 10;
+    }
+
+    /* Section skip links — hidden by default, show on focus */
+    .skip-links {
+      position: absolute;
+      top: 40px;
+      left: 10px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      z-index: 10000;
+    }
+    .skip-links a {
+      position: absolute;
+      top: -10000px;
+      left: 0;
+      background: #D97707;
+      color: #000000;
+      padding: 8px 16px;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 4px;
+      border: 2px solid #000000;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+    }
+    .skip-links a:focus {
+      top: 40px;
+      left: 10px;
+    }
 
     /* Reduced motion — respect user preference */
     @media (prefers-reduced-motion: reduce) {
@@ -308,6 +345,30 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print stylesheet */
+    @media print {
+      .skip-to-content,
+      nav,
+      aside,
+      footer,
+      #sync-status {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      a {
+        color: #000000 !important;
+        text-decoration: underline;
+      }
+      .project-card,
+      section {
+        break-inside: avoid;
+        border: 1px solid #000000 !important;
       }
     }
   </style>
@@ -338,6 +399,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- Skip to content -->
   <a href="#main-content" class="skip-to-content">Skip to content</a>
+
+  <!-- Section skip links -->
+  <nav class="skip-links" aria-label="Section navigation">
+    <a href="#overview">Overview</a>
+    <a href="#projects">Featured Projects</a>
+    <a href="#repos">GitHub Repositories</a>
+    <a href="#stack">Tech Stack</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#education">Education &amp; Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
   <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-lg sm:py-gutter-xl grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-gutter-lg sm:gap-gutter-xl items-start" id="main-content">
 
