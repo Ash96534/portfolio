@@ -5,7 +5,10 @@
       "settings": {
         "preset": "desktop",
         "onlyCategories": ["performance", "accessibility", "best-practices", "seo"]
-      }
+      },
+      "urls": [
+        "https://ashish-portfolio.aj96534.workers.dev/"
+      ]
     },
     "assert": {
       "assertions": {

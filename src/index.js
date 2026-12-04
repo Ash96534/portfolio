@@ -45,6 +45,33 @@ export default {
       });
     }
 
+    // llm.txt
+    if (path === '/llm.txt') {
+      return new Response(`Ashish Jadhav — Portfolio
+    Engineer focused on autonomous systems, developer tools, and AI infrastructure.
+    Builder of DevSearch, Crypto Pay Monitor, AgentOps/AgentIDE/ModelMesh.
+
+    Site: https://ashish-portfolio.aj96534.workers.dev
+    GitHub: https://github.com/Ash96534
+    Resume: https://ashish-portfolio.aj96534.workers.dev/resume
+    Contact: aj96534@example.com
+
+    Projects:
+    - DevSearch — Vertical developer search engine with strict operators, no ads
+    - Crypto Pay Monitor — Crypto subscription payment tracking
+    - AgentOps / AgentIDE / ModelMesh — Open-source AI platform alternatives
+    - Lapicomp — Matplotlib-based computational tool
+    - Aider Shell — AI-assisted developer tool
+
+    Technical skills: Hardware, distributed systems, MLOps, Python, .NET, JavaScript, Cloudflare Workers.
+    `, {
+        headers: {
+          'Content-Type': 'text/plain',
+          'Cache-Control': 'public, max-age=86400',
+        },
+      });
+    }
+
     // Resume download
     if (path === '/resume' || path === '/resume/') {
       return this.handleResume();
@@ -70,6 +97,11 @@ export default {
     // Contact form
     if (path === '/api/contact' && request.method === 'POST') {
       return this.handleContact(request, env, ctx);
+    }
+
+    // GitHub repos (proxied server-side)
+    if (path === '/api/repos' && request.method === 'GET') {
+      return this.handleRepos(env);
     }
 
     // Health check
@@ -116,6 +148,30 @@ export default {
         'SELECT title, description, emoji, tags, url, featured FROM projects WHERE featured = 1 ORDER BY created_at DESC'
       ).all();
       return new Response(JSON.stringify(results), {
+        headers: { 'Content-Type': 'application/json' },
+      });
+    } catch (e) {
+      return new Response(JSON.stringify([]), {
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+  },
+
+  async handleRepos(env) {
+    try {
+      const res = await fetch('https://api.github.com/user/repos?per_page=100&sort=updated', {
+        headers: {
+          'User-Agent': 'Ashish-Portfolio-Worker',
+          'Authorization': `Bearer ${env.GITHUB_TOKEN}`,
+        },
+      });
+      if (!res.ok) {
+        return new Response(JSON.stringify([]), {
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+      const data = await res.json();
+      return new Response(JSON.stringify(data), {
         headers: { 'Content-Type': 'application/json' },
       });
     } catch (e) {
@@ -318,7 +374,19 @@ const INLINE_HTML = `<!DOCTYPE html><html lang="en" class="scroll-smooth dark-th
   <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Ashish Jadhav — Portfolio. Engineer focused on autonomous systems, developer tools, and AI infrastructure. Builder of DevSearch, Crypto Pay Monitor, AgentOps/AgentIDE/ModelMesh.">
-  <title>Ash96534 — CS Portfolio Skeleton (Desktop)</title>
+  <title>Ashish Jadhav — Portfolio | Developer Tools & AI Infrastructure</title>
+  <link rel="canonical" href="https://ashish-portfolio.aj96534.workers.dev/">
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ashish-portfolio.aj96534.workers.dev/">
+  <meta property="og:title" content="Ashish Jadhav — Portfolio">
+  <meta property="og:description" content="Engineer focused on autonomous systems, developer tools, and AI infrastructure. Builder of DevSearch, Crypto Pay Monitor, AgentOps/AgentIDE/ModelMesh.">
+  <meta property="og:image" content="https://ashish-portfolio.aj96534.workers.dev/static/favicon.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Ash96534">
+  <meta name="twitter:creator" content="@Ash96534">
+  <meta name="twitter:title" content="Ashish Jadhav — Portfolio">
+  <meta name="twitter:description" content="Engineer focused on autonomous systems, developer tools, and AI infrastructure.">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries">
   </script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
@@ -468,6 +536,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div id="sync-status" style="position:fixed;top:10px;left:10px;z-index:10000;background:#1a1a1a;color:#00ff00;padding:8px 12px;font-family:monospace;font-size:11px;border:1px solid #333;border-radius:4px;max-width:300px;overflow:hidden;text-overflow:ellipsis;">Loading...</div>
+  <script>
+    window.onerror = function(msg, url, line, col, error) {
+      var el = document.getElementById('sync-status');
+      if (el) el.textContent = 'JS ERROR: ' + String(msg).substring(0, 60) + ' at ' + (url ? url.split('/').pop() : '?') + ':' + line;
+      el.style.color = '#ff4444';
+      return false;
+    };
+    window.onunhandledrejection = function(e) {
+      var el = document.getElementById('sync-status');
+      if (el) el.textContent = 'PROMISE ERROR: ' + String(e.reason && e.reason.message ? e.reason.message : e.reason).substring(0, 60);
+      el.style.color = '#ff4444';
+    };
+  </script>
 
   <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-gutter-xl items-start">
 
@@ -1404,7 +1486,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         // Optional custom API endpoints for future use (set URL string to override static slots)
         endpoints: {
           githubUser: 'https://api.github.com/users/Ash96534',
-          githubRepos: 'https://api.github.com/users/Ash96534/repos?per_page=100&sort=updated',
+          githubRepos: '/api/repos',
           projects: '',       // Optional: e.g. '/api/projects'
           certifications: '', // Optional: e.g. '/api/certifications'
           education: '',      // Optional: e.g. '/api/education'
@@ -1668,8 +1750,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               .then(function (r) { return r.ok ? r.json() : null; })
               .then(function (data) {
                 if (!data || !data.content) return;
-                var decoded = atob(data.content.replace(/\n/g, ''));
-                var rawLines = decoded.split('\n').slice(0, 14);
+                var decoded = atob(data.content.replace(String.fromCharCode(10), ''));
+                var rawLines = decoded.split(String.fromCharCode(10)).slice(0, 14);
                 var formatted = rawLines.map(function (ln) {
                   if (ln.indexOf('# ') === 0) return ['text-dark-primary', ln];
                   if (ln.indexOf('##') === 0) return ['text-dark-secondary', ln];
@@ -1797,20 +1879,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function syncGitHubRepos() {
         var labelSpan = syncBtn ? syncBtn.querySelector('span') : null;
         if (labelSpan) labelSpan.textContent = 'Syncing...';
+        var statusEl = document.getElementById('sync-status');
+        if (statusEl) statusEl.textContent = 'Fetching repos from /api/repos...';
         var url = PORTFOLIO_API_CONFIG.endpoints.githubRepos;
         if (!url) return;
         fetch(url)
-          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (res) {
+            if (statusEl) statusEl.textContent = 'Fetch response: ' + res.status + ' ok=' + res.ok;
+            return res.ok ? res.json() : null;
+          })
           .then(function (data) {
+            if (statusEl) statusEl.textContent = 'Data: ' + (data ? data.length : 'null') + ' repos';
             if (Array.isArray(data) && data.length > 0) {
               renderDynamicRepoGrid(data);
               if (labelSpan) labelSpan.textContent = 'Synced (' + data.length + ')';
+              if (statusEl) statusEl.textContent = 'SUCCESS: ' + data.length + ' repos loaded';
+              statusEl.style.color = '#00ff00';
             } else {
               if (labelSpan) labelSpan.textContent = 'Sync GitHub';
+              if (statusEl) statusEl.textContent = 'FAILED: No repo data';
+              statusEl.style.color = '#ff4444';
             }
           })
-          .catch(function () {
+          .catch(function (err) {
             if (labelSpan) labelSpan.textContent = 'Sync GitHub';
+            if (statusEl) statusEl.textContent = 'FETCH ERROR: ' + String(err).substring(0, 50);
+            statusEl.style.color = '#ff4444';
           });
       }
 
@@ -1959,6 +2053,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
   
+
 
 
 </body></html>`;
