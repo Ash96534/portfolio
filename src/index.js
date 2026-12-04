@@ -563,8 +563,10 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"></noscript>
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     html.dark-theme body, html.dark-theme .bg-light-surface { background-color: #131412 !important; color: #E4E2DF !important; }
@@ -615,6 +617,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       top: 10px;
       left: 10px;
     }
+
+    /* Touch targets — WCAG 2.1 minimum 44x44px */
+    button, a[role="button"], input[type="button"], input[type="submit"] {
+      min-height: 44px;
+      min-width: 44px;
+    }
+    /* Focus visible for keyboard navigation */
+    :focus-visible {
+      outline: 2px solid #D97707;
+      outline-offset: 2px;
+    }
   </style>
   <!-- Privacy-friendly analytics — add your analytics domain below -->
   <!-- Self-hosted or hosted (Plausible/Umami). Replace YOUR_ANALYTICS_DOMAIN. -->
@@ -625,7 +638,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- <script src="https://browser.sentry-cdn.com/YOUR_SENTRY_DSN.js" crossorigin="anonymous"></script> -->
 
 </head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen" data-stitch-vh="min-h-[1024px]===min-h-screen">
   <div id="sync-status" style="position:fixed;top:10px;left:10px;z-index:10000;background:#1a1a1a;color:#00ff00;padding:8px 12px;font-family:monospace;font-size:11px;border:1px solid #333;border-radius:4px;max-width:300px;overflow:hidden;text-overflow:ellipsis;">Loading...</div>
   <script>
     window.onerror = function(msg, url, line, col, error) {
@@ -644,10 +657,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- Skip to content -->
   <a href="#main-content" class="skip-to-content">Skip to content</a>
 
-  <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-gutter-xl items-start" id="main-content">
+  <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-lg sm:py-gutter-xl grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-gutter-lg sm:gap-gutter-xl items-start" id="main-content">
 
     <!-- Sticky Left Sidebar Index -->
-    <aside class="lg:sticky lg:top-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-lg">
+    <aside class="lg:sticky lg:top-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md sm:gap-gutter-lg">
       <!-- Profile Identity Slot -->
       <div class="flex flex-col gap-gutter-md">
         <div class="flex flex-col gap-1">
