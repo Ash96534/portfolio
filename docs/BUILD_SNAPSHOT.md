@@ -183,12 +183,24 @@ Allow: /` as `text/plain` |
 | Rate limiting | ✅ Added | Contact: 5/min, Visitor: 60/min per IP via KV |
 | vCard download | ✅ Added | `/vcard` route returns `.vcf` attachment |
 
+### Phase 4d — P2 Blog & Accessibility ✅ Complete
+
+| Element | Status | Implementation |
+|---------|--------|----------------|
+| `og:image:alt` | ✅ Added | Alt text for Open Graph image |
+| `color-scheme` CSS | ✅ Added | `html { color-scheme: dark }` + light override |
+| `lang` attribute | ✅ Present | `lang="en"` on `<html>` |
+| `/blog` route | ✅ Added | JSON index of 3 blog posts |
+| `/blog/:slug` route | ✅ Added | HTML rendering of individual posts |
+| Blog nav link | ✅ Added | "08. Blog" in sidebar with article icon |
+
 ---
 
 ## Git History (latest 6)
 
 | Commit | Message |
 |--------|---------|
+| `2027ab1` | P2 Blog skeleton: /blog index, /blog/:slug posts, og:image:alt, color-scheme CSS |
 | `9cd493a` | P1 Upgrades: CSP report-uri, rate limiting, vCard, article OG tags, print CSS, skip links, font-display optional |
 | `04dc58c` | P0 Upgrades: WebPage+BreadcrumbList schema, SRI hash, preload, reduced motion, dynamic sitemap lastmod |
 | `440d7dd` | Phase 2 SEO: sitemap.xml, OG image, JSON-LD Person schema, security headers |

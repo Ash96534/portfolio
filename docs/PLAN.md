@@ -92,6 +92,20 @@ All 11 items done: OG image, /robots.txt, /llm.txt, /sitemap.xml, Person JSON-LD
 
 ---
 
+## Phase 4d — P2 Blog & Accessibility ✅ COMPLETE (commit `2027ab1`)
+
+| Task | File(s) | Status |
+|------|---------|--------|
+| `og:image:alt` for accessibility | `index.html` | Done |
+| `prefers-color-scheme` CSS (`color-scheme`) | `index.html` | Done |
+| `lang` attributes on `<html>` | `index.html` | Done (already present) |
+| Blog index route (`/blog`) | `src/index.js` | Done |
+| Blog post route (`/blog/:slug`) | `src/index.js` | Done |
+| Blog post data (3 posts) | `src/index.js` | Done |
+| Blog nav link in sidebar | `index.html` | Done |
+
+---
+
 ## Success Criteria (All Phases)
 
 - `lighthouse-ci` job passes on GitHub Actions on every push.

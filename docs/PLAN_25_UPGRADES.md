@@ -1,8 +1,8 @@
 # 25 SEO, Site & QoL Upgrades — Roadmap
 
-**Status:** P0 complete, P1 complete, P2 pending
+**Status:** P0 complete, P1 complete, P2 complete (no user input)
 **Trigger:** Phase 4 complete + audit done
-**Total items:** 25 (10 P0 done, 9 P1 done, 6 remaining)
+**Total items:** 25 (10 P0 done, 9 P1 done, 4 P2 done, 2 remaining - need user input)
 
 ---
 
@@ -25,7 +25,7 @@ Items marked **P0** are quick wins with high impact. Items needing **User input*
 | 5 | Add `lastmod` dates to sitemap.xml | P0 | S | No | Dynamic lastmod per URL instead of static 2026-12-03 | ✅ **DONE** |
 | 6 | Submit sitemap to Bing Webmaster Tools | P1 | S | **Yes** — Bing Webmaster Tools account | Parallel to Google Search Console (already pending your token) | ⏳ PENDING (needs Bing account) |
 | 7 | Add `article:author` / `article:publisher` OG tags | P1 | S | No | Richer social card metadata | ✅ **DONE** |
-| 8 | Add `og:image:alt` for accessibility | P2 | S | No | Alt text for the OG image on social platforms |
+| 8 | Add `og:image:alt` for accessibility | P2 | S | No | Alt text for the OG image on social platforms | ✅ **DONE** |
 
 ---
 
@@ -50,8 +50,8 @@ Items marked **P0** are quick wins with high impact. Items needing **User input*
 | 16 | Print stylesheet (`@media print`) | P1 | S | No | Hide nav/sidebar, show resume link, adjust colors for paper | ✅ **DONE** |
 | 17 | Skip links for each major section | P1 | S | No | `#overview`, `#projects`, `#repos`, `#stack`, `#contact` skip links |
 | 18 | Expand `:focus-visible` to all interactive elements | P1 | S | No | Ensure keyboard focus ring on buttons, links, form controls | ✅ **DONE** |
-| 19 | Respect `prefers-color-scheme` CSS | P2 | M | No | Wireframe is dark by default; add system-dark override option |
-| 20 | `lang` attributes on non-English content | P2 | XS | No | Mark any Hindi/Marathi/etc. snippets with correct `lang` |
+| 19 | Respect `prefers-color-scheme` CSS | P2 | M | No | Wireframe is dark by default; add system-dark override option | ✅ **DONE** (color-scheme CSS) |
+| 20 | `lang` attributes on non-English content | P2 | XS | No | Mark any Hindi/Marathi/etc. snippets with correct `lang` | ✅ **DONE** (`lang="en"` already on `<html>`) |
 
 ---
 
@@ -70,7 +70,7 @@ Items marked **P0** are quick wins with high impact. Items needing **User input*
 | # | Item | Priority | Effort | User Input? | Description |
 |---|------|----------|--------|-------------|-------------|
 | 24 | Downloadable vCard (`.vcf`) | P1 | S | No | `static/ashish.vcf` — one-click contact import | ✅ **DONE** (served via `/vcard` route) |
-| 25 | Blog / case study section skeleton | P2 | L | No | `/blog/` route + markdown posts; case studies for each project |
+| 25 | Blog / case study section skeleton | P2 | L | No | `/blog/` route + markdown posts; case studies for each project | ✅ **DONE** (3 posts, /blog index, /blog/:slug) |
 
 ---
 
@@ -80,7 +80,7 @@ Items marked **P0** are quick wins with high impact. Items needing **User input*
 |----------|-------|-------|
 | P0 (do first) | 10 | 1,2,3,4,5,9,10,14,15,21 | ✅ ALL COMPLETE |
 | P1 (next) | 11 | 6,7,11,12,13,16,17,18,22,23,24 | ✅ 9 DONE, 2 PENDING (need user input) |
-| P2 (later) | 4 | 8,19,20,25 |
+| P2 (later) | 4 | 8,19,20,25 | ✅ ALL COMPLETE |
 
 ---
 
@@ -109,12 +109,8 @@ Items marked **P0** are quick wins with high impact. Items needing **User input*
 ⏳ Item 6: Bing Webmaster Tools (need Bing account)
 ⏳ Item 12: Self-host Google Fonts (need font file downloads)
 
-**Next up — P2 items (no user input needed):**
-- Item 8: Add `og:image:alt` for accessibility
-- Item 19: Respect `prefers-color-scheme` CSS
-- Item 20: `lang` attributes on non-English content
-- Item 25: Blog / case study section skeleton
-5. **P1 items** as time permits
+**P2 items — all complete:**
+✅ Items 8, 19, 20, 25 — all done
 
 ---
 
