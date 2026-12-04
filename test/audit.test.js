@@ -211,6 +211,18 @@ assertContains(htmlSrc, 'skip-links', "Skip links navigation");
 assertMatches(htmlSrc, /\.skip-links a/, "Skip links CSS styling");
 
 // ═════════════════════════════════════════════════════════════════════════════════
+// SECTION 11: P2 — Blog / Case Study Skeleton
+// ═════════════════════════════════════════════════════════════════════════════════
+console.log("\n11. P2 — Blog");
+assertContains(workerSrc, "path === '/blog'", "/blog route");
+assertContains(workerSrc, "path.startsWith('/blog/')", "/blog/:slug route");
+assertContains(workerSrc, "async handleBlogIndex()", "handleBlogIndex method");
+assertContains(workerSrc, "async handleBlogPost(slug)", "handleBlogPost method");
+assertContains(workerSrc, "INLINE_BLOG_POSTS", "INLINE_BLOG_POSTS constant defined");
+assertContains(htmlSrc, 'href="/blog"', "Blog nav link in sidebar");
+assertMatches(htmlSrc, /og:image:alt/, "OG image alt text");
+
+// ═════════════════════════════════════════════════════════════════════════════════
 // Summary
 // ═════════════════════════════════════════════════════════════════════════════════
 console.log(`\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`);

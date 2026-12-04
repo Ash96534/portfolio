@@ -112,6 +112,19 @@ export default {
       return this.handleVCard();
     }
 
+    // Blog index
+    if (path === '/blog' || path === '/blog/') {
+      return this.handleBlogIndex();
+    }
+
+    // Individual blog post
+    if (path.startsWith('/blog/')) {
+      const slug = path.replace('/blog/', '').replace(/\/$/, '');
+      if (slug) {
+        return this.handleBlogPost(slug);
+      }
+    }
+
     // Default: serve portfolio HTML
     return this.handlePortfolio(request, env, ctx);
   },
@@ -232,6 +245,44 @@ END:VCARD
         'Content-Type': 'text/vcard;charset=utf-8',
         'Content-Disposition': 'attachment; filename="ashish_jadhav.vcf"',
         'Cache-Control': 'public, max-age=86400',
+        ...SECURITY_HEADERS,
+      },
+    });
+  },
+
+  async handleBlogIndex() {
+    const list = INLINE_BLOG_POSTS.map(({ slug, title, date, excerpt }) => ({
+      slug,
+      title,
+      date,
+      excerpt,
+      url: `/blog/${slug}`,
+    }));
+    return new Response(JSON.stringify(list), {
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'public, max-age=3600',
+        ...SECURITY_HEADERS,
+      },
+    });
+  },
+
+  async handleBlogPost(slug) {
+    const post = INLINE_BLOG_POSTS.find((p) => p.slug === slug);
+    if (!post) {
+      return new Response(JSON.stringify({ error: 'Post not found' }), {
+        status: 404,
+        headers: {
+          'Content-Type': 'application/json',
+          ...SECURITY_HEADERS,
+        },
+      });
+    }
+    const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${post.title} — Ashish Jadhav</title><link rel="canonical" href="https://ashish-portfolio.aj96534.workers.dev/blog/${post.slug}"><style>body{font-family:system-ui,-apple-system,sans-serif;max-width:650px;margin:2rem auto;padding:1rem;line-height:1.6;color:#1a1a1a;background:#fff}header{border-bottom:2px solid #D97707;padding-bottom:1rem;margin-bottom:1rem}time{color:#666}a{color:#D97707}pre{background:#f4f4f4;padding:1rem;border-radius:4px;overflow:auto}</style></head><body><header><a href="/">← Back to Portfolio</a><h1>${post.title}</h1><time datetime="${post.date}">${post.date}</time></header><article>${post.content}</article><footer><p><a href="/blog">Back to Blog</a></p></footer></body></html>`;
+    return new Response(html, {
+      headers: {
+        'Content-Type': 'text/html;charset=UTF-8',
+        'Cache-Control': 'public, max-age=3600',
         ...SECURITY_HEADERS,
       },
     });
@@ -468,6 +519,31 @@ const SECURITY_HEADERS = {
   'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; report-uri /api/csp-report",
 };
 
+// ── Blog posts ──
+const INLINE_BLOG_POSTS = [
+  {
+    slug: 'devsearch-vertical-search-engine',
+    title: 'Building DevSearch: A Vertical Developer Search Engine',
+    date: '2026-11-15',
+    excerpt: 'Why existing developer search is broken, and how DevSearch fixes it with 15 strict query operators, SQLite FTS5, and an ad-free $5-10/mo model.',
+    content: `<h2>Why I Built DevSearch</h2><p>General-purpose search engines are optimized for commerce, not code. When you're looking for a specific library, API reference, or debugging tip, you wade through ads, SEO spam, and outdated Stack Overflow threads.</p><p>DevSearch is my answer: a vertical search engine built specifically for developers. It uses 15 strict query operators (exact match, site:, filetype:, intitle:, etc.), SQLite FTS5 for full-text search, and Meilisearch for semantic ranking. No ads. No tracking. Just results.</p><h2>Technical Choices</h2><ul><li>Python backend with FastAPI</li><li>SQLite FTS5 for full-text search</li><li>Meilisearch for semantic ranking</li><li>$5-10/mo SaaS model to stay sustainable</li></ul><h2>Try It</h2><p>Visit <a href="https://ashish-portfolio.aj96534.workers.dev">ashish-portfolio.aj96534.workers.dev</a> to see the project.</p>`,
+  },
+  {
+    slug: 'crypto-pay-monitor-no-stripe',
+    title: 'Crypto Pay Monitor: Subscription Payments Without Stripe or KYC',
+    date: '2026-11-08',
+    excerpt: 'A wallet-based subscription payment system using USDC/SOL. No Stripe, no KYC, no identity verification — fully programmatic crypto payments.',
+    content: `<h2>Problem</h2><p>Stripe requires identity verification, bank accounts, and charges 2.9% + 30¢ per transaction. For developers selling digital products globally, that's a lot of friction.</p><p>Crypto Pay Monitor is a wallet-based subscription payment system. Users connect their wallet (USDC on Solana, or other chains), and payments are handled programmatically. No Stripe. No KYC. No identity verification.</p><h2>How It Works</h2><ul><li>User connects wallet</li><li>Subscription plan is selected</li><li>Payment is made in USDC/SOL</li><li>Access is granted automatically via smart contract or webhook</li></ul><h2>Why</h2><p>Borderless, instant, and censorship-resistant payments for digital products.</p>`,
+  },
+  {
+    slug: 'agentops-agentide-modelmesh-ai-platforms',
+    title: 'AgentOps, AgentIDE, ModelMesh: Three Open-Source AI Platform Alternatives',
+    date: '2026-10-20',
+    excerpt: 'Local-first, Apache 2.0/MIT alternatives to paid AI platforms — observability, development, and model serving.',
+    content: `<h2>Three Gaps, Three Tools</h2><p>Paid AI platforms lock you in: AgentOps for observability, AgentIDE for development, ModelMesh for model serving. I built open-source alternatives to all three.</p><ul><li><strong>AgentOps</strong> — LLM agent observability and tracing. Local-first, Apache 2.0.</li><li><strong>AgentIDE</strong> — AI-powered development environment. MIT licensed.</li><li><strong>ModelMesh</strong> — Model serving and inference platform. Apache 2.0.</li></ul><h2>Philosophy</h2><p>Local-first. Privacy by design. No vendor lock-in. You own your data and your infrastructure.</p><h2>Get Started</h2><p>All three are available on GitHub. MIT and Apache 2.0 licensed.</p>`,
+  },
+];
+
 const INLINE_CSS = `/* Tailwind CSS is loaded via CDN in INLINE_HTML. No custom CSS needed. */`;
 const INLINE_JS = `// Portfolio JS — vanilla, no frameworks
 class Portfolio {
@@ -597,6 +673,7 @@ const INLINE_HTML = `<!DOCTYPE html><html lang="en" class="scroll-smooth dark-th
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/svg+xml">
+  <meta property="og:image:alt" content="Ashish Jadhav portfolio — dark wireframe design with amber accent, portfolio cards, and GitHub repo roster">
   <meta property="article:author" content="https://github.com/Ash96534">
   <meta property="article:publisher" content="https://github.com/Ash96534">
   <meta name="twitter:card" content="summary_large_image">
@@ -824,6 +901,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=optional" rel="stylesheet"></noscript>
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+
+    /* Respect system color scheme preference for UA controls */
+    html {
+      color-scheme: dark;
+    }
+    @media (prefers-color-scheme: light) {
+      html:not(.dark-theme) {
+        color-scheme: light;
+      }
+    }
     html.dark-theme body, html.dark-theme .bg-light-surface { background-color: #131412 !important; color: #E4E2DF !important; }
     html.dark-theme .bg-light-surface-container-lowest { background-color: #1F201E !important; }
     html.dark-theme .bg-light-surface-container-low { background-color: #191A18 !important; }
@@ -1051,6 +1138,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </a>
         <a href="#contact" class="flex items-center justify-between px-2.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change font-label text-label-lg">
           <span data-design-text-token="label-lg">07. Contact</span>
+        </a>
+        <a href="/blog" class="flex items-center justify-between px-2.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change font-label text-label-lg">
+          <span data-design-text-token="label-lg">08. Blog</span>
+          <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">article</span>
         </a>
       </nav>
     </aside>
