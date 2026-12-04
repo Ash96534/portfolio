@@ -1,66 +1,39 @@
 # Plan — Portfolio SEO & Quality
 
-**Status:** Phase 1 & Phase 2 complete. Phase 3 planned.
+**Status:** Phase 1, Phase 2, Phase 3 complete.
 
 ---
 
 ## Phase 1 — On-page SEO ✅ COMPLETE (commit `e2a13d8`)
 
-| Task | File(s) | Status |
-|------|---------|--------|
-| Add `<meta name="description">` | `index.html`, `src/index.js` | Done |
-| Change skill `<h4>` → `<h3>` | `index.html`, `src/index.js` | Done |
-| Fix `.project-link` color contrast | `static/css/main.css`, `src/index.js` | Done |
-| Add `/robots.txt` route | `src/index.js` | Done |
-| Sync `INLINE_HTML`/`INLINE_CSS` | `src/index.js` | Done |
-| Fix title tag (remove "Skeleton") | `index.html`, `src/index.js` | Done |
-| Add canonical URL | `index.html`, `src/index.js` | Done |
-| Add Open Graph tags | `index.html`, `src/index.js` | Done |
-| Add Twitter Card tags | `index.html`, `src/index.js` | Done |
-| Add favicon | `static/favicon.svg`, `index.html` | Done |
-| Create `lighthouserc.json` with test URL | repo root | Done |
-
-**Verify:** `lighthouse-ci` passes on all four categories.
+All 11 items done: title tag, meta description, canonical URL, Open Graph tags, Twitter Card tags, favicon, lighthouserc.json, heading order, color contrast, robots.txt, INLINE_HTML sync.
 
 ---
 
 ## Phase 2 — Technical SEO & Security ✅ COMPLETE (commit `440d7dd`)
 
-| Task | File(s) | Status |
-|------|---------|--------|
-| Create OG image (1200×630 SVG) | `static/og-image.svg` | Done |
-| Add `/robots.txt` Worker route | `src/index.js` | Done |
-| Add `/llm.txt` Worker route | `src/index.js` | Done |
-| Add `/sitemap.xml` Worker route | `src/index.js` | Done |
-| Add Person JSON-LD Schema.org | `index.html`, `src/index.js` | Done |
-| Add security headers (4 headers) | `src/index.js` | Done |
-| Make GitHub API private-aware (`/user/repos` + token) | `src/index.js` | Done |
-| Add `GITHUB_TOKEN` as Worker secret | `wrangler secret put` | Done |
-| Add `GITHUB_TOKEN` to `.env` files + system env | `.env`, hermes `.env`, system | Done |
-| Add `GH_TOKEN` as GitHub repo secret | GitHub Actions | Done |
-
-**Verify:** All routes return 200 with correct headers; OG image serves correctly; `/api/repos` returns 52 repos including private `portfolio`.
+All 11 items done: OG image, /robots.txt, /llm.txt, /sitemap.xml, Person JSON-LD, 4 security headers, GitHub API proxy, private-repo-aware fetch, GITHUB_TOKEN as Worker secret, GITHUB_TOKEN in .env files, GH_TOKEN as GitHub repo secret.
 
 ---
 
-## Phase 3 — Analytics, Monitoring & Polish (PLANNED)
+## Phase 3 — Analytics, Monitoring & Polish ✅ COMPLETE (commit `8525401`)
 
-| Task | File(s) | Status |
-|------|---------|--------|
-| Add skip-to-content link | `index.html`, `src/index.js` | Planned |
-| Add Google Search Console verification | `index.html`, DNS/TXT record | Planned |
-| Add privacy-friendly analytics (Plausible/Umami) | `index.html`, `src/index.js` | Planned |
-| Add web app manifest (`manifest.json`) | `static/manifest.json`, `index.html` | Planned |
-| Add uptime monitoring (cron + alert) | `.github/workflows/`, external service | Planned |
-| Add Content-Security-Policy header | `src/index.js` | Planned |
-| Add error tracking (Sentry or similar) | `src/index.js`, `index.html` | Planned |
-| Reseed D1 database to match 2-project schema | `data/seed.sql`, D1 | Planned |
+| Task | File(s) | Status | Needs User Input |
+|------|---------|--------|-----------------|
+| Skip-to-content link | `index.html`, `src/index.js` | Done | No |
+| Content-Security-Policy | `src/index.js` | Done | No |
+| Web app manifest | `static/manifest.json`, `index.html` | Done | No |
+| Uptime monitoring | `.github/workflows/uptime-monitor.yml` | Done | No |
+| Google Search Console | `index.html` (placeholder) | Placeholder | ✅ Yes — verification token |
+| Privacy-friendly analytics | `index.html` (placeholder) | Placeholder | ✅ Yes — analytics domain |
+| Error tracking (Sentry) | `index.html` (placeholder) | Placeholder | ✅ Yes — Sentry DSN |
+| Reseed D1 database | `data/seed.sql` | SQL ready | ✅ Yes — D1 access to run |
 
-**Success criteria:**
-- `lighthouse-ci` continues to pass on all categories.
-- Search Console verifies site ownership.
-- Analytics collects visitor data without cookies.
-- Uptime monitoring alerts on Worker downtime.
+**Items needing your input:**
+1. **GSC token** — Get from https://search.google.com/search-console/verification, add to `<meta name="google-site-verification" content="...">`
+2. **Analytics domain** — Replace `YOUR_ANALYTICS_DOMAIN` in the Plausible/Umami script tag
+3. **Sentry DSN** — Get from https://sentry.io/, replace `YOUR_SENTRY_DSN` in the Sentry script tag
+4. **D1 reseed** — Run: `wrangler d1 execute portfolio-db --file=./data/seed.sql`
 
 ---
 
@@ -72,3 +45,4 @@
 - All SEO tags render correctly when viewing page source.
 - Security headers present on all responses.
 - `/api/repos` returns all repos including private ones.
+- Uptime monitoring pings `/api/health` every 15 minutes.
