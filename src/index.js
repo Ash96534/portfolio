@@ -14,6 +14,14 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
 
+    // Security headers applied to all responses
+    const SECURITY_HEADERS = {
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'DENY',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+      'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+    };
+
     // CORS preflight
     if (request.method === 'OPTIONS') {
       return new Response(null, {
@@ -21,6 +29,7 @@ export default {
           'Access-Control-Allow-Origin': '*',
           'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
           'Access-Control-Allow-Headers': 'Content-Type',
+          ...SECURITY_HEADERS,
         },
       });
     }
@@ -41,6 +50,7 @@ export default {
         headers: {
           'Content-Type': 'text/plain',
           'Cache-Control': 'public, max-age=86400',
+          ...SECURITY_HEADERS,
         },
       });
     }
@@ -68,6 +78,33 @@ export default {
         headers: {
           'Content-Type': 'text/plain',
           'Cache-Control': 'public, max-age=86400',
+          ...SECURITY_HEADERS,
+        },
+      });
+    }
+
+    // sitemap.xml
+    if (path === '/sitemap.xml') {
+      return new Response(`<?xml version="1.0" encoding="UTF-8"?>
+    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+      <url>
+    <loc>https://ashish-portfolio.aj96534.workers.dev/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+      </url>
+      <url>
+        <loc>https://ashish-portfolio.aj96534.workers.dev/resume</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+      </url>
+    </urlset>
+    `, {
+        headers: {
+          'Content-Type': 'application/xml',
+          'Cache-Control': 'public, max-age=86400',
+          ...SECURITY_HEADERS,
         },
       });
     }
@@ -235,6 +272,8 @@ export default {
         'Cache-Control': 'no-cache, no-store, must-revalidate',
         'X-Content-Type-Options': 'nosniff',
         'X-Frame-Options': 'DENY',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+        'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
       },
     });
   },
@@ -376,17 +415,35 @@ const INLINE_HTML = `<!DOCTYPE html><html lang="en" class="scroll-smooth dark-th
     <meta name="description" content="Ashish Jadhav — Portfolio. Engineer focused on autonomous systems, developer tools, and AI infrastructure. Builder of DevSearch, Crypto Pay Monitor, AgentOps/AgentIDE/ModelMesh.">
   <title>Ashish Jadhav — Portfolio | Developer Tools & AI Infrastructure</title>
   <link rel="canonical" href="https://ashish-portfolio.aj96534.workers.dev/">
-  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ashish-portfolio.aj96534.workers.dev/">
   <meta property="og:title" content="Ashish Jadhav — Portfolio">
   <meta property="og:description" content="Engineer focused on autonomous systems, developer tools, and AI infrastructure. Builder of DevSearch, Crypto Pay Monitor, AgentOps/AgentIDE/ModelMesh.">
-  <meta property="og:image" content="https://ashish-portfolio.aj96534.workers.dev/static/favicon.svg">
+  <meta property="og:image" content="https://ashish-portfolio.aj96534.workers.dev/og-image.svg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/svg+xml">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@Ash96534">
   <meta name="twitter:creator" content="@Ash96534">
   <meta name="twitter:title" content="Ashish Jadhav — Portfolio">
   <meta name="twitter:description" content="Engineer focused on autonomous systems, developer tools, and AI infrastructure.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ashish Jadhav",
+    "url": "https://ashish-portfolio.aj96534.workers.dev/",
+    "image": "https://ashish-portfolio.aj96534.workers.dev/og-image.svg",
+    "jobTitle": "Engineer",
+    "description": "Engineer focused on autonomous systems, developer tools, and AI infrastructure. Builder of DevSearch, Crypto Pay Monitor, AgentOps/AgentIDE/ModelMesh.",
+    "email": "aj96534@example.com",
+    "sameAs": [
+      "https://github.com/Ash96534"
+    ]
+  }
+  </script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries">
   </script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
