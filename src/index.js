@@ -20,6 +20,7 @@ export default {
       'X-Frame-Options': 'DENY',
       'Referrer-Policy': 'strict-origin-when-cross-origin',
       'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+      'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com",
     };
 
     // CORS preflight
@@ -274,6 +275,7 @@ export default {
         'X-Frame-Options': 'DENY',
         'Referrer-Policy': 'strict-origin-when-cross-origin',
         'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+        'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com",
       },
     });
   },
@@ -416,6 +418,7 @@ const INLINE_HTML = `<!DOCTYPE html><html lang="en" class="scroll-smooth dark-th
   <title>Ashish Jadhav — Portfolio | Developer Tools & AI Infrastructure</title>
   <link rel="canonical" href="https://ashish-portfolio.aj96534.workers.dev/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ashish-portfolio.aj96534.workers.dev/">
   <meta property="og:title" content="Ashish Jadhav — Portfolio">
@@ -590,6 +593,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     html.dark-theme[data-accent="cobalt"] .border-light-primary { border-color: #93C5FD !important; }
     html[data-radius="pixel"] .rounded-lg, html[data-radius="pixel"] .rounded-md, html[data-radius="pixel"] .rounded { border-radius: 2px !important; }
     html[data-crt="on"] .bg-dark-surface { background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px); }
+
+    /* Skip to content */
+    .skip-to-content {
+      position: absolute;
+      top: -10000px;
+      left: 0;
+      z-index: 10001;
+      background: #D97707;
+      color: #000000;
+      padding: 8px 16px;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 4px;
+      border: 2px solid #000000;
+    }
+    .skip-to-content:focus {
+      top: 10px;
+      left: 10px;
+    }
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -608,7 +630,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     };
   </script>
 
-  <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-gutter-xl items-start">
+  <!-- Skip to content -->
+  <a href="#main-content" class="skip-to-content">Skip to content</a>
+
+  <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-gutter-xl items-start" id="main-content">
 
     <!-- Sticky Left Sidebar Index -->
     <aside class="lg:sticky lg:top-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-lg">
