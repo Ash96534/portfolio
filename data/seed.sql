@@ -1,4 +1,6 @@
 -- D1 seed data for Ashish Jadhav's portfolio
+-- Matches the live site (2 projects aligned to resume, 16 skills in 4 groups)
+
 CREATE TABLE IF NOT EXISTS projects (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   title TEXT NOT NULL,
@@ -27,19 +29,26 @@ CREATE TABLE IF NOT EXISTS contact_messages (
   created_at INTEGER NOT NULL
 );
 
--- Projects
+-- Projects (aligned to resume)
 INSERT INTO projects (title, description, emoji, tags, url, featured) VALUES
-  ('DevSearch', 'Vertical developer search engine with 15 strict query operators, SQLite FTS5 + Meilisearch backends, $5-10/mo SaaS model.', '🔍', '["Search", "SaaS", "Python"]', 'https://ashish-portfolio.paper-kip.workers.dev', 1),
-  ('Crypto Pay Monitor', 'Wallet-based subscription payment system. No Stripe, no KYC, no identity verification. Fully programmatic USDC/SOL payments.', '💳', '["Crypto", "Payments", "Solana"]', 'https://ashish-portfolio.paper-kip.workers.dev', 1),
-  ('AgentOps / AgentIDE / ModelMesh', 'Three open-source alternatives to paid AI platforms — observability, development, and model serving. Local-first, Apache 2.0/MIT.', '🤖', '["AI", "Open Source", "Agent"]', 'https://ashish-portfolio.paper-kip.workers.dev', 1),
-  ('Video Clipping Pipeline', 'yt-dlp + Whisper + ffmpeg pipeline for automated video clip creation. Vertical reels, transcription, AI-assisted editing.', '🎬', '["Video", "FFmpeg", "Whisper"]', 'https://ashish-portfolio.paper-kip.workers.dev', 1),
-  ('Hyperliquid Funding Arb Scanner', 'Read-only funding rate arbitrage scanner for Hyperliquid perp markets. Delta-neutral opportunities with annualized yield estimates.', '📈', '["Crypto", "DeFi", "Trading"]', 'https://ashish-portfolio.paper-kip.workers.dev', 0);
+  ('Aider Shell / OpenRouter CLI Pro', 'AI-assisted developer tool integrating coding-agent workflows with multi-model LLM access, project detection, file monitoring, and environment-aware execution.', '🐚', '["Python", "CLI", "AI", "OpenRouter"]', 'https://github.com/Ash96534/Aider-Shell', 1),
+  ('Lapicomp', 'Matplotlib-based computational tool for data analysis and visualization.', '📊', '["Python", "Matplotlib", "Data"]', 'https://github.com/Ash96534/Lapicomp', 1);
 
--- Skills
+-- Skills (4 groups aligned to resume)
 INSERT INTO skills (name, category, icon) VALUES
-  ('Hardware', 'Infrastructure', '🖥️'),
-  ('MLOps', 'Infrastructure', '☁️'),
-  ('Python', 'Backend', '🐍'),
-  ('Web', 'Frontend', '🌐'),
-  ('Crypto', 'Blockchain', '₿'),
-  ('Video', 'Media', '🎥');
+  ('Python', 'Languages', '🐍'),
+  ('C#/VB.NET', 'Languages', '💙'),
+  ('C/C++', 'Languages', '⚡'),
+  ('JavaScript', 'Languages', '🟨'),
+  ('FastAPI', 'APIs & Frameworks', '🚀'),
+  ('Flask', 'APIs & Frameworks', '🌶️'),
+  ('NiceGUI', 'APIs & Frameworks', '🖥️'),
+  ('PyTorch', 'AI/ML & Vision', '🔥'),
+  ('OpenCV', 'AI/ML & Vision', '👁️'),
+  ('CUDA', 'AI/ML & Vision', '🎮'),
+  ('PostgreSQL', 'Data & DevOps', '🐘'),
+  ('MySQL', 'Data & DevOps', '🐬'),
+  ('SQLite', 'Data & DevOps', '🗄️'),
+  ('Docker', 'Data & DevOps', '🐳'),
+  ('GitLab', 'Data & DevOps', '🦊'),
+  ('Azure DevOps', 'Data & DevOps', '☁️');

@@ -1,0 +1,22 @@
+name: uptime-monitor
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'  # Every 15 minutes
+  workflow_dispatch:
+
+jobs:
+  uptime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check portfolio health
+        run: |
+          STATUS_CODE=$(curl -s -o /dev/null -w "%{http_code}" --max-time 10 https://ashish-portfolio.aj96534.workers.dev/api/health)
+          if [ "$STATUS_CODE" = "200" ]; then
+            echo "✅ Portfolio is healthy (HTTP $STATUS_CODE)"
+            exit 0
+          else
+            echo "❌ Portfolio is down (HTTP $STATUS_CODE)"
+            exit 1
+          fi

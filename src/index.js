@@ -20,7 +20,7 @@ export default {
       'X-Frame-Options': 'DENY',
       'Referrer-Policy': 'strict-origin-when-cross-origin',
       'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-      'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com",
+      'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'",
     };
 
     // CORS preflight
@@ -275,7 +275,7 @@ export default {
         'X-Frame-Options': 'DENY',
         'Referrer-Policy': 'strict-origin-when-cross-origin',
         'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-        'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com",
+        'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'",
       },
     });
   },
@@ -432,6 +432,9 @@ const INLINE_HTML = `<!DOCTYPE html><html lang="en" class="scroll-smooth dark-th
   <meta name="twitter:creator" content="@Ash96534">
   <meta name="twitter:title" content="Ashish Jadhav — Portfolio">
   <meta name="twitter:description" content="Engineer focused on autonomous systems, developer tools, and AI infrastructure.">
+  <!-- Google Search Console verification — add your verification token below -->
+  <!-- Get the token from: https://search.google.com/search-console/verification -->
+  <!-- meta name="google-site-verification" content="YOUR_VERIFICATION_TOKEN_HERE" -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -613,6 +616,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       left: 10px;
     }
   </style>
+  <!-- Privacy-friendly analytics — add your analytics domain below -->
+  <!-- Self-hosted or hosted (Plausible/Umami). Replace YOUR_ANALYTICS_DOMAIN. -->
+  <!-- <script defer data-domain="YOUR_ANALYTICS_DOMAIN" src="https://YOUR_ANALYTICS_DOMAIN/js/script.js"></script> -->
+
+  <!-- Error tracking — Sentry — add your DSN below -->
+  <!-- Get the DSN from: https://sentry.io/ -->
+  <!-- <script src="https://browser.sentry-cdn.com/YOUR_SENTRY_DSN.js" crossorigin="anonymous"></script> -->
+
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
   <div id="sync-status" style="position:fixed;top:10px;left:10px;z-index:10000;background:#1a1a1a;color:#00ff00;padding:8px 12px;font-family:monospace;font-size:11px;border:1px solid #333;border-radius:4px;max-width:300px;overflow:hidden;text-overflow:ellipsis;">Loading...</div>
