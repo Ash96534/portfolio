@@ -77,17 +77,18 @@ export default {
 
     // sitemap.xml
     if (path === '/sitemap.xml') {
+      const today = new Date().toISOString().split('T')[0];
       return new Response(`<?xml version="1.0" encoding="UTF-8"?>
     <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
       <url>
     <loc>https://ashish-portfolio.aj96534.workers.dev/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
       </url>
       <url>
         <loc>https://ashish-portfolio.aj96534.workers.dev/resume</loc>
-        <lastmod>2026-12-03</lastmod>
+        <lastmod>${today}</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
       </url>
@@ -481,6 +482,8 @@ const INLINE_HTML = `<!DOCTYPE html><html lang="en" class="scroll-smooth dark-th
   <link rel="canonical" href="https://ashish-portfolio.aj96534.workers.dev/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="manifest" href="/manifest.json">
+  <link rel="preload" as="image" href="/og-image.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ashish-portfolio.aj96534.workers.dev/">
   <meta property="og:title" content="Ashish Jadhav — Portfolio">
@@ -512,8 +515,91 @@ const INLINE_HTML = `<!DOCTYPE html><html lang="en" class="scroll-smooth dark-th
     ]
   }
   </script>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Ashish Jadhav — Portfolio",
+    "description": "Engineer focused on autonomous systems, developer tools, and AI infrastructure.",
+    "url": "https://ashish-portfolio.aj96534.workers.dev/",
+    "inLanguage": "en-US",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Ashish Jadhav — Portfolio",
+      "url": "https://ashish-portfolio.aj96534.workers.dev/"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Ashish Jadhav",
+      "url": "https://ashish-portfolio.aj96534.workers.dev/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Ashish Jadhav",
+      "url": "https://ashish-portfolio.aj96534.workers.dev/"
+    },
+    "primaryImage": "https://ashish-portfolio.aj96534.workers.dev/og-image.svg",
+    "dateCreated": "2026-12-01",
+    "dateModified": "2026-12-04"
+  }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://ashish-portfolio.aj96534.workers.dev/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Overview",
+        "item": "https://ashish-portfolio.aj96534.workers.dev/#overview"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Featured Projects",
+        "item": "https://ashish-portfolio.aj96534.workers.dev/#projects"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "GitHub Repositories",
+        "item": "https://ashish-portfolio.aj96534.workers.dev/#repos"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "Tech Stack",
+        "item": "https://ashish-portfolio.aj96534.workers.dev/#stack"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "Certifications",
+        "item": "https://ashish-portfolio.aj96534.workers.dev/#certifications"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "name": "Education & Experience",
+        "item": "https://ashish-portfolio.aj96534.workers.dev/#education"
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "name": "Contact",
+        "item": "https://ashish-portfolio.aj96534.workers.dev/#contact"
+      }
+    ]
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries" integrity="sha384-1DcZPGeODWbGGjS/i/n4ULX/pEc0DPcKK2WhyuWEmBXRfzOwoVTDQBN9C3C5jJHK" crossorigin="anonymous"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
 globalThis.tailwind.config = {
@@ -689,6 +775,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     :focus-visible {
       outline: 2px solid #D97707;
       outline-offset: 2px;
+    }
+
+    /* Reduced motion — respect user preference */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
   <!-- Privacy-friendly analytics — add your analytics domain below -->
