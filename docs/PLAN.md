@@ -73,6 +73,25 @@ All 11 items done: OG image, /robots.txt, /llm.txt, /sitemap.xml, Person JSON-LD
 
 ---
 
+## Phase 4c — P1 Upgrades ✅ COMPLETE (commit `9cd493a`)
+
+| Task | File(s) | Status |
+|------|---------|--------|
+| article:author/publisher OG tags | `index.html`, `src/index.js` | Done |
+| font-display=optional | `index.html` | Done |
+| Print stylesheet | `index.html` | Done |
+| Section skip links | `index.html` | Done |
+| Expanded :focus-visible | `index.html` | Done |
+| CSP violation reporting (report-uri) | `src/index.js` | Done |
+| Rate limiting (contact + visitor) | `src/index.js` | Done |
+| vCard download (/vcard) | `src/index.js` | Done |
+
+**Remaining P1 (need user input):**
+- Item 6: Bing Webmaster Tools — need Bing account
+- Item 12: Self-host Google Fonts — need font downloads
+
+---
+
 ## Success Criteria (All Phases)
 
 - `lighthouse-ci` job passes on GitHub Actions on every push.

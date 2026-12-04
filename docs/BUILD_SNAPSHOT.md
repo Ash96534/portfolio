@@ -170,12 +170,26 @@ Allow: /` as `text/plain` |
 | Security headers | ✅ 5 headers | `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Content-Security-Policy` |
 | Sitemap lastmod | ✅ Dynamic | `new Date().toISOString().split('T')[0]` per request |
 
+### Phase 4c — P1 Upgrades ✅ Complete
+
+| Element | Status | Implementation |
+|---------|--------|----------------|
+| article:author/publisher OG tags | ✅ Added | `article:author`, `article:publisher` meta tags |
+| font-display=optional | ✅ Added | Google Fonts load with `display=optional` |
+| Print stylesheet | ✅ Added | `@media print` hides nav/aside/footer, B&W text |
+| Section skip links | ✅ Added | 7 skip links to all sections with focus styling |
+| Expanded :focus-visible | ✅ Added | Button and anchor focus styles with z-index |
+| CSP violation reporting | ✅ Added | `report-uri /api/csp-report` + `/api/csp-report` endpoint |
+| Rate limiting | ✅ Added | Contact: 5/min, Visitor: 60/min per IP via KV |
+| vCard download | ✅ Added | `/vcard` route returns `.vcf` attachment |
+
 ---
 
 ## Git History (latest 6)
 
 | Commit | Message |
 |--------|---------|
+| `9cd493a` | P1 Upgrades: CSP report-uri, rate limiting, vCard, article OG tags, print CSS, skip links, font-display optional |
 | `04dc58c` | P0 Upgrades: WebPage+BreadcrumbList schema, SRI hash, preload, reduced motion, dynamic sitemap lastmod |
 | `440d7dd` | Phase 2 SEO: sitemap.xml, OG image, JSON-LD Person schema, security headers |
 | `e2a13d8` | Phase 1 SEO: title, canonical, OG, Twitter cards, favicon, lighthouserc.json |
