@@ -7,7 +7,7 @@
     "deploy": "wrangler deploy",
     "dev": "wrangler dev",
     "cf-typegen": "wrangler types",
-    "test": "node test/worker.test.js"
+    "test": "node test/worker.test.js && node test/audit.test.js"
   },
   "devDependencies": {
     "wrangler": "^4.170.0"

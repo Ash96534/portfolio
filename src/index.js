@@ -14,15 +14,6 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
 
-    // Security headers applied to all responses
-    const SECURITY_HEADERS = {
-      'X-Content-Type-Options': 'nosniff',
-      'X-Frame-Options': 'DENY',
-      'Referrer-Policy': 'strict-origin-when-cross-origin',
-      'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-      'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'",
-    };
-
     // CORS preflight
     if (request.method === 'OPTIONS') {
       return new Response(null, {
@@ -145,7 +136,10 @@ export default {
     // Health check
     if (path === '/api/health') {
       return new Response(JSON.stringify({ status: 'ok', timestamp: Date.now() }), {
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...SECURITY_HEADERS,
+        },
       });
     }
 
@@ -165,19 +159,33 @@ export default {
       count = 0;
     }
     return new Response(JSON.stringify({ count }), {
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...SECURITY_HEADERS,
+      },
     });
   },
 
   async handleResume() {
-    const pdfBytes = Uint8Array.from(atob(INLINE_RESUME), c => c.charCodeAt(0));
-    return new Response(pdfBytes, {
-      headers: {
-        'Content-Type': 'application/pdf',
-        'Content-Disposition': 'attachment; filename="ashish_jadhav_resume_nov_2026.pdf"',
-        'Cache-Control': 'public, max-age=86400',
-      },
-    });
+    try {
+      const pdfBytes = Uint8Array.from(atob(INLINE_RESUME), c => c.charCodeAt(0));
+      return new Response(pdfBytes, {
+        headers: {
+          'Content-Type': 'application/pdf',
+          'Content-Disposition': 'attachment; filename="ashish_jadhav_resume_nov_2026.pdf"',
+          'Cache-Control': 'public, max-age=86400',
+          ...SECURITY_HEADERS,
+        },
+      });
+    } catch (e) {
+      return new Response(JSON.stringify({ error: 'Resume unavailable' }), {
+        status: 500,
+        headers: {
+          'Content-Type': 'application/json',
+          ...SECURITY_HEADERS,
+        },
+      });
+    }
   },
 
   async handleProjects(env) {
@@ -186,11 +194,17 @@ export default {
         'SELECT title, description, emoji, tags, url, featured FROM projects WHERE featured = 1 ORDER BY created_at DESC'
       ).all();
       return new Response(JSON.stringify(results), {
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...SECURITY_HEADERS,
+        },
       });
     } catch (e) {
       return new Response(JSON.stringify([]), {
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...SECURITY_HEADERS,
+        },
       });
     }
   },
@@ -205,16 +219,25 @@ export default {
       });
       if (!res.ok) {
         return new Response(JSON.stringify([]), {
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            ...SECURITY_HEADERS,
+          },
         });
       }
       const data = await res.json();
       return new Response(JSON.stringify(data), {
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...SECURITY_HEADERS,
+        },
       });
     } catch (e) {
       return new Response(JSON.stringify([]), {
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...SECURITY_HEADERS,
+        },
       });
     }
   },
@@ -222,17 +245,32 @@ export default {
   async handleContact(request, env, ctx) {
     try {
       const data = await request.json();
+      if (!data.name || !data.email || !data.subject || !data.message) {
+        return new Response(JSON.stringify({ error: 'Missing required fields' }), {
+          status: 400,
+          headers: {
+            'Content-Type': 'application/json',
+            ...SECURITY_HEADERS,
+          },
+        });
+      }
       await env.DB.prepare(
         'INSERT INTO contact_messages (name, email, subject, message, created_at) VALUES (?, ?, ?, ?, ?)'
       ).bind(data.name, data.email, data.subject, data.message, Date.now()).run();
 
       return new Response(JSON.stringify({ ok: true }), {
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...SECURITY_HEADERS,
+        },
       });
     } catch (e) {
       return new Response(JSON.stringify({ error: e.message }), {
         status: 500,
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...SECURITY_HEADERS,
+        },
       });
     }
   },
@@ -245,25 +283,41 @@ export default {
         return new Response(obj.body, {
           headers: {
             'Content-Type': obj.httpMetadata?.contentType || 'application/octet-stream',
-            'Cache-Control': 'no-cache, no-store, must-revalidate',
+            'Cache-Control': 'public, max-age=86400',
+            ...SECURITY_HEADERS,
           },
         });
       }
     } catch (e) {
+      console.error('[handleStatic] Asset fetch failed:', e.message);
     }
 
     if (key === 'css/main.css') {
       return new Response(INLINE_CSS, {
-        headers: { 'Content-Type': 'text/css', 'Cache-Control': 'no-cache, no-store, must-revalidate' },
+        headers: {
+          'Content-Type': 'text/css',
+          'Cache-Control': 'no-cache, no-store, must-revalidate',
+          ...SECURITY_HEADERS,
+        },
       });
     }
     if (key === 'js/app.js') {
       return new Response(INLINE_JS, {
-        headers: { 'Content-Type': 'application/javascript', 'Cache-Control': 'no-cache, no-store, must-revalidate' },
+        headers: {
+          'Content-Type': 'application/javascript',
+          'Cache-Control': 'no-cache, no-store, must-revalidate',
+          ...SECURITY_HEADERS,
+        },
       });
     }
 
-    return new Response('Not found', { status: 404 });
+    return new Response('Not found', {
+      status: 404,
+      headers: {
+        'Content-Type': 'text/plain',
+        ...SECURITY_HEADERS,
+      },
+    });
   },
 
   async handlePortfolio(request, env, ctx) {
@@ -298,6 +352,14 @@ export default {
       console.error('[HealthCheck] KV failed:', e.message);
     }
   },
+};
+
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'",
 };
 
 const INLINE_CSS = `/* Tailwind CSS is loaded via CDN in INLINE_HTML. No custom CSS needed. */`;
