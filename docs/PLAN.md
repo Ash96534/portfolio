@@ -1,6 +1,6 @@
 # Plan — Portfolio SEO & Quality
 
-**Status:** Phase 1, Phase 2, Phase 3 complete.
+**Status:** Phases 1-4 complete.
 
 ---
 
@@ -12,7 +12,7 @@ All 11 items done: title tag, meta description, canonical URL, Open Graph tags, 
 
 ## Phase 2 — Technical SEO & Security ✅ COMPLETE (commit `440d7dd`)
 
-All 11 items done: OG image, /robots.txt, /llm.txt, /sitemap.xml, Person JSON-LD, 4 security headers, GitHub API proxy, private-repo-aware fetch, GITHUB_TOKEN as Worker secret, GITHUB_TOKEN in .env files, GH_TOKEN as GitHub repo secret.
+All 11 items done: OG image, /robots.txt, /llm.txt, /sitemap.xml, Person JSON-LD, 4 security headers (now 5 with CSP), GitHub API proxy, private-repo-aware fetch, GITHUB_TOKEN as Worker secret, GITHUB_TOKEN in .env files, GH_TOKEN as GitHub repo secret.
 
 ---
 
@@ -37,12 +37,33 @@ All 11 items done: OG image, /robots.txt, /llm.txt, /sitemap.xml, Person JSON-LD
 
 ---
 
+## Phase 4 — Mobile, Performance & Testing ✅ COMPLETE (commit `166fe3c`)
+
+| Task | File(s) | Status |
+|------|---------|--------|
+| Body min-height | `index.html` | Done |
+| Container padding (mobile-responsive) | `index.html` | Done |
+| Sidebar padding (mobile-responsive) | `index.html` | Done |
+| Main grid gap (mobile-responsive) | `index.html` | Done |
+| Touch targets (44x44px min) | `index.html` CSS | Done |
+| Focus-visible outline | `index.html` CSS | Done |
+| Font preloading (non-blocking) | `index.html` | Done |
+| Worker route tests | `test/worker.test.js` | Done |
+| npm test script | `package.json` | Done |
+
+**Tests:** `npm test` — 39 tests, 0 failed
+**Test coverage:** Security headers, all 7 route handlers, all route paths, HTML content, resume base64, KV/D1/R2 bindings, GitHub proxy
+
+---
+
 ## Success Criteria (All Phases)
 
 - `lighthouse-ci` job passes on GitHub Actions on every push.
 - `deploy-portfolio` still passes (no regressions).
+- `npm test` passes (39 tests, 0 failed).
 - Local Lighthouse run shows all audits at or above thresholds.
 - All SEO tags render correctly when viewing page source.
 - Security headers present on all responses.
 - `/api/repos` returns all repos including private ones.
 - Uptime monitoring pings `/api/health` every 15 minutes.
+- Mobile: min-h-screen, responsive padding, 44px touch targets.
