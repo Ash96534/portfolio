@@ -155,8 +155,20 @@ Allow: /` as `text/plain` |
 | `llm.txt` | ✅ Worker route | AI crawler summary as `text/plain` |
 | `sitemap.xml` | ✅ Worker route | XML sitemap with portfolio + resume URLs |
 | Person JSON-LD | ✅ `application/ld+json` | Schema.org Person with name, url, image, jobTitle, email, sameAs |
-| Security headers | ✅ 4 headers | `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` |
+| Security headers | ✅ 5 headers | `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Content-Security-Policy` |
 | OG image | ✅ 1200×630 SVG | `static/og-image.svg` |
+
+### Phase 4b — P0 SEO & Performance Upgrades ✅ Complete
+
+| Element | Status | Implementation |
+|---------|--------|----------------|
+| WebPage structured data | ✅ Added | Schema.org `WebPage` JSON-LD with inLanguage, author, publisher, dateCreated/modified |
+| BreadcrumbList structured data | ✅ Added | 8-item breadcrumb navigation (Home → Contact) |
+| SRI hash | ✅ Added | `sha384-1DcZPGeODWbGGjS/i/n4ULX/pEc0DPcKK2WhyuWEmBXRfzOwoVTDQBN9C3C5jJHK` on Tailwind CDN script |
+| Font/image preload | ✅ Added | `rel="preload"` for `/og-image.svg` and `/favicon.svg` |
+| Reduced motion CSS | ✅ Added | `@media (prefers-reduced-motion: reduce)` disables animations/transitions |
+| Security headers | ✅ 5 headers | `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Content-Security-Policy` |
+| Sitemap lastmod | ✅ Dynamic | `new Date().toISOString().split('T')[0]` per request |
 
 ---
 
@@ -164,6 +176,7 @@ Allow: /` as `text/plain` |
 
 | Commit | Message |
 |--------|---------|
+| `04dc58c` | P0 Upgrades: WebPage+BreadcrumbList schema, SRI hash, preload, reduced motion, dynamic sitemap lastmod |
 | `440d7dd` | Phase 2 SEO: sitemap.xml, OG image, JSON-LD Person schema, security headers |
 | `e2a13d8` | Phase 1 SEO: title, canonical, OG, Twitter cards, favicon, lighthouserc.json |
 | `aa8cf9d` | Build snapshot: add meta description, sync INLINE_HTML to Worker |

@@ -56,6 +56,23 @@ All 11 items done: OG image, /robots.txt, /llm.txt, /sitemap.xml, Person JSON-LD
 
 ---
 
+## Phase 4b — P0 SEO & Performance Upgrades ✅ COMPLETE (commit `04dc58c`)
+
+| Task | File(s) | Status |
+|------|---------|--------|
+| WebPage structured data | `index.html`, `src/index.js` | Done |
+| BreadcrumbList structured data | `index.html`, `src/index.js` | Done |
+| Image alt text audit | `index.html` | Done (no `` tags) |
+| Image width/height attributes | `index.html` | Done (no `` tags) |
+| Dynamic sitemap lastmod | `src/index.js` | Done |
+| Font/image preload | `index.html` | Done |
+| `loading="lazy"` on images | `index.html` | Done (no `` tags) |
+| ARIA labels on interactive elements | `index.html` | Done |
+| Reduced motion media query | `index.html` | Done |
+| SRI hash on Tailwind CDN | `index.html` | Done |
+
+---
+
 ## Success Criteria (All Phases)
 
 - `lighthouse-ci` job passes on GitHub Actions on every push.
