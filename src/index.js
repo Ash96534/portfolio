@@ -1347,14 +1347,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <button type="button" data-skill="cpp" data-skill-label="C / C++" class="skill-matrix-btn w-full text-left p-2.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change ease-state-change flex flex-col gap-1.5">
                   <div class="flex items-center justify-between gap-2">
                     <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">C / C++</span>
-                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Prof · 80%</span>
-                  </div>
+                                      </div>
                                   </button>
                 <button type="button" data-skill="javascript" data-skill-label="JavaScript" class="skill-matrix-btn w-full text-left p-2.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change ease-state-change flex flex-col gap-1.5">
                   <div class="flex items-center justify-between gap-2">
                     <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">JavaScript</span>
-                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Prof · 82%</span>
-                  </div>
+                                      </div>
                                   </button>
               </div>
             </div>
@@ -1378,8 +1376,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <button type="button" data-skill="rest" data-skill-label="REST APIs / NiceGUI" class="skill-matrix-btn w-full text-left p-2.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change ease-state-change flex flex-col gap-1.5">
                   <div class="flex items-center justify-between gap-2">
                     <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">REST APIs / NiceGUI</span>
-                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Prof · 84%</span>
-                  </div>
+                                      </div>
                                   </button>
               </div>
             </div>
@@ -1403,8 +1400,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <button type="button" data-skill="cuda" data-skill-label="CUDA / Deep Learning" class="skill-matrix-btn w-full text-left p-2.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change ease-state-change flex flex-col gap-1.5">
                   <div class="flex items-center justify-between gap-2">
                     <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">CUDA / Deep Learning</span>
-                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Prof · 80%</span>
-                  </div>
+                                      </div>
                                   </button>
               </div>
             </div>
@@ -1466,7 +1462,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <p class="text-dark-on-surface" data-design-text-token="mono-sm">Ashish Jadhav (@Ash96534) — Pune, Maharashtra</p>
               <p class="text-dark-on-surface-variant" data-design-text-token="mono-sm">Focus: AI/ML, Computer Vision, Dev Tools &amp; Real-Time Systems</p>
               <p class="text-dark-primary pt-1" data-design-text-token="mono-sm">$ stack --summary</p>
-              <p class="text-dark-secondary" data-design-text-token="mono-sm">Core: Python (92%), PyTorch (88%), OpenCV (86%), FastAPI (86%)</p>
+              <p class="text-dark-secondary" data-design-text-token="mono-sm">Core: Python, PyTorch, OpenCV, FastAPI</p>
               <p class="text-dark-on-surface-variant" data-design-text-token="mono-sm">Tip: Click any skill card on the left or a command chip above.</p>
             </div>
           </div>
