@@ -111,13 +111,23 @@ The mobile wireframe has:
 
 ---
 
-## Open Items Requiring User Confirmation
+## Deployment Status
 
-1. **Workers subdomain:** Is your Cloudflare Workers subdomain `aj96534`? (affects `workers_dev` and all hardcoded URLs)
-2. **R2 bucket contents:** Are static assets (favicon.svg, og-image.svg, icons, resume PDF) already uploaded to the `portfolio-assets` R2 bucket? Or should they be inlined/served differently?
-3. **D1 database schema:** Is the `portfolio-db` D1 database already created with the `projects` and `contact_messages` tables (per `data/seed.sql`)?
-4. **GitHub token:** Is `GITHUB_TOKEN` configured as a Worker secret with `repo` scope?
-5. **Deploy after fixes:** Should I proceed with committing and pushing the fixes to GitHub?
+**Pushed to GitHub:** `main` branch at commit `837a9d8`  
+**CI/CD:** GitHub Actions `deploy-portfolio` workflow triggered automatically on push  
+**Worker:** `ashish-portfolio` on Cloudflare Workers  
+**Target URL:** `https://ashish-portfolio.aj96534.workers.dev`
+
+## Runtime Configuration Required (verify in Cloudflare dashboard)
+
+| # | Item | Status | Notes |
+|---|------|--------|-------|
+| 1 | Workers subdomain is `aj96534` | ⬜ | Confirm in Cloudflare dashboard > Workers > Domains > subdomain. All hardcoded URLs reference `ashish-portfolio.aj96534.workers.dev` |
+| 2 | `VISITOR_KV` KV namespace binding | ⬜ | ID: `7accbaaca4d14106b6a5db2f146f61f8` |
+| 3 | `DB` D1 database binding | ⬜ | ID: `0408de0c-740c-4680-a02b-cdfa23c6eae6`, tables per `data/seed.sql` |
+| 4 | `ASSETS` R2 bucket binding | ⬜ | Bucket: `portfolio-assets` |
+| 5 | `GITHUB_TOKEN` Worker secret | ⬜ | Needs `repo` scope for `/api/repos` proxy |
+| 6 | GitHub repo secrets | ⬜ | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_WORKERS_SUBDOMAIN` |
 
 ---
 
