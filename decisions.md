@@ -129,6 +129,28 @@ The mobile wireframe has:
 | 5 | `GITHUB_TOKEN` Worker secret | ⬜ | Needs `repo` scope for `/api/repos` proxy |
 | 6 | GitHub repo secrets | ⬜ | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_WORKERS_SUBDOMAIN` |
 
+## D13: Serve resume via inline base64 (D13)
+
+**Decision:** Inline the resume PDF as base64 in `INLINE_RESUME` constant instead of serving from R2 or local filesystem.
+
+**Rationale:** Cloudflare Workers cannot read the local filesystem at runtime. The resume PDF (`docs/Ashish_Jadhav_resume_nov_2026.pdf`) was converted to base64 and inlined as `INLINE_RESUME`. The `handleResume()` method decodes it with `atob()` and serves it as `application/pdf`. This avoids needing to upload to R2 or configure additional routes.
+
+**Alternatives considered:**
+- Serve from R2 `ASSETS` bucket → Requires manual upload to R2 bucket, additional complexity.
+- Serve from `/docs/*` route → Workers can't read local `docs/` directory at runtime.
+
+---
+
+## D14: Remove skill percentages and progress bars (D14)
+
+**Decision:** Remove all `data-skill-level`, `data-skill-repos`, `data-m-skill-level`, `data-m-skill-repos` attributes, level text spans (e.g. "Core · 92%"), and progress bar visuals (w-[92%] bars) from skill matrix buttons.
+
+**Rationale:** User confirmed percentages and progress bars "look weird and hold no ground." Skill buttons now show only the skill name (e.g. "Python") without level percentages or progress bars.
+
+**Alternatives considered:**
+- Keep percentages but hide visually with CSS → Rejected, user wants them removed entirely.
+- Replace with text-only descriptors (e.g. "Core") → Rejected, user wants them gone completely.
+
 ---
 
 ## Related Documentation
