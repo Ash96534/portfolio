@@ -172,6 +172,24 @@ The frontend JS now:
 
 ---
 
+## D16: Dynamic repo slots — no 20-repo limit (D16)
+
+**Decision:** Removed all 20 hardcoded repo slot buttons from `repo-grid-scroll` HTML. The container is now empty, and `renderDynamicRepoGrid()` creates slots dynamically based on the actual number of repos returned by the `/api/repos` API.
+
+**Rationale:** User has more than 20 repos. The previous design was hardcoded to exactly 20 slots, which would truncate repos beyond #20. By making slots dynamic, any number of repos can be displayed. The `renderDynamicRepoGrid()` function already clears the grid and creates buttons for each repo in the API response — it just needed the HTML to not pre-populate with 20 static buttons.
+
+**Implementation:**
+- `repo-grid-scroll` div is empty in HTML
+- `renderDynamicRepoGrid(repos)` iterates over all repos from the API, creating one button per repo
+- Slot counter (`slotCounter`), roster label (`rosterLabel`), slots badge (`slotsBadge`), and slot range label (`slotRangeLabel`) all update based on `repos.length`
+- Supports any number of repos (1, 20, 100, etc.)
+
+**Alternatives considered:**
+- Keep 20 static slots with pagination → Rejected, adds complexity; dynamic slots are simpler and more flexible.
+- Cap at 20 repos → Rejected, user explicitly wants all repos displayed.
+
+---
+
 ## Related Documentation
 
 | File | Purpose |
