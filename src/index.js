@@ -1897,7 +1897,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               .then(function (data) {
                 if (!data || !data.content) return;
                 var decoded = atob(data.content.replace(/\\n/g, ''));
-                var rawLines = decoded.split('\n').slice(0, 14);
+                var rawLines = decoded.split('\\n').slice(0, 14);
                 var formatted = rawLines.map(function (ln) {
                   if (ln.indexOf('# ') === 0) return ['text-dark-primary', ln];
                   if (ln.indexOf('##') === 0) return ['text-dark-secondary', ln];
