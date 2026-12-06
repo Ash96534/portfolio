@@ -1704,6 +1704,449 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
   </div>
 
+  <script>
+    (function () {
+      var PORTFOLIO_API_CONFIG = {
+        githubUsername: 'Ash96534',
+        endpoints: {
+          githubUser: '/api/health',
+          githubRepos: '/api/repos',
+          projects: '',
+          certifications: '',
+          education: '',
+          stack: ''
+        }
+      };
+
+      var filterBtns = document.querySelectorAll('.project-filter-btn');
+      var cards = document.querySelectorAll('.project-card');
+      var profileCatBtns = document.querySelectorAll('.profile-cat-btn');
+      var profileStackBtns = document.querySelectorAll('.profile-stack-btn');
+      var profileStatus = document.getElementById('profile-filter-status');
+      var profileReset = document.getElementById('profile-filter-reset');
+
+      var activeCat = 'all';
+      var activeStack = 'all';
+      var liveRepos = null;
+
+      var repoFilterMap = [
+        { cat: 'systems', stacks: ['cpp', 'docker'] },
+        { cat: 'web', stacks: ['typescript', 'react'] },
+        { cat: 'ml', stacks: ['python'] },
+        { cat: 'cli', stacks: ['python', 'docker'] },
+        { cat: 'systems', stacks: ['postgresql', 'docker'] }
+      ];
+
+      function getCharBtns() {
+        return document.querySelectorAll('.repo-char-btn');
+      }
+
+      function syncProfileUI() {
+        profileCatBtns.forEach(function (b) {
+          var active = b.getAttribute('data-profile-cat') === activeCat;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('bg-light-primary', active);
+          b.classList.toggle('text-light-on-primary', active);
+          b.classList.toggle('bg-light-surface-container-low', !active);
+          b.classList.toggle('border', !active);
+          b.classList.toggle('border-light-outline-variant', !active);
+          b.classList.toggle('text-light-on-surface-variant', !active);
+        });
+
+        filterBtns.forEach(function (b) {
+          var active = b.getAttribute('data-filter') === activeCat;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('bg-light-primary', active);
+          b.classList.toggle('text-light-on-primary', active);
+          b.classList.toggle('bg-light-surface-container-lowest', !active);
+          b.classList.toggle('border', !active);
+          b.classList.toggle('border-light-outline-variant', !active);
+          b.classList.toggle('text-light-on-surface-variant', !active);
+        });
+
+        profileStackBtns.forEach(function (b) {
+          var active = b.getAttribute('data-profile-stack') === activeStack;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('bg-light-secondary-container', active);
+          b.classList.toggle('border-light-secondary', active);
+          b.classList.toggle('text-light-secondary', active);
+          b.classList.toggle('bg-light-surface-container-low', !active);
+          b.classList.toggle('border-light-outline-variant', !active);
+          b.classList.toggle('text-light-on-surface-variant', !active);
+        });
+
+        var visibleProjects = 0;
+        cards.forEach(function (card) {
+          var cat = card.getAttribute('data-category') || 'all';
+          var stacks = (card.getAttribute('data-stack') || 'all').split(',');
+          var catMatch = activeCat === 'all' || cat === activeCat || cat === 'all';
+          var stackMatch = activeStack === 'all' || stacks.indexOf(activeStack) !== -1 || stacks.indexOf('all') !== -1;
+          var show = catMatch && stackMatch;
+          card.classList.toggle('hidden', !show);
+          if (show) visibleProjects++;
+        });
+
+        var visibleRepos = 0;
+        var firstVisibleRepo = null;
+        var selectedStillVisible = false;
+        getCharBtns().forEach(function (btn) {
+          var idx = parseInt(btn.getAttribute('data-repo-idx') || '0', 10);
+          var btnCat = btn.getAttribute('data-repo-cat');
+          var btnStacks = btn.getAttribute('data-repo-stack');
+          var info = btnCat && btnStacks
+            ? { cat: btnCat, stacks: btnStacks.split(',') }
+            : repoFilterMap[idx % repoFilterMap.length];
+          var catMatch = activeCat === 'all' || info.cat === activeCat;
+          var stackMatch = activeStack === 'all' || info.stacks.indexOf(activeStack) !== -1;
+          var show = catMatch && stackMatch;
+          btn.classList.toggle('hidden', !show);
+          if (show) {
+            visibleRepos++;
+            if (!firstVisibleRepo) firstVisibleRepo = btn;
+            if (btn.getAttribute('aria-selected') === 'true') selectedStillVisible = true;
+          }
+        });
+
+        if (!selectedStillVisible && firstVisibleRepo) {
+          firstVisibleRepo.click();
+        }
+
+        if (profileStatus) {
+          profileStatus.textContent = 'Showing ' + visibleProjects + ' projects · ' + visibleRepos + ' repos';
+        }
+      }
+
+      profileCatBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeCat = btn.getAttribute('data-profile-cat') || 'all';
+          syncProfileUI();
+        });
+      });
+
+      profileStackBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeStack = btn.getAttribute('data-profile-stack') || 'all';
+          syncProfileUI();
+        });
+      });
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeCat = btn.getAttribute('data-filter') || 'all';
+          syncProfileUI();
+        });
+      });
+
+      if (profileReset) {
+        profileReset.addEventListener('click', function () {
+          activeCat = 'all';
+          activeStack = 'all';
+          syncProfileUI();
+        });
+      }
+
+      var copyBtn = document.getElementById('copy-email-btn');
+      var copyLabel = document.getElementById('copy-email-label');
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('ashishjadhav96534@gmail.com').catch(function () {});
+          }
+          copyLabel.textContent = 'Email Copied';
+          setTimeout(function () {
+            copyLabel.textContent = 'Copy Email';
+          }, 1800);
+        });
+      }
+
+      var repoIcons = [
+        'memory','language','hub','terminal','database',
+        'code','sports_esports','security','cloud','api',
+        'deployed_code','analytics','dns','bug_report','extension',
+        'smart_toy','grid_view','bolt','layers','build'
+      ];
+      var repoTypes = [
+        ['TYPE: SYSTEMS / C++', 'C++20', 'MIT', '48', 'w-4/5', 'w-3/4'],
+        ['TYPE: FULL-STACK WEB', 'TS / NEXT', 'MIT', '62', 'w-3/4', 'w-4/5'],
+        ['TYPE: ML / DATA', 'PYTORCH', 'APACHE-2.0', '35', 'w-5/6', 'w-2/3'],
+        ['TYPE: CLI / TOOLING', 'CLI / BASH', 'MIT', '29', 'w-2/3', 'w-5/6'],
+        ['TYPE: DATABASES', 'POSTGRES', 'MIT', '41', 'w-3/4', 'w-3/4']
+      ];
+
+      var repoGrid = document.getElementById('repo-grid-scroll');
+      var statGithubRepos = document.getElementById('stat-github-repos');
+      var rosterLabel = document.getElementById('repo-roster-label');
+      var slotsBadge = document.getElementById('repo-slots-badge');
+      var slotRangeLabel = document.getElementById('repo-slot-range-label');
+      var syncBtn = document.getElementById('repo-sync-btn');
+      var launchLink = document.getElementById('repo-launch-link');
+      var slotCounter = document.getElementById('repo-slot-counter');
+      var bioIcon = document.getElementById('repo-bio-icon');
+      var bioCls = document.getElementById('repo-bio-class');
+      var bioTitle = document.getElementById('repo-bio-title');
+      var bioMeta = document.getElementById('repo-bio-meta');
+      var statStack = document.getElementById('repo-stat-stack');
+      var statCommits = document.getElementById('repo-stat-commits');
+      var statLicense = document.getElementById('repo-stat-license');
+      var bar1 = document.getElementById('repo-bar-1');
+      var bar2 = document.getElementById('repo-bar-2');
+      var readmeBox = document.getElementById('repo-readme-scroll');
+
+      function pad2(n) {
+        return (n < 10 ? '0' : '') + n;
+      }
+
+      function iconForLang(lang, idx) {
+        var l = (lang || '').toLowerCase();
+        if (l === 'c++' || l === 'c' || l === 'rust') return 'memory';
+        if (l === 'typescript' || l === 'javascript' || l === 'html' || l === 'css') return 'language';
+        if (l === 'python' || l === 'jupyter notebook') return 'hub';
+        if (l === 'shell' || l === 'go') return 'terminal';
+        if (l === 'sql' || l === 'plpgsql') return 'database';
+        return repoIcons[idx % repoIcons.length];
+      }
+
+      function classifyRepo(repo, idx) {
+        var l = (repo.language || '').toLowerCase();
+        var cat = repoFilterMap[idx % repoFilterMap.length].cat;
+        var stacks = [];
+        if (l === 'c++' || l === 'c' || l === 'rust') { cat = 'systems'; stacks.push('cpp'); }
+        else if (l === 'typescript' || l === 'javascript' || l === 'html' || l === 'css') { cat = 'web'; stacks.push('typescript', 'react'); }
+        else if (l === 'python' || l === 'jupyter notebook') { cat = 'ml'; stacks.push('python'); }
+        else if (l === 'shell' || l === 'go') { cat = 'cli'; stacks.push('docker'); }
+        else if (l === 'sql') { cat = 'systems'; stacks.push('postgresql'); }
+        if (stacks.length === 0) stacks = repoFilterMap[idx % repoFilterMap.length].stacks;
+        return { cat: cat, stacks: stacks };
+      }
+
+      function renderReadmeLines(lines) {
+        if (!readmeBox) return;
+        readmeBox.innerHTML = '';
+        lines.forEach(function (line) {
+          var p = document.createElement('p');
+          p.className = line[0];
+          p.setAttribute('data-design-text-token', 'mono-sm');
+          p.textContent = line[1];
+          readmeBox.appendChild(p);
+        });
+        readmeBox.scrollTop = 0;
+      }
+
+      function bindRepoBtn(btn) {
+        btn.addEventListener('click', function () {
+          var allBtns = getCharBtns();
+          var total = allBtns.length;
+          var idx = parseInt(btn.getAttribute('data-repo-idx') || '0', 10);
+          var num = pad2(idx + 1);
+
+          allBtns.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.classList.toggle('bg-dark-surface-container-high', active);
+            b.classList.toggle('border-accent', active);
+            b.classList.toggle('bg-dark-surface-container', !active);
+            b.classList.toggle('border-dark-outline-variant', !active);
+            var badge = b.querySelector('.repo-p1-badge');
+            if (badge) badge.classList.toggle('hidden', !active);
+          });
+
+          if (slotCounter) slotCounter.textContent = 'SLOT ' + num + ' / ' + pad2(total);
+
+          if (liveRepos && liveRepos[idx]) {
+            var repo = liveRepos[idx];
+            var lang = repo.language || 'Code';
+            var lic = (repo.license && repo.license.spdx_id) ? repo.license.spdx_id : 'OPEN';
+            var updatedYear = repo.updated_at ? repo.updated_at.slice(0, 4) : '2026';
+            var icon = iconForLang(repo.language, idx);
+            if (bioIcon) bioIcon.textContent = icon;
+            if (bioCls) bioCls.textContent = 'LANG: ' + lang.toUpperCase();
+            if (bioTitle) bioTitle.textContent = repo.full_name || ('Ash96534/' + repo.name);
+            if (bioMeta) bioMeta.textContent = lang + ' · ★ ' + repo.stargazers_count + ' · Forks ' + repo.forks_count + ' · Updated ' + updatedYear;
+            if (statStack) statStack.textContent = lang.toUpperCase();
+            if (statCommits) statCommits.textContent = repo.size + ' KB';
+            if (statLicense) statLicense.textContent = lic;
+            if (bar1) bar1.className = 'h-full bg-dark-primary w-4/5';
+            if (bar2) bar2.className = 'h-full bg-dark-secondary w-3/4';
+            if (launchLink) launchLink.href = repo.html_url || 'https://github.com/Ash96534';
+
+            renderReadmeLines([
+              ['text-dark-primary', '# ' + repo.name],
+              ['text-dark-on-surface-variant', repo.description || 'Loading README.md from GitHub...'],
+              ['text-dark-secondary', '## Quick Start'],
+              ['text-dark-on-surface-variant', '$ git clone ' + (repo.clone_url || ('https://github.com/Ash96534/' + repo.name + '.git'))]
+            ]);
+
+            fetch('https://api.github.com/repos/Ash96534/' + encodeURIComponent(repo.name) + '/readme')
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (data) {
+                if (!data || !data.content) return;
+                var decoded = atob(data.content.replace(/\n/g, ''));
+                var rawLines = decoded.split('\n').slice(0, 14);
+                var formatted = rawLines.map(function (ln) {
+                  if (ln.indexOf('# ') === 0) return ['text-dark-primary', ln];
+                  if (ln.indexOf('##') === 0) return ['text-dark-secondary', ln];
+                  return ['text-dark-on-surface-variant', ln || ' '];
+                });
+                if (formatted.length > 0) renderReadmeLines(formatted);
+              })
+              .catch(function () {});
+          } else {
+            var icon = repoIcons[idx % repoIcons.length];
+            var meta = repoTypes[idx % repoTypes.length];
+            if (bioIcon) bioIcon.textContent = icon;
+            if (bioCls) bioCls.textContent = meta[0];
+            if (bioTitle) bioTitle.textContent = 'Ash96534/repo-' + num;
+            if (bioMeta) bioMeta.textContent = meta[1] + ' · ★ [—] · Forks [—] · Updated [2026]';
+            if (statStack) statStack.textContent = meta[1];
+            if (statCommits) statCommits.textContent = '[' + meta[3] + ']';
+            if (statLicense) statLicense.textContent = meta[2];
+            if (bar1) bar1.className = 'h-full bg-dark-primary ' + meta[4];
+            if (bar2) bar2.className = 'h-full bg-dark-secondary ' + meta[5];
+            if (launchLink) launchLink.href = 'https://github.com/Ash96534';
+
+            renderReadmeLines([
+              ['text-dark-primary', '# Ash96534/repo-' + num],
+              ['text-dark-on-surface-variant', '[Paste repository ' + num + ' overview here — problem solved, architecture, and key results.]'],
+              ['text-dark-secondary', '## Features'],
+              ['text-dark-on-surface-variant', '- [Feature 01: Core module & data structures]'],
+              ['text-dark-on-surface-variant', '- [Feature 02: Automated test & benchmark suite]'],
+              ['text-dark-secondary', '## Quick Start'],
+              ['text-dark-on-surface-variant', '$ git clone https://github.com/Ash96534/repo-' + num + '.git']
+            ]);
+          }
+        });
+      }
+
+      getCharBtns().forEach(bindRepoBtn);
+
+      var repoSubtitleCount = document.getElementById('repo-subtitle-count');
+      var profileAvatarBox = document.getElementById('profile-avatar-box');
+      var profileBioEl = document.getElementById('profile-bio');
+
+      function renderDynamicRepoGrid(repos) {
+        if (!repoGrid || !repos || !repos.length) return;
+        liveRepos = repos;
+        repoGrid.innerHTML = '';
+        var total = repos.length;
+        var totalStr = pad2(total);
+
+        if (statGithubRepos) statGithubRepos.textContent = totalStr;
+        if (repoSubtitleCount) repoSubtitleCount.textContent = String(total);
+        if (rosterLabel) rosterLabel.textContent = 'ASH96534 // ' + total + '-REPO ROSTER';
+        if (slotsBadge) slotsBadge.textContent = total + ' SLOTS';
+        if (slotRangeLabel) slotRangeLabel.textContent = 'CLICK ANY SLOT (01–' + totalStr + ')';
+
+        repos.forEach(function (repo, idx) {
+          var isFirst = idx === 0;
+          var info = classifyRepo(repo, idx);
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'option');
+          btn.setAttribute('aria-selected', isFirst ? 'true' : 'false');
+          btn.setAttribute('data-repo-idx', String(idx));
+          btn.setAttribute('data-repo-cat', info.cat);
+          btn.setAttribute('data-repo-stack', info.stacks.join(','));
+          btn.className = 'repo-char-btn text-left ' + (isFirst ? 'bg-dark-surface-container-high border-2 border-accent' : 'bg-dark-surface-container border-2 border-dark-outline-variant hover:border-dark-primary') + ' rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95';
+
+          var box = document.createElement('div');
+          box.className = 'relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center';
+          var ic = document.createElement('span');
+          ic.className = 'material-symbols-outlined text-[26px] text-dark-on-surface';
+          ic.setAttribute('aria-hidden', 'true');
+          ic.textContent = iconForLang(repo.language, idx);
+          var badge = document.createElement('span');
+          badge.className = 'repo-p1-badge ' + (isFirst ? '' : 'hidden ') + 'absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm';
+          badge.setAttribute('data-design-text-token', 'mono-sm');
+          badge.textContent = 'P1';
+          box.appendChild(ic);
+          box.appendChild(badge);
+
+          var lbl = document.createElement('span');
+          lbl.className = 'font-mono text-mono-sm ' + (isFirst ? 'text-dark-primary' : 'text-dark-on-surface') + ' truncate';
+          lbl.setAttribute('data-design-text-token', 'mono-sm');
+          lbl.textContent = repo.name;
+
+          btn.appendChild(box);
+          btn.appendChild(lbl);
+          bindRepoBtn(btn);
+          repoGrid.appendChild(btn);
+        });
+
+        var firstBtn = repoGrid.querySelector('.repo-char-btn');
+        if (firstBtn) firstBtn.click();
+        syncProfileUI();
+      }
+
+      function syncGitHubUser() {
+        var url = PORTFOLIO_API_CONFIG.endpoints.githubUser;
+        if (!url) return;
+        fetch(url)
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (user) {
+            if (!user) return;
+            if (typeof user.public_repos === 'number' && user.public_repos > 0) {
+              if (statGithubRepos) statGithubRepos.textContent = pad2(user.public_repos);
+              if (repoSubtitleCount) repoSubtitleCount.textContent = String(user.public_repos);
+            }
+            if (user.bio && profileBioEl) {
+              profileBioEl.textContent = user.bio;
+            }
+            if (user.avatar_url && profileAvatarBox) {
+              profileAvatarBox.innerHTML = '';
+              var img = document.createElement('img');
+              img.src = user.avatar_url;
+              img.alt = 'Ash96534 avatar';
+              img.className = 'w-full h-full object-cover';
+              profileAvatarBox.appendChild(img);
+            }
+          })
+          .catch(function () {});
+      }
+
+      function fetchOptionalEndpoint(url, onData) {
+        if (!url) return;
+        fetch(url)
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (data) { if (data && onData) onData(data); })
+          .catch(function () {});
+      }
+
+      function syncGitHubRepos() {
+        var labelSpan = syncBtn ? syncBtn.querySelector('span') : null;
+        if (labelSpan) labelSpan.textContent = 'Syncing...';
+        var url = PORTFOLIO_API_CONFIG.endpoints.githubRepos;
+        if (!url) return;
+        fetch(url)
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (data) {
+            if (Array.isArray(data) && data.length > 0) {
+              renderDynamicRepoGrid(data);
+              if (labelSpan) labelSpan.textContent = 'Synced (' + data.length + ')';
+            } else {
+              if (labelSpan) labelSpan.textContent = 'Sync GitHub';
+            }
+          })
+          .catch(function () {
+            if (labelSpan) labelSpan.textContent = 'Sync GitHub';
+          });
+      }
+
+      if (syncBtn) {
+        syncBtn.addEventListener('click', function () {
+          syncGitHubUser();
+          syncGitHubRepos();
+        });
+      }
+      syncGitHubUser();
+      syncGitHubRepos();
+
+      fetchOptionalEndpoint(PORTFOLIO_API_CONFIG.endpoints.projects, function () {});
+      fetchOptionalEndpoint(PORTFOLIO_API_CONFIG.endpoints.certifications, function () {});
+      fetchOptionalEndpoint(PORTFOLIO_API_CONFIG.endpoints.education, function () {});
+      fetchOptionalEndpoint(PORTFOLIO_API_CONFIG.endpoints.stack, function () {});
+    })();
+  </script>
+
 </body></html>`;
 
 
