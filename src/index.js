@@ -1261,42 +1261,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">ROSTER GRID (SCROLL ↕)</span>
                 <span id="repo-slots-badge" class="font-mono text-mono-sm text-dark-secondary tabular-nums" data-design-text-token="mono-sm">— SLOTS</span>
               </div>
-              <div id="repo-grid-scroll" class="grid grid-cols-4 gap-2 max-h-[380px] overflow-y-auto pr-1" role="listbox" aria-label="Select from 20 GitHub repositories">
-                <button type="button" role="option" aria-selected="true" data-repo-idx="0" class="repo-char-btn text-left bg-dark-surface-container-high border-2 border-accent rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95">
-                  <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
-                    <span class="material-symbols-outlined text-[26px] text-dark-on-surface" aria-hidden="true">memory</span>
-                    <span class="repo-p1-badge absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
-                  </div>
-                  <span class="font-mono text-mono-sm text-dark-primary truncate" data-design-text-token="mono-sm">repo-01</span>
-                </button>
-                <button type="button" role="option" aria-selected="false" data-repo-idx="1" class="repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant hover:border-dark-primary rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95">
-                  <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
-                    <span class="material-symbols-outlined text-[26px] text-dark-on-surface" aria-hidden="true">language</span>
-                    <span class="repo-p1-badge hidden absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
-                  </div>
-                  <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">repo-02</span>
-                </button>
-                <button type="button" role="option" aria-selected="false" data-repo-idx="2" class="repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant hover:border-dark-primary rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95">
-                  <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
-                    <span class="material-symbols-outlined text-[26px] text-dark-on-surface" aria-hidden="true">hub</span>
-                    <span class="repo-p1-badge hidden absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
-                  </div>
-                  <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">repo-03</span>
-                </button>
-                <button type="button" role="option" aria-selected="false" data-repo-idx="3" class="repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant hover:border-dark-primary rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95">
-                  <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
-                    <span class="material-symbols-outlined text-[26px] text-dark-on-surface" aria-hidden="true">terminal</span>
-                    <span class="repo-p1-badge hidden absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
-                  </div>
-                  <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">repo-04</span>
-                </button>
-                <button type="button" role="option" aria-selected="false" data-repo-idx="4" class="repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant hover:border-dark-primary rounded-sm p-1.5 flex flex-col gap-1 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95">
-                  <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
-                    <span class="material-symbols-outlined text-[26px] text-dark-on-surface" aria-hidden="true">database</span>
-                    <span class="repo-p1-badge hidden absolute top-1 left-1 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
-                  </div>
-                  <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">repo-05</span>
-                </button>
+              <div id="repo-grid-scroll" class="grid grid-cols-4 gap-2 max-h-[380px] overflow-y-auto pr-1" role="listbox" aria-label="Select from GitHub repositories">
               </div>
             </div>
 
