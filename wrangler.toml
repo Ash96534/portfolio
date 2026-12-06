@@ -1,0 +1,36 @@
+name = "ashish-portfolio"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# NOTE: workers_dev = true deploys to <name>.<account-subdomain>.workers.dev
+# All hardcoded URLs in src/index.js (canonical, og:url, og:image, sitemap, etc.)
+# reference https://ashish-portfolio.aj96534.workers.dev
+# Ensure your Cloudflare account's Workers subdomain is "aj96534" so these match.
+# If your subdomain is different, update all hardcoded URLs in src/index.js accordingly.
+
+[[kv_namespaces]]
+binding = "VISITOR_KV"
+id = "7accbaaca4d14106b6a5db2f146f61f8"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "portfolio-db"
+database_id = "0408de0c-740c-4680-a02b-cdfa23c6eae6"
+
+[[r2_buckets]]
+binding = "ASSETS"
+bucket_name = "portfolio-assets"
+
+[observability]
+enabled = true
+
+# REMOVED: [assets] directory = "static"
+# Reason: Conflict with Worker's handleStatic() route handler.
+#   - [assets] serves static/ files at deploy time via Cloudflare's static asset server
+#   - handleStatic() fetches from R2 bucket ASSETS at runtime for /static/ paths
+#   - When [assets] is active, static asset server takes priority, so handleStatic()
+#     is never reached and the R2 ASSETS binding is unused for /static/ paths
+#   - INLINE_CSS and INLINE_JS are already embedded in INLINE_HTML, so no separate
+#     CSS/JS files are needed from static/
+#   - Static assets (favicon, og-image, icons, PDF) are served via R2 or inlined

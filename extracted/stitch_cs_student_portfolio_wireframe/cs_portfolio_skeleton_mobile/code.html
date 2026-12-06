@@ -1,0 +1,1520 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth dark-theme"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ash96534 — CS Portfolio Skeleton (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97707',
+        'light-primary': '#012D1D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B4332',
+        'light-on-primary-container': '#C1ECD4',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE3',
+        'light-on-secondary-container': '#6E3900',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+        'dark-primary': '#A5D0B9',
+        'dark-on-primary': '#0E3727',
+        'dark-primary-container': '#1B4332',
+        'dark-on-primary-container': '#C1ECD4',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#6E3900',
+        'dark-on-secondary-container': '#FFDCC3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#414844',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#414844',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    html.dark-theme body, html.dark-theme .bg-light-surface { background-color: #131412 !important; color: #E4E2DF !important; }
+    html.dark-theme .bg-light-surface-container-lowest { background-color: #1F201E !important; }
+    html.dark-theme .bg-light-surface-container-low { background-color: #191A18 !important; }
+    html.dark-theme .bg-light-surface-variant { background-color: #2A2B28 !important; }
+    html.dark-theme .text-light-on-surface { color: #E4E2DF !important; }
+    html.dark-theme .text-light-on-surface-variant { color: #C1C8C2 !important; }
+    html.dark-theme .border-light-outline-variant { border-color: #414844 !important; }
+    html.dark-theme .border-light-surface-container { border-color: #2A2B28 !important; }
+    html.dark-theme .bg-light-primary { background-color: #A5D0B9 !important; color: #012D1D !important; }
+    html.dark-theme .text-light-on-primary { color: #012D1D !important; }
+    html.dark-theme .text-light-primary { color: #A5D0B9 !important; }
+    html.dark-theme .border-light-primary { border-color: #A5D0B9 !important; }
+    html.dark-theme .bg-light-secondary-container { background-color: #3B2816 !important; }
+    html.dark-theme .text-light-secondary { color: #FFB77D !important; }
+    html.dark-theme .border-light-secondary { border-color: #FFB77D !important; }
+    html[data-accent="amber"] .bg-light-primary { background-color: #904D00 !important; color: #FFFFFF !important; }
+    html[data-accent="amber"] .text-light-primary { color: #904D00 !important; }
+    html[data-accent="amber"] .border-light-primary { border-color: #904D00 !important; }
+    html.dark-theme[data-accent="amber"] .bg-light-primary { background-color: #FFB77D !important; color: #3D1E00 !important; }
+    html.dark-theme[data-accent="amber"] .text-light-primary { color: #FFB77D !important; }
+    html.dark-theme[data-accent="amber"] .border-light-primary { border-color: #FFB77D !important; }
+    html[data-accent="cobalt"] .bg-light-primary { background-color: #1E3A5F !important; color: #FFFFFF !important; }
+    html[data-accent="cobalt"] .text-light-primary { color: #1E3A5F !important; }
+    html[data-accent="cobalt"] .border-light-primary { border-color: #1E3A5F !important; }
+    html.dark-theme[data-accent="cobalt"] .bg-light-primary { background-color: #93C5FD !important; color: #0F233D !important; }
+    html.dark-theme[data-accent="cobalt"] .text-light-primary { color: #93C5FD !important; }
+    html.dark-theme[data-accent="cobalt"] .border-light-primary { border-color: #93C5FD !important; }
+    html[data-radius="pixel"] .rounded-lg, html[data-radius="pixel"] .rounded-md, html[data-radius="pixel"] .rounded { border-radius: 2px !important; }
+    html[data-crt="on"] .bg-dark-surface { background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px); }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Sticky Compact Mobile Top Bar -->
+  <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-3 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+        <span class="font-headline text-label-lg" data-design-text-token="label-lg">A</span>
+      </div>
+      <div class="flex flex-col min-w-0">
+        <span class="font-title text-label-lg text-light-on-surface leading-tight truncate" data-design-text-token="label-lg">Ashish Jadhav</span>
+        <span class="font-mono text-mono-sm text-light-primary leading-tight truncate" data-design-text-token="mono-sm">@Ash96534</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="m-theme-toggle-btn" type="button" aria-label="Toggle dark mode" aria-pressed="false" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface">
+        <span id="m-theme-toggle-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+      </button>
+      <button id="m-customizer-open-btn" type="button" aria-label="Open theme customizer" aria-expanded="false" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">palette</span>
+      </button>
+      <a href="https://github.com/Ash96534" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
+      </a>
+      <button id="mobile-menu-toggle" type="button" aria-label="Toggle section menu" aria-expanded="false" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Collapsible Mobile Section Drawer -->
+  <nav id="mobile-nav-drawer" aria-label="Mobile sections" class="hidden bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-3 flex-col gap-1">
+    <a href="#projects" class="mobile-nav-link px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low" data-design-text-token="label-lg">01. Projects</a>
+    <a href="#repos" class="mobile-nav-link px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low" data-design-text-token="label-lg">02. GitHub Repositories</a>
+    <a href="#stack" class="mobile-nav-link px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low" data-design-text-token="label-lg">03. Tech Stack</a>
+    <a href="#certifications" class="mobile-nav-link px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low" data-design-text-token="label-lg">04. Certifications</a>
+    <a href="#education" class="mobile-nav-link px-3 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low" data-design-text-token="label-lg">05. Education &amp; Contact</a>
+  </nav>
+
+  <main class="px-gutter-md py-gutter-lg flex flex-col gap-gutter-xl">
+
+    <!-- Hero / Overview Card -->
+    <section id="overview" class="flex flex-col gap-gutter-md">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-mono text-mono-sm text-light-secondary bg-light-secondary-container px-2.5 py-0.5 rounded-sm" data-design-text-token="mono-sm">
+            CSE · DYPIU PUNE
+          </span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Pune, Maharashtra</span>
+        </div>
+
+        <h1 class="font-display text-display-lg-mobile text-light-on-surface text-balance" data-design-text-token="display-lg-mobile">
+          AI/ML, Vision &amp; Systems Builder
+        </h1>
+
+        <p id="m-profile-bio" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          CS student with hands-on experience in AI/ML, computer vision, developer tools, and real-time systems.
+        </p>
+
+        <div class="flex flex-col gap-2 pt-1">
+          <!-- COMPONENT: button-primary -->
+          <a href="../../uploads/ashish_jadhav_resume_nov_2026-ab9ac0.pdf" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Download Resume</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2x2 Quick Stats -->
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-0.5">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Projects</span>
+          <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">04</span>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-0.5">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">GitHub Repos</span>
+          <span id="m-stat-github-repos" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">—</span>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-0.5">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Certifications</span>
+          <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">04</span>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-0.5">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Grad Year</span>
+          <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">2027</span>
+        </div>
+      </div>
+
+      <!-- Profile Filter Bar (Categories + Stacks) -->
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-light-surface-container">
+          <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">PROFILE FILTER</span>
+          <div class="flex items-center gap-2">
+            <span id="m-profile-filter-status" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3 proj · 20 repos</span>
+            <button id="m-profile-filter-reset" type="button" class="font-mono text-mono-sm text-light-primary hover:underline" data-design-text-token="mono-sm">Reset</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter profile by category">
+          <button type="button" data-m-profile-cat="all" aria-pressed="true" class="m-profile-cat-btn px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+            <span data-design-text-token="label-sm">All</span>
+          </button>
+          <button type="button" data-m-profile-cat="systems" aria-pressed="false" class="m-profile-cat-btn px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">
+            <span data-design-text-token="label-sm">Systems</span>
+          </button>
+          <button type="button" data-m-profile-cat="web" aria-pressed="false" class="m-profile-cat-btn px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">
+            <span data-design-text-token="label-sm">Web</span>
+          </button>
+          <button type="button" data-m-profile-cat="ml" aria-pressed="false" class="m-profile-cat-btn px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">
+            <span data-design-text-token="label-sm">ML</span>
+          </button>
+          <button type="button" data-m-profile-cat="cli" aria-pressed="false" class="m-profile-cat-btn px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">
+            <span data-design-text-token="label-sm">CLI</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter profile by stack">
+          <button type="button" data-m-profile-stack="all" aria-pressed="true" class="m-profile-stack-btn px-2 py-0.5 rounded-sm bg-light-secondary-container border border-light-secondary text-light-secondary font-mono text-mono-sm">
+            <span data-design-text-token="mono-sm">All Stacks</span>
+          </button>
+          <button type="button" data-m-profile-stack="python" aria-pressed="false" class="m-profile-stack-btn px-2 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-mono text-mono-sm">
+            <span data-design-text-token="mono-sm">Python</span>
+          </button>
+          <button type="button" data-m-profile-stack="typescript" aria-pressed="false" class="m-profile-stack-btn px-2 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-mono text-mono-sm">
+            <span data-design-text-token="mono-sm">TS</span>
+          </button>
+          <button type="button" data-m-profile-stack="cpp" aria-pressed="false" class="m-profile-stack-btn px-2 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-mono text-mono-sm">
+            <span data-design-text-token="mono-sm">C++</span>
+          </button>
+          <button type="button" data-m-profile-stack="react" aria-pressed="false" class="m-profile-stack-btn px-2 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-mono text-mono-sm">
+            <span data-design-text-token="mono-sm">React</span>
+          </button>
+          <button type="button" data-m-profile-stack="postgresql" aria-pressed="false" class="m-profile-stack-btn px-2 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-mono text-mono-sm">
+            <span data-design-text-token="mono-sm">Postgres</span>
+          </button>
+          <button type="button" data-m-profile-stack="docker" aria-pressed="false" class="m-profile-stack-btn px-2 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-mono text-mono-sm">
+            <span data-design-text-token="mono-sm">Docker</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="projects" class="flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-1">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Featured Projects</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Flagship project slots with preview, stack, and links.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" data-filter="all" aria-pressed="true" class="m-filter-btn px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+          <span data-design-text-token="label-sm">All</span>
+        </button>
+        <button type="button" data-filter="systems" aria-pressed="false" class="m-filter-btn px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">
+          <span data-design-text-token="label-sm">Systems</span>
+        </button>
+        <button type="button" data-filter="web" aria-pressed="false" class="m-filter-btn px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">
+          <span data-design-text-token="label-sm">Web</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <article data-category="cli" data-stack="python,docker" class="m-project-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+          <header class="flex items-start justify-between gap-2">
+            <div>
+              <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">PROJECT 01 · CLI / DEV TOOLS</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Aider Shell / OpenRouter CLI Pro</h3>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2026</span>
+          </header>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            AI-assisted developer tool with multi-model LLM access, project detection, file monitoring, and environment-aware execution.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Python</span>
+            <span class="px-2.5 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Flask</span>
+            <span class="px-2.5 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">OpenRouter</span>
+          </div>
+        </article>
+
+        <article data-category="web" data-stack="python,postgresql" class="m-project-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+          <header class="flex items-start justify-between gap-2">
+            <div>
+              <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">PROJECT 02 · DATA APP</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Lapicomp</h3>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2026</span>
+          </header>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Laptop comparison &amp; price-tracking app for India with 4-way comparisons, CPU/GPU benchmarking, SQLite persistence, and value scoring.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Python</span>
+            <span class="px-2.5 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">NiceGUI</span>
+            <span class="px-2.5 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">SQLite</span>
+          </div>
+        </article>
+
+        <article data-category="ml" data-stack="python" class="m-project-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+          <header class="flex items-start justify-between gap-2">
+            <div>
+              <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">PROJECT 03 · AI/ML &amp; VISION</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">2D/3D Crack Detection Pipeline</h3>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2026</span>
+          </header>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            ESP32 turntable + COLMAP photogrammetry + 3,500+ image dataset with lightweight mixed-precision crack segmentation models.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">PyTorch</span>
+            <span class="px-2.5 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">OpenCV</span>
+            <span class="px-2.5 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">CUDA</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- GitHub Repositories — Dynamic Retro Selector + Scrollable README & Stats -->
+    <section id="repos" class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">GitHub Repos</h2>
+        <a href="https://github.com/Ash96534" target="_blank" rel="noopener noreferrer" class="font-mono text-mono-sm text-light-primary hover:underline" data-design-text-token="mono-sm">@Ash96534 →</a>
+      </div>
+
+      <div class="bg-dark-surface border-2 border-light-primary rounded-lg p-3.5 flex flex-col gap-3 text-dark-on-surface">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-dark-outline-variant">
+          <span class="px-2 py-0.5 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1 SELECT</span>
+          <div class="flex items-center gap-2">
+            <button id="m-repo-sync-btn" type="button" class="px-2 py-0.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant font-mono text-mono-sm text-dark-primary">
+              <span data-design-text-token="mono-sm">Sync</span>
+            </button>
+            <span id="m-repo-slot-counter" class="font-mono text-mono-sm text-dark-primary tabular-nums" data-design-text-token="mono-sm">SLOT 01 / —</span>
+          </div>
+        </div>
+
+        <!-- 4-Column Compact Scrollable Dynamic Grid -->
+        <div id="m-repo-grid-scroll" class="grid grid-cols-4 gap-2 max-h-52 overflow-y-auto pr-1" role="listbox" aria-label="Select a GitHub repository">
+          <button type="button" role="option" aria-selected="true" data-repo-idx="0" class="m-repo-char-btn text-left bg-dark-surface-container-high border-2 border-accent rounded-sm p-1 flex flex-col gap-1 transition-transform duration-state-change ease-state-change active:scale-95">
+            <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px] text-dark-on-surface" aria-hidden="true">memory</span>
+              <span class="m-repo-p1-badge absolute top-0.5 left-0.5 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-primary truncate" data-design-text-token="mono-sm">r-01</span>
+          </button>
+          <button type="button" role="option" aria-selected="false" data-repo-idx="1" class="m-repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant rounded-sm p-1 flex flex-col gap-1 transition-transform duration-state-change ease-state-change active:scale-95">
+            <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px] text-dark-on-surface" aria-hidden="true">language</span>
+              <span class="m-repo-p1-badge hidden absolute top-0.5 left-0.5 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">r-02</span>
+          </button>
+          <button type="button" role="option" aria-selected="false" data-repo-idx="2" class="m-repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant rounded-sm p-1 flex flex-col gap-1 transition-transform duration-state-change ease-state-change active:scale-95">
+            <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px] text-dark-on-surface" aria-hidden="true">hub</span>
+              <span class="m-repo-p1-badge hidden absolute top-0.5 left-0.5 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">r-03</span>
+          </button>
+          <button type="button" role="option" aria-selected="false" data-repo-idx="3" class="m-repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant rounded-sm p-1 flex flex-col gap-1 transition-transform duration-state-change ease-state-change active:scale-95">
+            <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px] text-dark-on-surface" aria-hidden="true">terminal</span>
+              <span class="m-repo-p1-badge hidden absolute top-0.5 left-0.5 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">r-04</span>
+          </button>
+          <button type="button" role="option" aria-selected="false" data-repo-idx="4" class="m-repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant rounded-sm p-1 flex flex-col gap-1 transition-transform duration-state-change ease-state-change active:scale-95">
+            <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px] text-dark-on-surface" aria-hidden="true">database</span>
+              <span class="m-repo-p1-badge hidden absolute top-0.5 left-0.5 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">r-05</span>
+          </button>
+          <button type="button" role="option" aria-selected="false" data-repo-idx="5" class="m-repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant rounded-sm p-1 flex flex-col gap-1 transition-transform duration-state-change ease-state-change active:scale-95">
+            <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px] text-dark-on-surface" aria-hidden="true">code</span>
+              <span class="m-repo-p1-badge hidden absolute top-0.5 left-0.5 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">r-06</span>
+          </button>
+          <button type="button" role="option" aria-selected="false" data-repo-idx="6" class="m-repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant rounded-sm p-1 flex flex-col gap-1 transition-transform duration-state-change ease-state-change active:scale-95">
+            <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px] text-dark-on-surface" aria-hidden="true">sports_esports</span>
+              <span class="m-repo-p1-badge hidden absolute top-0.5 left-0.5 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">r-07</span>
+          </button>
+          <button type="button" role="option" aria-selected="false" data-repo-idx="7" class="m-repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant rounded-sm p-1 flex flex-col gap-1 transition-transform duration-state-change ease-state-change active:scale-95">
+            <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px] text-dark-on-surface" aria-hidden="true">security</span>
+              <span class="m-repo-p1-badge hidden absolute top-0.5 left-0.5 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">r-08</span>
+          </button>
+          <button type="button" role="option" aria-selected="false" data-repo-idx="8" class="m-repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant rounded-sm p-1 flex flex-col gap-1 transition-transform duration-state-change ease-state-change active:scale-95">
+            <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px] text-dark-on-surface" aria-hidden="true">cloud</span>
+              <span class="m-repo-p1-badge hidden absolute top-0.5 left-0.5 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">r-09</span>
+          </button>
+          <button type="button" role="option" aria-selected="false" data-repo-idx="9" class="m-repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant rounded-sm p-1 flex flex-col gap-1 transition-transform duration-state-change ease-state-change active:scale-95">
+            <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px] text-dark-on-surface" aria-hidden="true">api</span>
+              <span class="m-repo-p1-badge hidden absolute top-0.5 left-0.5 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">r-10</span>
+          </button>
+          <button type="button" role="option" aria-selected="false" data-repo-idx="10" class="m-repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant rounded-sm p-1 flex flex-col gap-1 transition-transform duration-state-change ease-state-change active:scale-95">
+            <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px] text-dark-on-surface" aria-hidden="true">deployed_code</span>
+              <span class="m-repo-p1-badge hidden absolute top-0.5 left-0.5 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">r-11</span>
+          </button>
+          <button type="button" role="option" aria-selected="false" data-repo-idx="11" class="m-repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant rounded-sm p-1 flex flex-col gap-1 transition-transform duration-state-change ease-state-change active:scale-95">
+            <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px] text-dark-on-surface" aria-hidden="true">analytics</span>
+              <span class="m-repo-p1-badge hidden absolute top-0.5 left-0.5 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">r-12</span>
+          </button>
+          <button type="button" role="option" aria-selected="false" data-repo-idx="12" class="m-repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant rounded-sm p-1 flex flex-col gap-1 transition-transform duration-state-change ease-state-change active:scale-95">
+            <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px] text-dark-on-surface" aria-hidden="true">dns</span>
+              <span class="m-repo-p1-badge hidden absolute top-0.5 left-0.5 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">r-13</span>
+          </button>
+          <button type="button" role="option" aria-selected="false" data-repo-idx="13" class="m-repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant rounded-sm p-1 flex flex-col gap-1 transition-transform duration-state-change ease-state-change active:scale-95">
+            <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px] text-dark-on-surface" aria-hidden="true">bug_report</span>
+              <span class="m-repo-p1-badge hidden absolute top-0.5 left-0.5 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">r-14</span>
+          </button>
+          <button type="button" role="option" aria-selected="false" data-repo-idx="14" class="m-repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant rounded-sm p-1 flex flex-col gap-1 transition-transform duration-state-change ease-state-change active:scale-95">
+            <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px] text-dark-on-surface" aria-hidden="true">extension</span>
+              <span class="m-repo-p1-badge hidden absolute top-0.5 left-0.5 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">r-15</span>
+          </button>
+          <button type="button" role="option" aria-selected="false" data-repo-idx="15" class="m-repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant rounded-sm p-1 flex flex-col gap-1 transition-transform duration-state-change ease-state-change active:scale-95">
+            <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px] text-dark-on-surface" aria-hidden="true">smart_toy</span>
+              <span class="m-repo-p1-badge hidden absolute top-0.5 left-0.5 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">r-16</span>
+          </button>
+          <button type="button" role="option" aria-selected="false" data-repo-idx="16" class="m-repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant rounded-sm p-1 flex flex-col gap-1 transition-transform duration-state-change ease-state-change active:scale-95">
+            <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px] text-dark-on-surface" aria-hidden="true">grid_view</span>
+              <span class="m-repo-p1-badge hidden absolute top-0.5 left-0.5 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">r-17</span>
+          </button>
+          <button type="button" role="option" aria-selected="false" data-repo-idx="17" class="m-repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant rounded-sm p-1 flex flex-col gap-1 transition-transform duration-state-change ease-state-change active:scale-95">
+            <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px] text-dark-on-surface" aria-hidden="true">bolt</span>
+              <span class="m-repo-p1-badge hidden absolute top-0.5 left-0.5 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">r-18</span>
+          </button>
+          <button type="button" role="option" aria-selected="false" data-repo-idx="18" class="m-repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant rounded-sm p-1 flex flex-col gap-1 transition-transform duration-state-change ease-state-change active:scale-95">
+            <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px] text-dark-on-surface" aria-hidden="true">layers</span>
+              <span class="m-repo-p1-badge hidden absolute top-0.5 left-0.5 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">r-19</span>
+          </button>
+          <button type="button" role="option" aria-selected="false" data-repo-idx="19" class="m-repo-char-btn text-left bg-dark-surface-container border-2 border-dark-outline-variant rounded-sm p-1 flex flex-col gap-1 transition-transform duration-state-change ease-state-change active:scale-95">
+            <div class="relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px] text-dark-on-surface" aria-hidden="true">build</span>
+              <span class="m-repo-p1-badge hidden absolute top-0.5 left-0.5 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">P1</span>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">r-20</span>
+          </button>
+        </div>
+
+        <!-- Scrollable README & Stats Window -->
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-3 flex flex-col gap-2.5">
+          <div class="flex items-center gap-2.5 pb-2 border-b border-dark-outline-variant">
+            <div class="w-11 h-11 rounded-sm bg-dark-surface-container-lowest border-2 border-accent flex items-center justify-center shrink-0">
+              <span id="m-repo-bio-icon" class="material-symbols-outlined text-[22px] text-dark-on-surface" aria-hidden="true">memory</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span id="m-repo-bio-class" class="font-mono text-mono-sm text-dark-secondary" data-design-text-token="mono-sm">TYPE: SYSTEMS / C++</span>
+              <h3 id="m-repo-bio-title" class="font-mono text-mono-md text-dark-on-surface truncate" data-design-text-token="mono-md">Ash96534/repo-01</h3>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 bg-dark-surface-container-lowest border border-dark-outline-variant rounded-sm p-2">
+            <div>
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant block" data-design-text-token="mono-sm">STACK</span>
+              <span id="m-repo-stat-stack" class="font-mono text-mono-sm text-dark-primary" data-design-text-token="mono-sm">C++20</span>
+            </div>
+            <div>
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant block" data-design-text-token="mono-sm">COMMITS</span>
+              <span id="m-repo-stat-commits" class="font-mono text-mono-sm text-dark-primary tabular-nums" data-design-text-token="mono-sm">[48]</span>
+            </div>
+            <div>
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant block" data-design-text-token="mono-sm">LICENSE</span>
+              <span id="m-repo-stat-license" class="font-mono text-mono-sm text-dark-primary" data-design-text-token="mono-sm">MIT</span>
+            </div>
+          </div>
+
+          <div id="m-repo-readme-scroll" class="h-36 overflow-y-auto bg-dark-surface-container-lowest border border-dark-outline-variant rounded-sm p-3 font-mono text-mono-sm text-dark-on-surface flex flex-col gap-2">
+            <p class="text-dark-primary" data-design-text-token="mono-sm"># Ash96534/repo-01</p>
+            <p class="text-dark-on-surface-variant" data-design-text-token="mono-sm">[Paste your repository overview here — what problem it solves and core architecture.]</p>
+            <p class="text-dark-secondary" data-design-text-token="mono-sm">## Quick Start</p>
+            <p class="text-dark-on-surface-variant" data-design-text-token="mono-sm">$ git clone https://github.com/Ash96534/repo-01.git</p>
+          </div>
+
+          <a id="m-repo-launch-link" href="https://github.com/Ash96534" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-3 py-2 rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-sm">
+            <span data-design-text-token="label-sm">Launch Repo on GitHub →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack — Interactive Skills Matrix & Terminal View -->
+    <section id="stack" class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Tech Stack</h2>
+        <div class="flex items-center gap-1 bg-light-surface-container-low border border-light-outline-variant rounded-md p-0.5" role="group" aria-label="Mobile stack view mode">
+          <button type="button" data-m-stack-view="matrix" aria-pressed="true" class="m-stack-view-btn px-2.5 py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">
+            <span data-design-text-token="label-sm">Matrix</span>
+          </button>
+          <button type="button" data-m-stack-view="terminal" aria-pressed="false" class="m-stack-view-btn px-2.5 py-1 rounded-sm text-light-on-surface-variant font-label text-label-sm">
+            <span data-design-text-token="label-sm">Terminal</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Matrix Panel -->
+      <div id="m-stack-matrix-panel" class="flex flex-col gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter mobile skills matrix">
+          <button type="button" data-m-matrix-cat="all" aria-pressed="true" class="m-matrix-cat-btn px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+            <span data-design-text-token="label-sm">All</span>
+          </button>
+          <button type="button" data-m-matrix-cat="languages" aria-pressed="false" class="m-matrix-cat-btn px-2.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">
+            <span data-design-text-token="label-sm">Languages</span>
+          </button>
+          <button type="button" data-m-matrix-cat="frameworks" aria-pressed="false" class="m-matrix-cat-btn px-2.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">
+            <span data-design-text-token="label-sm">Frameworks</span>
+          </button>
+          <button type="button" data-m-matrix-cat="systems" aria-pressed="false" class="m-matrix-cat-btn px-2.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">
+            <span data-design-text-token="label-sm">Systems</span>
+          </button>
+        </div>
+
+        <div data-m-matrix-group="languages" class="m-matrix-group-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-2">
+          <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Languages</h3>
+          <div class="flex flex-col gap-2">
+            <button type="button" data-m-skill="python" data-m-skill-label="Python" data-m-skill-level="Core · 92%" data-m-skill-repos="12 repos" class="m-skill-matrix-btn w-full text-left p-2 rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Python</span>
+                <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">Core · 92%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-sm bg-light-surface-container-lowest overflow-hidden">
+                <div class="h-full bg-light-primary w-[92%]"></div>
+              </div>
+            </button>
+            <button type="button" data-m-skill="csharp" data-m-skill-label="C# / VB.NET" data-m-skill-level="Core · 84%" data-m-skill-repos="Emerson EEEC" class="m-skill-matrix-btn w-full text-left p-2 rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">C# / VB.NET</span>
+                <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">Core · 84%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-sm bg-light-surface-container-lowest overflow-hidden">
+                <div class="h-full bg-light-primary w-[84%]"></div>
+              </div>
+            </button>
+            <button type="button" data-m-skill="cpp" data-m-skill-label="C / C++ &amp; JS" data-m-skill-level="Proficient · 80%" data-m-skill-repos="8 repos" class="m-skill-matrix-btn w-full text-left p-2 rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">C / C++ &amp; JavaScript</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Prof · 80%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-sm bg-light-surface-container-lowest overflow-hidden">
+                <div class="h-full bg-light-primary w-[80%]"></div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div data-m-matrix-group="frameworks" class="m-matrix-group-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-2">
+          <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">AI/ML &amp; APIs</h3>
+          <div class="flex flex-col gap-2">
+            <button type="button" data-m-skill="pytorch" data-m-skill-label="PyTorch / OpenCV / CUDA" data-m-skill-level="Core · 88%" data-m-skill-repos="Bennett Univ." class="m-skill-matrix-btn w-full text-left p-2 rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">PyTorch / OpenCV / CUDA</span>
+                <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">Core · 88%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-sm bg-light-surface-container-lowest overflow-hidden">
+                <div class="h-full bg-light-primary w-[88%]"></div>
+              </div>
+            </button>
+            <button type="button" data-m-skill="fastapi" data-m-skill-label="FastAPI / Flask / REST" data-m-skill-level="Core · 86%" data-m-skill-repos="Aider Shell" class="m-skill-matrix-btn w-full text-left p-2 rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">FastAPI / Flask / REST</span>
+                <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">Core · 86%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-sm bg-light-surface-container-lowest overflow-hidden">
+                <div class="h-full bg-light-primary w-[86%]"></div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div data-m-matrix-group="systems" class="m-matrix-group-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-2">
+          <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Databases &amp; DevOps</h3>
+          <div class="flex flex-col gap-2">
+            <button type="button" data-m-skill="sql" data-m-skill-label="PostgreSQL / MySQL / SQLite" data-m-skill-level="Core · 85%" data-m-skill-repos="Lapicomp" class="m-skill-matrix-btn w-full text-left p-2 rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">PostgreSQL / MySQL / SQLite</span>
+                <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">Core · 85%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-sm bg-light-surface-container-lowest overflow-hidden">
+                <div class="h-full bg-light-primary w-[85%]"></div>
+              </div>
+            </button>
+            <button type="button" data-m-skill="docker" data-m-skill-label="Docker / Git / Azure DevOps" data-m-skill-level="Core · 88%" data-m-skill-repos="24 repos" class="m-skill-matrix-btn w-full text-left p-2 rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Docker / Git / Azure DevOps</span>
+                <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">Core · 88%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-sm bg-light-surface-container-lowest overflow-hidden">
+                <div class="h-full bg-light-primary w-[88%]"></div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Terminal View -->
+      <div id="m-stack-terminal-panel" class="hidden bg-dark-surface border-2 border-light-primary rounded-lg p-3.5 flex flex-col gap-2.5 text-dark-on-surface">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-dark-outline-variant">
+          <span class="px-2 py-0.5 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">BASH</span>
+          <span class="font-mono text-mono-sm text-dark-primary" data-design-text-token="mono-sm">ash96534@portfolio:~</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Run mobile terminal command">
+          <button type="button" data-m-term-cmd="stack --all" class="m-term-cmd-btn px-2 py-1 rounded-sm bg-dark-surface-container border border-dark-outline-variant font-mono text-mono-sm text-dark-primary">
+            <span data-design-text-token="mono-sm">stack --all</span>
+          </button>
+          <button type="button" data-m-term-cmd="whoami" class="m-term-cmd-btn px-2 py-1 rounded-sm bg-dark-surface-container border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface">
+            <span data-design-text-token="mono-sm">whoami</span>
+          </button>
+          <button type="button" data-m-term-cmd="certs --list" class="m-term-cmd-btn px-2 py-1 rounded-sm bg-dark-surface-container border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface">
+            <span data-design-text-token="mono-sm">certs --list</span>
+          </button>
+          <button type="button" data-m-term-cmd="clear" class="m-term-cmd-btn px-2 py-1 rounded-sm bg-dark-surface-container border border-dark-outline-variant font-mono text-mono-sm text-dark-secondary">
+            <span data-design-text-token="mono-sm">clear</span>
+          </button>
+        </div>
+        <div id="m-terminal-output" class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded-sm p-2.5 h-48 overflow-y-auto font-mono text-mono-sm flex flex-col gap-1">
+          <p class="text-dark-primary" data-design-text-token="mono-sm">$ whoami</p>
+          <p class="text-dark-on-surface" data-design-text-token="mono-sm">Ashish Jadhav (@Ash96534) — Pune, MH</p>
+          <p class="text-dark-secondary" data-design-text-token="mono-sm">Core: Python, PyTorch, OpenCV, FastAPI, Docker</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications" class="flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Certifications</h2>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex items-start gap-3">
+          <div class="w-9 h-9 rounded bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">AI Engineering Specialization</h3>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Scrimba</p>
+          </div>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex items-start gap-3">
+          <div class="w-9 h-9 rounded bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">AI Agents &amp; Agentic AI Architecture in Python</h3>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Vanderbilt University</p>
+          </div>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex items-start gap-3">
+          <div class="w-9 h-9 rounded bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Cloud Computing Essentials with Azure Management</h3>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Microsoft</p>
+          </div>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex items-start gap-3">
+          <div class="w-9 h-9 rounded bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">workspace_premium</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Fundamentals of Project Planning &amp; Management</h3>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">University of Virginia</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Contact -->
+    <section id="education" class="flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Education &amp; Experience</h2>
+
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-1.5">
+        <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">JUL 2023 — 2027</span>
+        <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Computer Science &amp; Engineering</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">D Y Patil International University, Pune · CGPA: 7.2</p>
+      </div>
+
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-1.5">
+        <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">MAY 2026 — AUG 2026</span>
+        <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Research Intern (AI/ML &amp; Vision)</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Bennett University, Greater Noida</p>
+      </div>
+
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-1.5">
+        <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">MAY 2025 — AUG 2025</span>
+        <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Software Development Intern</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Emerson EEEC, Pune · VB6 → VB.NET Migration</p>
+      </div>
+
+      <footer class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+        <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">SOCIALS &amp; CONTACT</span>
+        <div class="flex flex-col gap-2">
+          <a href="mailto:ashishjadhav96534@gmail.com" class="flex items-center gap-2 px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant min-w-0">
+            <span class="material-symbols-outlined text-[16px] text-light-primary shrink-0" aria-hidden="true">mail</span>
+            <span class="font-mono text-mono-sm text-light-on-surface truncate" data-design-text-token="mono-sm">ashishjadhav96534@gmail.com</span>
+          </a>
+          <a href="tel:7028418827" class="flex items-center gap-2 px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant min-w-0">
+            <span class="material-symbols-outlined text-[16px] text-light-primary shrink-0" aria-hidden="true">call</span>
+            <span class="font-mono text-mono-sm text-light-on-surface tabular-nums truncate" data-design-text-token="mono-sm">7028418827</span>
+          </a>
+          <a href="https://www.linkedin.com/in/aj96534/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant min-w-0">
+            <span class="material-symbols-outlined text-[16px] text-light-primary shrink-0" aria-hidden="true">work</span>
+            <span class="font-mono text-mono-sm text-light-on-surface truncate" data-design-text-token="mono-sm">linkedin.com/in/aj96534</span>
+          </a>
+          <a href="https://github.com/Ash96534" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant min-w-0">
+            <span class="material-symbols-outlined text-[16px] text-light-primary shrink-0" aria-hidden="true">code</span>
+            <span class="font-mono text-mono-sm text-light-on-surface truncate" data-design-text-token="mono-sm">github.com/Ash96534</span>
+          </a>
+        </div>
+        <button id="mobile-copy-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+          <span id="mobile-copy-label" data-design-text-token="label-lg">Copy Email</span>
+        </button>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      // Optional Custom API Endpoints Config (leave empty '' until your backend/JSON is ready)
+      // GitHub user endpoint wires bio & public_repos only; Name and Location remain static.
+      var PORTFOLIO_API_CONFIG = {
+        githubUsername: 'Ash96534',
+        endpoints: {
+          githubUser: 'https://api.github.com/users/Ash96534',
+          githubRepos: 'https://api.github.com/users/Ash96534/repos?per_page=100&sort=updated',
+          projects: '',       // Optional future endpoint: e.g. '/api/projects.json'
+          certifications: '', // Optional future endpoint: e.g. '/api/certifications.json'
+          education: '',      // Optional future endpoint: e.g. '/api/education.json'
+          stack: ''           // Optional future endpoint: e.g. '/api/stack.json'
+        }
+      };
+
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isHidden = drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden', !isHidden);
+          drawer.classList.toggle('flex', isHidden);
+          toggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            drawer.classList.add('hidden');
+            drawer.classList.remove('flex');
+            toggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      var filterBtns = document.querySelectorAll('.m-filter-btn');
+      var cards = document.querySelectorAll('.m-project-card');
+      var mProfileCatBtns = document.querySelectorAll('.m-profile-cat-btn');
+      var mProfileStackBtns = document.querySelectorAll('.m-profile-stack-btn');
+      var mProfileStatus = document.getElementById('m-profile-filter-status');
+      var mProfileReset = document.getElementById('m-profile-filter-reset');
+
+      var mActiveCat = 'all';
+      var mActiveStack = 'all';
+      var mLiveRepos = null;
+
+      var mRepoFilterMap = [
+        { cat: 'systems', stacks: ['cpp', 'docker'] },
+        { cat: 'web', stacks: ['typescript', 'react'] },
+        { cat: 'ml', stacks: ['python'] },
+        { cat: 'cli', stacks: ['python', 'docker'] },
+        { cat: 'systems', stacks: ['postgresql', 'docker'] }
+      ];
+
+      function getMCharBtns() {
+        return document.querySelectorAll('.m-repo-char-btn');
+      }
+
+      function syncMobileProfileUI() {
+        mProfileCatBtns.forEach(function (b) {
+          var active = b.getAttribute('data-m-profile-cat') === mActiveCat;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('bg-light-primary', active);
+          b.classList.toggle('text-light-on-primary', active);
+          b.classList.toggle('bg-light-surface-container-low', !active);
+          b.classList.toggle('border', !active);
+          b.classList.toggle('border-light-outline-variant', !active);
+          b.classList.toggle('text-light-on-surface-variant', !active);
+        });
+
+        filterBtns.forEach(function (b) {
+          var active = b.getAttribute('data-filter') === mActiveCat;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('bg-light-primary', active);
+          b.classList.toggle('text-light-on-primary', active);
+          b.classList.toggle('bg-light-surface-container-lowest', !active);
+          b.classList.toggle('border', !active);
+          b.classList.toggle('border-light-outline-variant', !active);
+          b.classList.toggle('text-light-on-surface-variant', !active);
+        });
+
+        mProfileStackBtns.forEach(function (b) {
+          var active = b.getAttribute('data-m-profile-stack') === mActiveStack;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('bg-light-secondary-container', active);
+          b.classList.toggle('border-light-secondary', active);
+          b.classList.toggle('text-light-secondary', active);
+          b.classList.toggle('bg-light-surface-container-low', !active);
+          b.classList.toggle('border-light-outline-variant', !active);
+          b.classList.toggle('text-light-on-surface-variant', !active);
+        });
+
+        var visProj = 0;
+        cards.forEach(function (card) {
+          var cat = card.getAttribute('data-category') || 'all';
+          var stacks = (card.getAttribute('data-stack') || 'all').split(',');
+          var catMatch = mActiveCat === 'all' || cat === mActiveCat || cat === 'all';
+          var stackMatch = mActiveStack === 'all' || stacks.indexOf(mActiveStack) !== -1 || stacks.indexOf('all') !== -1;
+          var show = catMatch && stackMatch;
+          card.classList.toggle('hidden', !show);
+          if (show) visProj++;
+        });
+
+        var visRepos = 0;
+        var firstVisRepo = null;
+        var selVis = false;
+        getMCharBtns().forEach(function (btn) {
+          var idx = parseInt(btn.getAttribute('data-repo-idx') || '0', 10);
+          var btnCat = btn.getAttribute('data-repo-cat');
+          var btnStacks = btn.getAttribute('data-repo-stack');
+          var info = btnCat && btnStacks
+            ? { cat: btnCat, stacks: btnStacks.split(',') }
+            : mRepoFilterMap[idx % mRepoFilterMap.length];
+          var catMatch = mActiveCat === 'all' || info.cat === mActiveCat;
+          var stackMatch = mActiveStack === 'all' || info.stacks.indexOf(mActiveStack) !== -1;
+          var show = catMatch && stackMatch;
+          btn.classList.toggle('hidden', !show);
+          if (show) {
+            visRepos++;
+            if (!firstVisRepo) firstVisRepo = btn;
+            if (btn.getAttribute('aria-selected') === 'true') selVis = true;
+          }
+        });
+
+        if (!selVis && firstVisRepo) firstVisRepo.click();
+        if (mProfileStatus) mProfileStatus.textContent = visProj + ' proj · ' + visRepos + ' repos';
+      }
+
+      mProfileCatBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          mActiveCat = btn.getAttribute('data-m-profile-cat') || 'all';
+          syncMobileProfileUI();
+        });
+      });
+      mProfileStackBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          mActiveStack = btn.getAttribute('data-m-profile-stack') || 'all';
+          syncMobileProfileUI();
+        });
+      });
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          mActiveCat = btn.getAttribute('data-filter') || 'all';
+          syncMobileProfileUI();
+        });
+      });
+      if (mProfileReset) {
+        mProfileReset.addEventListener('click', function () {
+          mActiveCat = 'all';
+          mActiveStack = 'all';
+          syncMobileProfileUI();
+        });
+      }
+
+      var copyBtn = document.getElementById('mobile-copy-btn');
+      var copyLabel = document.getElementById('mobile-copy-label');
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('ashishjadhav96534@gmail.com').catch(function () {});
+          }
+          copyLabel.textContent = 'Email Copied';
+          setTimeout(function () {
+            copyLabel.textContent = 'Copy Email';
+          }, 1800);
+        });
+      }
+
+      var mRepoIcons = [
+        'memory','language','hub','terminal','database',
+        'code','sports_esports','security','cloud','api',
+        'deployed_code','analytics','dns','bug_report','extension',
+        'smart_toy','grid_view','bolt','layers','build'
+      ];
+      var mRepoTypes = [
+        ['TYPE: SYSTEMS / C++', 'C++20', 'MIT', '48'],
+        ['TYPE: FULL-STACK WEB', 'TS / NEXT', 'MIT', '62'],
+        ['TYPE: ML / DATA', 'PYTORCH', 'APACHE-2.0', '35'],
+        ['TYPE: CLI / TOOLING', 'CLI / BASH', 'MIT', '29'],
+        ['TYPE: DATABASES', 'POSTGRES', 'MIT', '41']
+      ];
+
+      var mRepoGrid = document.getElementById('m-repo-grid-scroll');
+      var mStatGithubRepos = document.getElementById('m-stat-github-repos');
+      var mSyncBtn = document.getElementById('m-repo-sync-btn');
+      var mLaunchLink = document.getElementById('m-repo-launch-link');
+      var mSlotCounter = document.getElementById('m-repo-slot-counter');
+      var mBioIcon = document.getElementById('m-repo-bio-icon');
+      var mBioCls = document.getElementById('m-repo-bio-class');
+      var mBioTitle = document.getElementById('m-repo-bio-title');
+      var mStatStack = document.getElementById('m-repo-stat-stack');
+      var mStatCommits = document.getElementById('m-repo-stat-commits');
+      var mStatLicense = document.getElementById('m-repo-stat-license');
+      var mReadmeBox = document.getElementById('m-repo-readme-scroll');
+
+      function mPad2(n) {
+        return (n < 10 ? '0' : '') + n;
+      }
+
+      function mIconForLang(lang, idx) {
+        var l = (lang || '').toLowerCase();
+        if (l === 'c++' || l === 'c' || l === 'rust') return 'memory';
+        if (l === 'typescript' || l === 'javascript' || l === 'html' || l === 'css') return 'language';
+        if (l === 'python' || l === 'jupyter notebook') return 'hub';
+        if (l === 'shell' || l === 'go') return 'terminal';
+        if (l === 'sql' || l === 'plpgsql') return 'database';
+        return mRepoIcons[idx % mRepoIcons.length];
+      }
+
+      function mClassifyRepo(repo, idx) {
+        var l = (repo.language || '').toLowerCase();
+        var cat = mRepoFilterMap[idx % mRepoFilterMap.length].cat;
+        var stacks = [];
+        if (l === 'c++' || l === 'c' || l === 'rust') { cat = 'systems'; stacks.push('cpp'); }
+        else if (l === 'typescript' || l === 'javascript' || l === 'html' || l === 'css') { cat = 'web'; stacks.push('typescript', 'react'); }
+        else if (l === 'python' || l === 'jupyter notebook') { cat = 'ml'; stacks.push('python'); }
+        else if (l === 'shell' || l === 'go') { cat = 'cli'; stacks.push('docker'); }
+        else if (l === 'sql') { cat = 'systems'; stacks.push('postgresql'); }
+        if (stacks.length === 0) stacks = mRepoFilterMap[idx % mRepoFilterMap.length].stacks;
+        return { cat: cat, stacks: stacks };
+      }
+
+      function renderMReadmeLines(lines) {
+        if (!mReadmeBox) return;
+        mReadmeBox.innerHTML = '';
+        lines.forEach(function (line) {
+          var p = document.createElement('p');
+          p.className = line[0];
+          p.setAttribute('data-design-text-token', 'mono-sm');
+          p.textContent = line[1];
+          mReadmeBox.appendChild(p);
+        });
+        mReadmeBox.scrollTop = 0;
+      }
+
+      function bindMRepoBtn(btn) {
+        btn.addEventListener('click', function () {
+          var allBtns = getMCharBtns();
+          var total = allBtns.length;
+          var idx = parseInt(btn.getAttribute('data-repo-idx') || '0', 10);
+          var num = mPad2(idx + 1);
+
+          allBtns.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.classList.toggle('bg-dark-surface-container-high', active);
+            b.classList.toggle('border-accent', active);
+            b.classList.toggle('bg-dark-surface-container', !active);
+            b.classList.toggle('border-dark-outline-variant', !active);
+            var badge = b.querySelector('.m-repo-p1-badge');
+            if (badge) badge.classList.toggle('hidden', !active);
+          });
+
+          if (mSlotCounter) mSlotCounter.textContent = 'SLOT ' + num + ' / ' + mPad2(total);
+
+          if (mLiveRepos && mLiveRepos[idx]) {
+            var repo = mLiveRepos[idx];
+            var lang = repo.language || 'Code';
+            var lic = (repo.license && repo.license.spdx_id) ? repo.license.spdx_id : 'OPEN';
+            if (mBioIcon) mBioIcon.textContent = mIconForLang(repo.language, idx);
+            if (mBioCls) mBioCls.textContent = 'LANG: ' + lang.toUpperCase();
+            if (mBioTitle) mBioTitle.textContent = repo.full_name || ('Ash96534/' + repo.name);
+            if (mStatStack) mStatStack.textContent = lang.toUpperCase();
+            if (mStatCommits) mStatCommits.textContent = repo.size + ' KB';
+            if (mStatLicense) mStatLicense.textContent = lic;
+            if (mLaunchLink) mLaunchLink.href = repo.html_url || 'https://github.com/Ash96534';
+
+            renderMReadmeLines([
+              ['text-dark-primary', '# ' + repo.name],
+              ['text-dark-on-surface-variant', repo.description || 'Loading README.md from GitHub...'],
+              ['text-dark-secondary', '## Quick Start'],
+              ['text-dark-on-surface-variant', '$ git clone ' + (repo.clone_url || ('https://github.com/Ash96534/' + repo.name + '.git'))]
+            ]);
+
+            fetch('https://api.github.com/repos/Ash96534/' + encodeURIComponent(repo.name) + '/readme')
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (data) {
+                if (!data || !data.content) return;
+                var decoded = atob(data.content.replace(/\n/g, ''));
+                var rawLines = decoded.split('\n').slice(0, 10);
+                var formatted = rawLines.map(function (ln) {
+                  if (ln.indexOf('# ') === 0) return ['text-dark-primary', ln];
+                  if (ln.indexOf('##') === 0) return ['text-dark-secondary', ln];
+                  return ['text-dark-on-surface-variant', ln || ' '];
+                });
+                if (formatted.length > 0) renderMReadmeLines(formatted);
+              })
+              .catch(function () {});
+          } else {
+            var icon = mRepoIcons[idx % mRepoIcons.length];
+            var meta = mRepoTypes[idx % mRepoTypes.length];
+            if (mBioIcon) mBioIcon.textContent = icon;
+            if (mBioCls) mBioCls.textContent = meta[0];
+            if (mBioTitle) mBioTitle.textContent = 'Ash96534/repo-' + num;
+            if (mStatStack) mStatStack.textContent = meta[1];
+            if (mStatCommits) mStatCommits.textContent = '[' + meta[3] + ']';
+            if (mStatLicense) mStatLicense.textContent = meta[2];
+            if (mLaunchLink) mLaunchLink.href = 'https://github.com/Ash96534';
+
+            renderMReadmeLines([
+              ['text-dark-primary', '# Ash96534/repo-' + num],
+              ['text-dark-on-surface-variant', '[Paste repository ' + num + ' overview here — what problem it solves and core architecture.]'],
+              ['text-dark-secondary', '## Quick Start'],
+              ['text-dark-on-surface-variant', '$ git clone https://github.com/Ash96534/repo-' + num + '.git']
+            ]);
+          }
+        });
+      }
+
+      getMCharBtns().forEach(bindMRepoBtn);
+
+      function renderDynamicMRepoGrid(repos) {
+        if (!mRepoGrid || !repos || !repos.length) return;
+        mLiveRepos = repos;
+        mRepoGrid.innerHTML = '';
+        if (mStatGithubRepos) mStatGithubRepos.textContent = mPad2(repos.length);
+
+        repos.forEach(function (repo, idx) {
+          var isFirst = idx === 0;
+          var info = mClassifyRepo(repo, idx);
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'option');
+          btn.setAttribute('aria-selected', isFirst ? 'true' : 'false');
+          btn.setAttribute('data-repo-idx', String(idx));
+          btn.setAttribute('data-repo-cat', info.cat);
+          btn.setAttribute('data-repo-stack', info.stacks.join(','));
+          btn.className = 'm-repo-char-btn text-left ' + (isFirst ? 'bg-dark-surface-container-high border-2 border-accent' : 'bg-dark-surface-container border-2 border-dark-outline-variant') + ' rounded-sm p-1 flex flex-col gap-1 transition-transform duration-state-change ease-state-change active:scale-95';
+
+          var box = document.createElement('div');
+          box.className = 'relative w-full aspect-square rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-center';
+          var ic = document.createElement('span');
+          ic.className = 'material-symbols-outlined text-[22px] text-dark-on-surface';
+          ic.setAttribute('aria-hidden', 'true');
+          ic.textContent = mIconForLang(repo.language, idx);
+          var badge = document.createElement('span');
+          badge.className = 'm-repo-p1-badge ' + (isFirst ? '' : 'hidden ') + 'absolute top-0.5 left-0.5 px-1 rounded-sm bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm';
+          badge.setAttribute('data-design-text-token', 'mono-sm');
+          badge.textContent = 'P1';
+          box.appendChild(ic);
+          box.appendChild(badge);
+
+          var lbl = document.createElement('span');
+          lbl.className = 'font-mono text-mono-sm ' + (isFirst ? 'text-dark-primary' : 'text-dark-on-surface') + ' truncate';
+          lbl.setAttribute('data-design-text-token', 'mono-sm');
+          lbl.textContent = repo.name;
+
+          btn.appendChild(box);
+          btn.appendChild(lbl);
+          bindMRepoBtn(btn);
+          mRepoGrid.appendChild(btn);
+        });
+
+        var firstBtn = mRepoGrid.querySelector('.m-repo-char-btn');
+        if (firstBtn) firstBtn.click();
+        syncMobileProfileUI();
+      }
+
+      function syncMGitHubUser() {
+        var userUrl = PORTFOLIO_API_CONFIG.endpoints.githubUser;
+        if (!userUrl) return;
+        fetch(userUrl)
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (user) {
+            if (!user) return;
+            if (typeof user.public_repos === 'number' && mStatGithubRepos) {
+              mStatGithubRepos.textContent = mPad2(user.public_repos);
+            }
+            var mBioEl = document.getElementById('m-profile-bio');
+            if (user.bio && mBioEl) {
+              mBioEl.textContent = user.bio;
+            }
+          })
+          .catch(function () {});
+      }
+
+      function fetchOptionalEndpoint(url, onData) {
+        if (!url || typeof onData !== 'function') return;
+        fetch(url)
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (data) { if (data) onData(data); })
+          .catch(function () {});
+      }
+
+      function syncMGitHubRepos() {
+        var reposUrl = PORTFOLIO_API_CONFIG.endpoints.githubRepos;
+        if (!reposUrl) return;
+        var labelSpan = mSyncBtn ? mSyncBtn.querySelector('span') : null;
+        if (labelSpan) labelSpan.textContent = '...';
+        fetch(reposUrl)
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (data) {
+            if (Array.isArray(data) && data.length > 0) {
+              renderDynamicMRepoGrid(data);
+              if (labelSpan) labelSpan.textContent = 'Sync (' + data.length + ')';
+            } else {
+              if (labelSpan) labelSpan.textContent = 'Sync';
+            }
+          })
+          .catch(function () {
+            if (labelSpan) labelSpan.textContent = 'Sync';
+          });
+      }
+
+      if (mSyncBtn) mSyncBtn.addEventListener('click', function () {
+        syncMGitHubUser();
+        syncMGitHubRepos();
+      });
+      syncMGitHubUser();
+      syncMGitHubRepos();
+
+      // Optional future endpoint hooks (active only when URLs are configured above)
+      fetchOptionalEndpoint(PORTFOLIO_API_CONFIG.endpoints.projects, function () {});
+      fetchOptionalEndpoint(PORTFOLIO_API_CONFIG.endpoints.certifications, function () {});
+      fetchOptionalEndpoint(PORTFOLIO_API_CONFIG.endpoints.education, function () {});
+      fetchOptionalEndpoint(PORTFOLIO_API_CONFIG.endpoints.stack, function () {});
+
+      // Mobile Interactive Skills Matrix & Terminal View
+      var mStackViewBtns = document.querySelectorAll('.m-stack-view-btn');
+      var mMatrixPanel = document.getElementById('m-stack-matrix-panel');
+      var mTerminalPanel = document.getElementById('m-stack-terminal-panel');
+      var mMatrixCatBtns = document.querySelectorAll('.m-matrix-cat-btn');
+      var mMatrixGroups = document.querySelectorAll('.m-matrix-group-card');
+      var mSkillBtns = document.querySelectorAll('.m-skill-matrix-btn');
+      var mTermCmdBtns = document.querySelectorAll('.m-term-cmd-btn');
+      var mTermOutput = document.getElementById('m-terminal-output');
+
+      function appendMTermLines(lines) {
+        if (!mTermOutput) return;
+        lines.forEach(function (line) {
+          var p = document.createElement('p');
+          p.className = line[0];
+          p.setAttribute('data-design-text-token', 'mono-sm');
+          p.textContent = line[1];
+          mTermOutput.appendChild(p);
+        });
+        mTermOutput.scrollTop = mTermOutput.scrollHeight;
+      }
+
+      function setMobileStackView(view) {
+        mStackViewBtns.forEach(function (b) {
+          var active = b.getAttribute('data-m-stack-view') === view;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('bg-light-primary', active);
+          b.classList.toggle('text-light-on-primary', active);
+          b.classList.toggle('text-light-on-surface-variant', !active);
+        });
+        if (mMatrixPanel) mMatrixPanel.classList.toggle('hidden', view !== 'matrix');
+        if (mTerminalPanel) mTerminalPanel.classList.toggle('hidden', view !== 'terminal');
+      }
+
+      mStackViewBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setMobileStackView(btn.getAttribute('data-m-stack-view') || 'matrix');
+        });
+      });
+
+      mMatrixCatBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cat = btn.getAttribute('data-m-matrix-cat') || 'all';
+          mMatrixCatBtns.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('bg-light-primary', active);
+            b.classList.toggle('text-light-on-primary', active);
+            b.classList.toggle('bg-light-surface-container-lowest', !active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-light-outline-variant', !active);
+            b.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          mMatrixGroups.forEach(function (grp) {
+            var gCat = grp.getAttribute('data-m-matrix-group');
+            grp.classList.toggle('hidden', !(cat === 'all' || gCat === cat));
+          });
+        });
+      });
+
+      mSkillBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          mSkillBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('border-light-primary', active);
+            b.classList.toggle('bg-light-secondary-container', active);
+            b.classList.toggle('border-light-outline-variant', !active);
+            b.classList.toggle('bg-light-surface-container-low', !active);
+          });
+          var label = btn.getAttribute('data-m-skill-label') || 'Skill';
+          var level = btn.getAttribute('data-m-skill-level') || 'Core';
+          var repos = btn.getAttribute('data-m-skill-repos') || '4 repos';
+          var slug = btn.getAttribute('data-m-skill') || 'skill';
+          appendMTermLines([
+            ['text-dark-primary pt-1', '$ stack --inspect ' + slug],
+            ['text-dark-on-surface', label + ' [' + level + '] · ' + repos + ' on @Ash96534']
+          ]);
+          setMobileStackView('terminal');
+        });
+      });
+
+      var mTermResponses = {
+        'stack --all': [
+          ['text-dark-primary pt-1', '$ stack --all'],
+          ['text-dark-on-surface', 'Lang: Python (92%), C#/VB.NET (84%), C/C++, JS'],
+          ['text-dark-secondary', 'ML & Infra: PyTorch, OpenCV, CUDA, FastAPI, Flask, SQL, Docker']
+        ],
+        'whoami': [
+          ['text-dark-primary pt-1', '$ whoami'],
+          ['text-dark-on-surface', 'Ashish Jadhav (@Ash96534) — Pune, MH · DYPIU CSE 2027']
+        ],
+        'certs --list': [
+          ['text-dark-primary pt-1', '$ certs --list'],
+          ['text-dark-on-surface', '[01] AI Engineering Specialization — Scrimba'],
+          ['text-dark-on-surface', '[02] Agentic AI in Python — Vanderbilt Univ.'],
+          ['text-dark-on-surface', '[03] Azure Cloud Essentials — Microsoft'],
+          ['text-dark-secondary', '[04] Project Planning & Mgmt — UVA']
+        ]
+      };
+
+      mTermCmdBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cmd = btn.getAttribute('data-m-term-cmd') || '';
+          if (cmd === 'clear') {
+            if (mTermOutput) {
+              mTermOutput.innerHTML = '';
+              appendMTermLines([['text-dark-on-surface-variant', 'ash96534@portfolio:~$ cleared']]);
+            }
+            return;
+          }
+          if (mTermResponses[cmd]) appendMTermLines(mTermResponses[cmd]);
+        });
+      });
+
+      // Mobile Dark Mode & Theme Customizer
+      var mRootEl = document.documentElement;
+      var mThemeToggleBtn = document.getElementById('m-theme-toggle-btn');
+      var mThemeToggleIcon = document.getElementById('m-theme-toggle-icon');
+      var mCustOpenBtn = document.getElementById('m-customizer-open-btn');
+      var mCustPanel = document.getElementById('m-theme-customizer-panel');
+      var mCustCloseBtn = document.getElementById('m-customizer-close-btn');
+      var mCustResetBtn = document.getElementById('m-customizer-reset-btn');
+      var mModeBtns = document.querySelectorAll('.m-cust-mode-btn');
+      var mAccentBtns = document.querySelectorAll('.m-cust-accent-btn');
+      var mRadiusBtns = document.querySelectorAll('.m-cust-radius-btn');
+      var mCrtBtns = document.querySelectorAll('.m-cust-crt-btn');
+
+      var mThemeState = { mode: 'dark', accent: 'forest', radius: 'rounded', crt: 'off' };
+      try {
+        var mSaved = localStorage.getItem('ash96534_theme');
+        if (mSaved) mThemeState = JSON.parse(mSaved);
+      } catch (e) {}
+
+      function applyMThemeState() {
+        var isDark = mThemeState.mode === 'dark';
+        mRootEl.classList.toggle('dark-theme', isDark);
+        mRootEl.setAttribute('data-accent', mThemeState.accent || 'forest');
+        mRootEl.setAttribute('data-radius', mThemeState.radius || 'rounded');
+        mRootEl.setAttribute('data-crt', mThemeState.crt || 'off');
+
+        if (mThemeToggleBtn) mThemeToggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        if (mThemeToggleIcon) mThemeToggleIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+
+        mModeBtns.forEach(function (b) {
+          var active = b.getAttribute('data-m-cust-mode') === mThemeState.mode;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('bg-light-primary', active);
+          b.classList.toggle('text-light-on-primary', active);
+          b.classList.toggle('bg-light-surface-container-low', !active);
+          b.classList.toggle('text-light-on-surface-variant', !active);
+        });
+        mAccentBtns.forEach(function (b) {
+          var active = b.getAttribute('data-m-cust-accent') === mThemeState.accent;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('border-light-primary', active);
+          b.classList.toggle('bg-light-secondary-container', active);
+          b.classList.toggle('border-light-outline-variant', !active);
+        });
+        mRadiusBtns.forEach(function (b) {
+          var active = b.getAttribute('data-m-cust-radius') === mThemeState.radius;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('bg-light-primary', active);
+          b.classList.toggle('text-light-on-primary', active);
+          b.classList.toggle('bg-light-surface-container-low', !active);
+          b.classList.toggle('text-light-on-surface-variant', !active);
+        });
+        mCrtBtns.forEach(function (b) {
+          var active = b.getAttribute('data-m-cust-crt') === mThemeState.crt;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('bg-light-primary', active);
+          b.classList.toggle('text-light-on-primary', active);
+          b.classList.toggle('bg-light-surface-container-low', !active);
+          b.classList.toggle('text-light-on-surface-variant', !active);
+        });
+
+        try {
+          localStorage.setItem('ash96534_theme', JSON.stringify(mThemeState));
+        } catch (e) {}
+      }
+
+      if (mThemeToggleBtn) {
+        mThemeToggleBtn.addEventListener('click', function () {
+          mThemeState.mode = mThemeState.mode === 'dark' ? 'light' : 'dark';
+          applyMThemeState();
+        });
+      }
+      if (mCustOpenBtn && mCustPanel) {
+        mCustOpenBtn.addEventListener('click', function () {
+          var open = mCustPanel.classList.contains('hidden');
+          mCustPanel.classList.toggle('hidden', !open);
+          mCustOpenBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
+      if (mCustCloseBtn && mCustPanel && mCustOpenBtn) {
+        mCustCloseBtn.addEventListener('click', function () {
+          mCustPanel.classList.add('hidden');
+          mCustOpenBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+      mModeBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          mThemeState.mode = b.getAttribute('data-m-cust-mode') || 'dark';
+          applyMThemeState();
+        });
+      });
+      mAccentBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          mThemeState.accent = b.getAttribute('data-m-cust-accent') || 'forest';
+          applyMThemeState();
+        });
+      });
+      mRadiusBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          mThemeState.radius = b.getAttribute('data-m-cust-radius') || 'rounded';
+          applyMThemeState();
+        });
+      });
+      mCrtBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          mThemeState.crt = b.getAttribute('data-m-cust-crt') || 'off';
+          applyMThemeState();
+        });
+      });
+      if (mCustResetBtn) {
+        mCustResetBtn.addEventListener('click', function () {
+          mThemeState = { mode: 'dark', accent: 'forest', radius: 'rounded', crt: 'off' };
+          applyMThemeState();
+        });
+      }
+      applyMThemeState();
+    })();
+  </script>
+
+  <!-- Mobile Theme Customizer Sheet -->
+  <aside id="m-theme-customizer-panel" aria-label="Mobile theme customizer" class="hidden fixed bottom-3 left-3 right-3 z-40 bg-light-surface-container-lowest border-2 border-light-primary rounded-lg p-4 shadow-lg flex flex-col gap-3">
+    <div class="flex items-center justify-between gap-2 pb-2 border-b border-light-surface-container">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">palette</span>
+        <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">THEME CUSTOMIZER</span>
+      </div>
+      <button id="m-customizer-close-btn" type="button" aria-label="Close theme customizer" class="w-7 h-7 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-2 gap-1.5">
+      <button type="button" data-m-cust-mode="light" aria-pressed="true" class="m-cust-mode-btn px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">
+        <span data-design-text-token="label-sm">Light</span>
+      </button>
+      <button type="button" data-m-cust-mode="dark" aria-pressed="false" class="m-cust-mode-btn px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">
+        <span data-design-text-token="label-sm">Dark</span>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-3 gap-1.5">
+      <button type="button" data-m-cust-accent="forest" aria-pressed="true" class="m-cust-accent-btn px-2 py-1.5 rounded border border-light-primary bg-light-secondary-container font-mono text-mono-sm text-light-on-surface">
+        <span data-design-text-token="mono-sm">Forest</span>
+      </button>
+      <button type="button" data-m-cust-accent="amber" aria-pressed="false" class="m-cust-accent-btn px-2 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">
+        <span data-design-text-token="mono-sm">Amber</span>
+      </button>
+      <button type="button" data-m-cust-accent="cobalt" aria-pressed="false" class="m-cust-accent-btn px-2 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">
+        <span data-design-text-token="mono-sm">Cobalt</span>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-2 gap-1.5">
+      <button type="button" data-m-cust-radius="rounded" aria-pressed="true" class="m-cust-radius-btn px-2.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">
+        <span data-design-text-token="label-sm">Academic</span>
+      </button>
+      <button type="button" data-m-cust-radius="pixel" aria-pressed="false" class="m-cust-radius-btn px-2.5 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">
+        <span data-design-text-token="label-sm">Retro Pixel</span>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-2 gap-1.5">
+      <button type="button" data-m-cust-crt="off" aria-pressed="true" class="m-cust-crt-btn px-2.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">
+        <span data-design-text-token="label-sm">CRT Off</span>
+      </button>
+      <button type="button" data-m-cust-crt="on" aria-pressed="false" class="m-cust-crt-btn px-2.5 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">
+        <span data-design-text-token="label-sm">CRT On</span>
+      </button>
+    </div>
+
+    <button id="m-customizer-reset-btn" type="button" class="w-full py-1.5 rounded border border-light-outline-variant text-light-primary font-mono text-mono-sm" data-design-text-token="mono-sm">
+      Reset Defaults
+    </button>
+  </aside>
+
+
+</body></html>
