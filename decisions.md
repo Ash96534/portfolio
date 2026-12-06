@@ -153,6 +153,25 @@ The mobile wireframe has:
 
 ---
 
+## D15: Frontend JS to fetch repos from /api/repos Worker proxy (D15)
+
+**Decision:** Added frontend JavaScript in `INLINE_HTML` that fetches GitHub repos from `/api/repos` (Worker proxy) instead of directly from `api.github.com`.
+
+**Rationale:** The `INLINE_HTML` had no frontend JavaScript to populate repo slots — all 20 repo slots remained as static placeholders (repo-01 through repo-20) and the repo count stayed at "—". The Worker already has a `/api/repos` route that proxies server-side to `https://api.github.com/user/repos` with `GITHUB_TOKEN` authentication, but the frontend was never calling it.
+
+The frontend JS now:
+- Defines `PORTFOLIO_API_CONFIG.endpoints.githubRepos = '/api/repos'`
+- Calls `syncGitHubRepos()` on load which fetches from the Worker proxy
+- Renders live repo data into the 20 repo grid slots via `renderDynamicRepoGrid()`
+- Updates the repo count (`stat-github-repos`, `repoSubtitleCount`, `rosterLabel`, `slotsBadge`, `slotRangeLabel`)
+- Handles repo slot selection, README fetching, and bio/stat updates
+
+**Alternatives considered:**
+- Direct fetch to `api.github.com/users/Ash96534/repos` → Rejected, previously found to be blocked by CORS/regional restrictions (see D10 in previous decisions).
+- Keep static placeholders → Rejected, user confirmed repos aren't loading.
+
+---
+
 ## Related Documentation
 
 | File | Purpose |
