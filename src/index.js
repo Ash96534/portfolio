@@ -1007,7 +1007,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div class="flex flex-col gap-1">
           <h1 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">Ashish Jadhav</h1>
-          <p class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">@Ash96534 · B.S. Computer Science</p>
+          <p class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">@Ash96534 · B.Tech Computer Science and Engineering</p>
         </div>
         <p id="profile-bio" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
           CS student with hands-on experience in AI/ML, computer vision, developer tools, data-driven applications, and real-time systems. Taking projects from concept to production.
