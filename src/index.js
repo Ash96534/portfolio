@@ -1243,20 +1243,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <span id="repo-stat-license" class="font-mono text-mono-sm text-dark-primary" data-design-text-token="mono-sm">MIT</span>
                   </div>
                 </div>
-                <div class="flex flex-col gap-1.5 pt-1 border-t border-dark-outline-variant">
-                  <div class="flex items-center gap-2">
-                    <span class="font-mono text-mono-sm text-dark-on-surface-variant w-16 shrink-0" data-design-text-token="mono-sm">COMPLEX</span>
-                    <div class="flex-1 h-2 bg-dark-surface-container rounded-sm overflow-hidden">
-                      <div id="repo-bar-1" class="h-full bg-dark-primary w-4/5"></div>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <span class="font-mono text-mono-sm text-dark-on-surface-variant w-16 shrink-0" data-design-text-token="mono-sm">TESTS</span>
-                    <div class="flex-1 h-2 bg-dark-surface-container rounded-sm overflow-hidden">
-                      <div id="repo-bar-2" class="h-full bg-dark-secondary w-3/4"></div>
-                    </div>
-                  </div>
-                </div>
               </div>
 
               <div class="flex flex-col gap-1">
@@ -1800,8 +1786,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var statStack = document.getElementById('repo-stat-stack');
       var statCommits = document.getElementById('repo-stat-commits');
       var statLicense = document.getElementById('repo-stat-license');
-      var bar1 = document.getElementById('repo-bar-1');
-      var bar2 = document.getElementById('repo-bar-2');
       var readmeBox = document.getElementById('repo-readme-scroll');
 
       function pad2(n) {
@@ -1877,8 +1861,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             if (statStack) statStack.textContent = lang.toUpperCase();
             if (statCommits) statCommits.textContent = repo.size + ' KB';
             if (statLicense) statLicense.textContent = lic;
-            if (bar1) bar1.className = 'h-full bg-dark-primary w-4/5';
-            if (bar2) bar2.className = 'h-full bg-dark-secondary w-3/4';
             if (launchLink) launchLink.href = repo.html_url || 'https://github.com/Ash96534';
 
             renderReadmeLines([
@@ -1912,8 +1894,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             if (statStack) statStack.textContent = meta[1];
             if (statCommits) statCommits.textContent = '[' + meta[3] + ']';
             if (statLicense) statLicense.textContent = meta[2];
-            if (bar1) bar1.className = 'h-full bg-dark-primary ' + meta[4];
-            if (bar2) bar2.className = 'h-full bg-dark-secondary ' + meta[5];
             if (launchLink) launchLink.href = 'https://github.com/Ash96534';
 
             renderReadmeLines([
