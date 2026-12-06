@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#09090B;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#18181B;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#grad)"/>
+  <rect x="40" y="40" width="200" height="120" rx="12" fill="#D97707"/>
+  <text x="140" y="110" font-family="Inter, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF" text-anchor="middle">Ashish Jadhav</text>
+  <text x="140" y="155" font-family="Inter, sans-serif" font-size="24" fill="#A5D0B9" text-anchor="middle">Portfolio • Developer Tools & AI Infrastructure</text>
+  <text x="600" y="350" font-family="Inter, sans-serif" font-size="32" fill="#E4E4E7" text-anchor="middle">DevSearch • Crypto Pay Monitor • AgentOps • AgentIDE • ModelMesh</text>
+  <text x="600" y="420" font-family="Inter, sans-serif" font-size="20" fill="#9CA3AF" text-anchor="middle">ashish-portfolio.aj96534.workers.dev</text>
+  <circle cx="600" cy="520" r="8" fill="#D97707"/>
+</svg>

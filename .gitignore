@@ -1,0 +1,19 @@
+# Wrangler local state
+.wrangler/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Node
+node_modules/
+
+# Environment
+.env
+.env.local
+.env.production
