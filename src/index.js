@@ -1174,55 +1174,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
             </footer>
           </article>
-          <article data-category="ml" data-stack="python" class="project-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
-            <div class="flex flex-col gap-gutter-md">
-              <header class="flex items-start justify-between gap-2">
-                <div class="flex flex-col gap-1">
-                  <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">PROJECT 03 · AI/ML &amp; VISION</span>
-                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">2D/3D Crack Detection Pipeline</h3>
-                </div>
-                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2026</span>
-              </header>
-              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-                End-to-end 2D/3D crack detection combining an ESP32 automated turntable, 3,500+ curated images, COLMAP photogrammetry, and lightweight mixed-precision segmentation models.
-              </p>
-            </div>
-            <footer class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-surface-container">
-              <div class="flex flex-wrap gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">PyTorch</span>
-                <span class="px-2.5 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">OpenCV</span>
-                <span class="px-2.5 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">CUDA</span>
-                <span class="px-2.5 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">COLMAP / ESP32</span>
-              </div>
-              <div class="flex items-center justify-between pt-1">
-                <a href="#education" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Bennett Univ. Research →</a>
-              </div>
-            </footer>
-          </article>
-          <article data-category="systems" data-stack="cpp,docker" class="project-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
-            <div class="flex flex-col gap-gutter-md">
-              <header class="flex items-start justify-between gap-2">
-                <div class="flex flex-col gap-1">
-                  <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">PROJECT 04 · SYSTEMS</span>
-                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Autocon VB6 → VB.NET Migration</h3>
-                </div>
-                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2025</span>
-              </header>
-              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-                Reverse-engineered legacy VB6 Autocon framework and DeltaV/OPC interconnects, rebuilding 40+ WinForms and 20+ faceplates into modular VB.NET components at Emerson.
-              </p>
-            </div>
-            <footer class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-surface-container">
-              <div class="flex flex-wrap gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">VB.NET / C#</span>
-                <span class="px-2.5 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">WinForms</span>
-                <span class="px-2.5 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">DeltaV / OPC</span>
-              </div>
-              <div class="flex items-center justify-between pt-1">
-                <a href="#education" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Emerson EEEC Internship →</a>
-              </div>
-            </footer>
-          </article>
         </div>
       </section>
 
